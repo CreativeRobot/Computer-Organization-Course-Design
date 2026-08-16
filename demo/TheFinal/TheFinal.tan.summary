@@ -1,0 +1,66 @@
+--------------------------------------------------------------------------------------
+Timing Analyzer Summary
+--------------------------------------------------------------------------------------
+
+Type           : Worst-case tsu
+Slack          : N/A
+Required Time  : None
+Actual Time    : 13.893 ns
+From           : Mic_Instru[1]
+To             : register8:MAR|inst15
+From Clock     : --
+To Clock       : Cp
+Failed Paths   : 0
+
+Type           : Worst-case tco
+Slack          : N/A
+Required Time  : None
+Actual Time    : 17.382 ns
+From           : register8:A|inst13
+To             : duoyu
+From Clock     : Cp
+To Clock       : --
+Failed Paths   : 0
+
+Type           : Worst-case tpd
+Slack          : N/A
+Required Time  : None
+Actual Time    : 22.522 ns
+From           : Mic_Instru[9]
+To             : duoyu
+From Clock     : --
+To Clock       : --
+Failed Paths   : 0
+
+Type           : Worst-case th
+Slack          : N/A
+Required Time  : None
+Actual Time    : -4.647 ns
+From           : Mic_Instru[20]
+To             : Register_test:mdr|inst9
+From Clock     : --
+To Clock       : Cp
+Failed Paths   : 0
+
+Type           : Clock Setup: 'Cp'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 118.81 MHz ( period = 8.417 ns )
+From           : register8:A|inst13
+To             : register8:A|inst9
+From Clock     : Cp
+To Clock       : Cp
+Failed Paths   : 0
+
+Type           : Total number of failed paths
+Slack          : 
+Required Time  : 
+Actual Time    : 
+From           : 
+To             : 
+From Clock     : 
+To Clock       : 
+Failed Paths   : 0
+
+--------------------------------------------------------------------------------------
+

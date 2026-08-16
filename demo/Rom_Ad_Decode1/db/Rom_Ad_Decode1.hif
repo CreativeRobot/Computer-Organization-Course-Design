@@ -1,0 +1,71 @@
+Version 8.1 Build 163 10/28/2008 SJ Web Edition
+11
+945
+OFF
+OFF
+OFF
+OFF
+ON
+ON
+ON
+FV_OFF
+Level2
+0
+0
+VRSM_ON
+VHSM_ON
+0
+-- Start Partition --
+-- End Partition --
+-- Start Library Paths --
+-- End Library Paths --
+-- Start VHDL Libraries --
+-- End VHDL Libraries --
+# entity
+Alu_Or_Gate
+# storage
+db|Rom_Ad_Decode1.(1).cnf
+db|Rom_Ad_Decode1.(1).cnf
+# case_insensitive
+# source_file
+Alu_Or_Gate.bdf
+cf66b15591a2122f253f462766f42af
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+Alu_Or_Gate:inst140
+Alu_Or_Gate:inst139
+Alu_Or_Gate:inst137
+Alu_Or_Gate:inst136
+Alu_Or_Gate:inst138
+Alu_Or_Gate:inst135
+Alu_Or_Gate:inst134
+}
+# macro_sequence
+
+# end
+# entity
+Rom_Ad_Decode1
+# storage
+db|Rom_Ad_Decode1.(0).cnf
+db|Rom_Ad_Decode1.(0).cnf
+# case_insensitive
+# source_file
+Rom_Ad_Decode1.bdf
+50d759e95d0636f1f3dc8f5413c140
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+|
+}
+# macro_sequence
+
+# end
+# complete
+

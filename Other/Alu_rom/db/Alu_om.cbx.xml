@@ -1,0 +1,7 @@
+<?xml version="1.0" ?>
+<LOG_ROOT>
+	<PROJECT NAME="Alu_om">
+		<CBX_INST_ENTRY INSTANCE_NAME="|alu_subsystem_rom|LPM_ROM:inst24|altrom:srom|altsyncram:rom_block" CBX_FILE_NAME="altsyncram_erv.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|alu_subsystem_rom|alucomb:inst|shifter_test:inst3|lpm_mux1:inst|LPM_MUX:LPM_MUX_component" CBX_FILE_NAME="mux_b3e.tdf"/>
+	</PROJECT>
+</LOG_ROOT>

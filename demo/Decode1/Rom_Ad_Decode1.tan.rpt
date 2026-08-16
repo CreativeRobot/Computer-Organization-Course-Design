@@ -1,0 +1,136 @@
+Classic Timing Analyzer report for Rom_Ad_Decode1
+Sun May 24 08:22:22 2026
+Quartus II Version 8.1 Build 163 10/28/2008 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Timing Analyzer Summary
+  3. Timing Analyzer Settings
+  4. tpd
+  5. Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2008 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Timing Analyzer Summary                                                                                                                                  ;
++------------------------------+-------+---------------+-------------+----------------------+-----------------------+------------+----------+--------------+
+; Type                         ; Slack ; Required Time ; Actual Time ; From                 ; To                    ; From Clock ; To Clock ; Failed Paths ;
++------------------------------+-------+---------------+-------------+----------------------+-----------------------+------------+----------+--------------+
+; Worst-case tpd               ; N/A   ; None          ; 14.296 ns   ; Rom_Ad_Decode2_In[6] ; Rom_Ad_Decode2_Out[2] ; --         ; --       ; 0            ;
+; Total number of failed paths ;       ;               ;             ;                      ;                       ;            ;          ; 0            ;
++------------------------------+-------+---------------+-------------+----------------------+-----------------------+------------+----------+--------------+
+
+
++--------------------------------------------------------------------------------------------------------------------+
+; Timing Analyzer Settings                                                                                           ;
++---------------------------------------------------------------------+--------------------+------+----+-------------+
+; Option                                                              ; Setting            ; From ; To ; Entity Name ;
++---------------------------------------------------------------------+--------------------+------+----+-------------+
+; Device Name                                                         ; EP2C8Q208C8        ;      ;    ;             ;
+; Timing Models                                                       ; Final              ;      ;    ;             ;
+; Default hold multicycle                                             ; Same as Multicycle ;      ;    ;             ;
+; Cut paths between unrelated clock domains                           ; On                 ;      ;    ;             ;
+; Cut off read during write signal paths                              ; On                 ;      ;    ;             ;
+; Cut off feedback from I/O pins                                      ; On                 ;      ;    ;             ;
+; Report Combined Fast/Slow Timing                                    ; Off                ;      ;    ;             ;
+; Ignore Clock Settings                                               ; Off                ;      ;    ;             ;
+; Analyze latches as synchronous elements                             ; On                 ;      ;    ;             ;
+; Enable Recovery/Removal analysis                                    ; Off                ;      ;    ;             ;
+; Enable Clock Latency                                                ; Off                ;      ;    ;             ;
+; Use TimeQuest Timing Analyzer                                       ; Off                ;      ;    ;             ;
+; Minimum Core Junction Temperature                                   ; 0                  ;      ;    ;             ;
+; Maximum Core Junction Temperature                                   ; 85                 ;      ;    ;             ;
+; Number of source nodes to report per destination node               ; 10                 ;      ;    ;             ;
+; Number of destination nodes to report                               ; 10                 ;      ;    ;             ;
+; Number of paths to report                                           ; 200                ;      ;    ;             ;
+; Report Minimum Timing Checks                                        ; Off                ;      ;    ;             ;
+; Use Fast Timing Models                                              ; Off                ;      ;    ;             ;
+; Report IO Paths Separately                                          ; Off                ;      ;    ;             ;
+; Perform Multicorner Analysis                                        ; On                 ;      ;    ;             ;
+; Reports the worst-case path for each clock domain and analysis      ; Off                ;      ;    ;             ;
+; Removes common clock path pessimism (CCPP) during slack computation ; Off                ;      ;    ;             ;
+; Output I/O Timing Endpoint                                          ; Near End           ;      ;    ;             ;
++---------------------------------------------------------------------+--------------------+------+----+-------------+
+
+
++--------------------------------------------------------------------------------------------+
+; tpd                                                                                        ;
++-------+-------------------+-----------------+----------------------+-----------------------+
+; Slack ; Required P2P Time ; Actual P2P Time ; From                 ; To                    ;
++-------+-------------------+-----------------+----------------------+-----------------------+
+; N/A   ; None              ; 14.296 ns       ; Rom_Ad_Decode2_In[6] ; Rom_Ad_Decode2_Out[2] ;
+; N/A   ; None              ; 14.185 ns       ; Rom_Ad_Decode2_In[5] ; Rom_Ad_Decode2_Out[1] ;
+; N/A   ; None              ; 14.149 ns       ; Rom_Ad_Decode2_In[6] ; Rom_Ad_Decode2_Out[1] ;
+; N/A   ; None              ; 13.995 ns       ; Rom_Ad_Decode2_In[7] ; Rom_Ad_Decode2_Out[1] ;
+; N/A   ; None              ; 13.991 ns       ; Rom_Ad_Decode2_In[7] ; Rom_Ad_Decode2_Out[2] ;
+; N/A   ; None              ; 13.914 ns       ; Rom_Ad_Decode2_In[1] ; Rom_Ad_Decode2_Out[1] ;
+; N/A   ; None              ; 13.817 ns       ; Rom_Ad_Decode2_In[5] ; Rom_Ad_Decode2_Out[2] ;
+; N/A   ; None              ; 13.766 ns       ; Rom_Ad_Decode2_In[4] ; Rom_Ad_Decode2_Out[1] ;
+; N/A   ; None              ; 13.698 ns       ; Rom_Ad_Decode2_In[0] ; Rom_Ad_Decode2_Out[1] ;
+; N/A   ; None              ; 13.629 ns       ; Rom_Ad_Decode2_In[5] ; Rom_Ad_Decode2_Out[4] ;
+; N/A   ; None              ; 13.625 ns       ; Rom_Ad_Decode2_In[5] ; Rom_Ad_Decode2_Out[3] ;
+; N/A   ; None              ; 13.593 ns       ; Rom_Ad_Decode2_In[6] ; Rom_Ad_Decode2_Out[4] ;
+; N/A   ; None              ; 13.589 ns       ; Rom_Ad_Decode2_In[6] ; Rom_Ad_Decode2_Out[3] ;
+; N/A   ; None              ; 13.445 ns       ; Rom_Ad_Decode2_In[1] ; Rom_Ad_Decode2_Out[2] ;
+; N/A   ; None              ; 13.439 ns       ; Rom_Ad_Decode2_In[7] ; Rom_Ad_Decode2_Out[4] ;
+; N/A   ; None              ; 13.435 ns       ; Rom_Ad_Decode2_In[7] ; Rom_Ad_Decode2_Out[3] ;
+; N/A   ; None              ; 13.318 ns       ; Rom_Ad_Decode2_In[4] ; Rom_Ad_Decode2_Out[2] ;
+; N/A   ; None              ; 13.232 ns       ; Rom_Ad_Decode2_In[0] ; Rom_Ad_Decode2_Out[2] ;
+; N/A   ; None              ; 13.210 ns       ; Rom_Ad_Decode2_In[4] ; Rom_Ad_Decode2_Out[4] ;
+; N/A   ; None              ; 13.206 ns       ; Rom_Ad_Decode2_In[4] ; Rom_Ad_Decode2_Out[3] ;
+; N/A   ; None              ; 12.963 ns       ; Rom_Ad_Decode2_In[5] ; Rom_Ad_Decode2_Out[6] ;
+; N/A   ; None              ; 12.942 ns       ; Rom_Ad_Decode2_In[6] ; Rom_Ad_Decode2_Out[6] ;
+; N/A   ; None              ; 12.874 ns       ; Rom_Ad_Decode2_In[1] ; Rom_Ad_Decode2_Out[4] ;
+; N/A   ; None              ; 12.790 ns       ; Rom_Ad_Decode2_In[1] ; Rom_Ad_Decode2_Out[3] ;
+; N/A   ; None              ; 12.701 ns       ; Rom_Ad_Decode2_In[7] ; Rom_Ad_Decode2_Out[6] ;
+; N/A   ; None              ; 12.664 ns       ; Rom_Ad_Decode2_In[0] ; Rom_Ad_Decode2_Out[3] ;
+; N/A   ; None              ; 12.664 ns       ; Rom_Ad_Decode2_In[0] ; Rom_Ad_Decode2_Out[4] ;
+; N/A   ; None              ; 12.477 ns       ; Rom_Ad_Decode2_In[4] ; Rom_Ad_Decode2_Out[6] ;
++-------+-------------------+-----------------+----------------------+-----------------------+
+
+
++--------------------------+
+; Timing Analyzer Messages ;
++--------------------------+
+Info: *******************************************************************
+Info: Running Quartus II Classic Timing Analyzer
+    Info: Version 8.1 Build 163 10/28/2008 SJ Web Edition
+    Info: Processing started: Sun May 24 08:22:22 2026
+Info: Command: quartus_tan --read_settings_files=off --write_settings_files=off Rom_Ad_Decode1 -c Rom_Ad_Decode1 --timing_analysis_only
+Info: Longest tpd from source pin "Rom_Ad_Decode2_In[6]" to destination pin "Rom_Ad_Decode2_Out[2]" is 14.296 ns
+    Info: 1: + IC(0.000 ns) + CELL(0.974 ns) = 0.974 ns; Loc. = PIN_87; Fanout = 3; PIN Node = 'Rom_Ad_Decode2_In[6]'
+    Info: 2: + IC(6.503 ns) + CELL(0.647 ns) = 8.124 ns; Loc. = LCCOMB_X33_Y3_N24; Fanout = 2; COMB Node = 'Alu_Or_Gate:inst138|inst6~34'
+    Info: 3: + IC(0.395 ns) + CELL(0.651 ns) = 9.170 ns; Loc. = LCCOMB_X33_Y3_N26; Fanout = 1; COMB Node = 'Alu_Or_Gate:inst140|inst2~46'
+    Info: 4: + IC(0.361 ns) + CELL(0.206 ns) = 9.737 ns; Loc. = LCCOMB_X33_Y3_N4; Fanout = 1; COMB Node = 'Alu_Or_Gate:inst140|inst2'
+    Info: 5: + IC(1.463 ns) + CELL(3.096 ns) = 14.296 ns; Loc. = PIN_134; Fanout = 0; PIN Node = 'Rom_Ad_Decode2_Out[2]'
+    Info: Total cell delay = 5.574 ns ( 38.99 % )
+    Info: Total interconnect delay = 8.722 ns ( 61.01 % )
+Info: Quartus II Classic Timing Analyzer was successful. 0 errors, 0 warnings
+    Info: Peak virtual memory: 177 megabytes
+    Info: Processing ended: Sun May 24 08:22:22 2026
+    Info: Elapsed time: 00:00:00
+    Info: Total CPU time (on all processors): 00:00:00
+
+

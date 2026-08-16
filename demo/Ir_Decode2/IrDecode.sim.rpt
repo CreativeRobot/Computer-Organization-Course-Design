@@ -1,0 +1,323 @@
+Simulator report for IrDecode
+Sun May 24 09:22:35 2026
+Quartus II Version 8.1 Build 163 10/28/2008 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Simulator Summary
+  3. Simulator Settings
+  4. Simulation Waveforms
+  5. Coverage Summary
+  6. Complete 1/0-Value Coverage
+  7. Missing 1-Value Coverage
+  8. Missing 0-Value Coverage
+  9. Simulator INI Usage
+ 10. Simulator Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2008 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++--------------------------------------------+
+; Simulator Summary                          ;
++-----------------------------+--------------+
+; Type                        ; Value        ;
++-----------------------------+--------------+
+; Simulation Start Time       ; 0 ps         ;
+; Simulation End Time         ; 320.0 ns     ;
+; Simulation Netlist Size     ; 114 nodes    ;
+; Simulation Coverage         ;       3.30 % ;
+; Total Number of Transitions ; 110          ;
+; Simulation Breakpoints      ; 0            ;
+; Family                      ; Cyclone II   ;
+; Device                      ; EP2C8Q208C8  ;
++-----------------------------+--------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------+
+; Simulator Settings                                                                                                      ;
++--------------------------------------------------------------------------------------------+------------+---------------+
+; Option                                                                                     ; Setting    ; Default Value ;
++--------------------------------------------------------------------------------------------+------------+---------------+
+; Simulation mode                                                                            ; Timing     ; Timing        ;
+; Start time                                                                                 ; 0 ns       ; 0 ns          ;
+; Simulation results format                                                                  ; CVWF       ;               ;
+; Add pins automatically to simulation output waveforms                                      ; On         ; On            ;
+; Check outputs                                                                              ; Off        ; Off           ;
+; Report simulation coverage                                                                 ; On         ; On            ;
+; Display complete 1/0 value coverage report                                                 ; On         ; On            ;
+; Display missing 1-value coverage report                                                    ; On         ; On            ;
+; Display missing 0-value coverage report                                                    ; On         ; On            ;
+; Detect setup and hold time violations                                                      ; Off        ; Off           ;
+; Detect glitches                                                                            ; Off        ; Off           ;
+; Disable timing delays in Timing Simulation                                                 ; Off        ; Off           ;
+; Generate Signal Activity File                                                              ; Off        ; Off           ;
+; Generate VCD File for PowerPlay Power Analyzer                                             ; Off        ; Off           ;
+; Group bus channels in simulation results                                                   ; Off        ; Off           ;
+; Preserve fewer signal transitions to reduce memory requirements                            ; On         ; On            ;
+; Trigger vector comparison with the specified mode                                          ; INPUT_EDGE ; INPUT_EDGE    ;
+; Disable setup and hold time violations detection in input registers of bi-directional pins ; Off        ; Off           ;
+; Overwrite Waveform Inputs With Simulation Outputs                                          ; Off        ;               ;
+; Perform Glitch Filtering in Timing Simulation                                              ; Auto       ; Auto          ;
++--------------------------------------------------------------------------------------------+------------+---------------+
+
+
++----------------------+
+; Simulation Waveforms ;
++----------------------+
+Waveform report data cannot be output to ASCII.
+Please use Quartus II to view the waveform report data.
+
+
++--------------------------------------------------------------------+
+; Coverage Summary                                                   ;
++-----------------------------------------------------+--------------+
+; Type                                                ; Value        ;
++-----------------------------------------------------+--------------+
+; Total coverage as a percentage                      ;       3.30 % ;
+; Total nodes checked                                 ; 114          ;
+; Total output ports checked                          ; 91           ;
+; Total output ports with complete 1/0-value coverage ; 3            ;
+; Total output ports with no 1/0-value coverage       ; 71           ;
+; Total output ports with no 1-value coverage         ; 73           ;
+; Total output ports with no 0-value coverage         ; 86           ;
++-----------------------------------------------------+--------------+
+
+
+The following table displays output ports that toggle between 1 and 0 during simulation.
++----------------------------------------------------------------+
+; Complete 1/0-Value Coverage                                    ;
++----------------------+----------------------+------------------+
+; Node Name            ; Output Port Name     ; Output Port Type ;
++----------------------+----------------------+------------------+
+; |IrDecode|CPmiuIR    ; |IrDecode|CPmiuIR    ; padio            ;
+; |IrDecode|Cp         ; |IrDecode|Cp~corein  ; combout          ;
+; |IrDecode|Cp~clkctrl ; |IrDecode|Cp~clkctrl ; outclk           ;
++----------------------+----------------------+------------------+
+
+
+The following table displays output ports that do not toggle to 1 during simulation.
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Missing 1-Value Coverage                                                                                                                                                                 ;
++-----------------------------------------------------------------------------------+-----------------------------------------------------------------------------------+------------------+
+; Node Name                                                                         ; Output Port Name                                                                  ; Output Port Type ;
++-----------------------------------------------------------------------------------+-----------------------------------------------------------------------------------+------------------+
+; |IrDecode|inst13                                                                  ; |IrDecode|inst13                                                                  ; regout           ;
+; |IrDecode|inst14                                                                  ; |IrDecode|inst14                                                                  ; regout           ;
+; |IrDecode|inst13~2                                                                ; |IrDecode|inst13~2                                                                ; combout          ;
+; |IrDecode|inst14~2                                                                ; |IrDecode|inst14~2                                                                ; combout          ;
+; |IrDecode|8Bit_Decoder:inst|inst~10                                               ; |IrDecode|8Bit_Decoder:inst|inst~10                                               ; combout          ;
+; |IrDecode|8Bit_Decoder:inst|inst2~9                                               ; |IrDecode|8Bit_Decoder:inst|inst2~9                                               ; combout          ;
+; |IrDecode|inst10                                                                  ; |IrDecode|inst10                                                                  ; regout           ;
+; |IrDecode|inst19                                                                  ; |IrDecode|inst19                                                                  ; regout           ;
+; |IrDecode|inst20                                                                  ; |IrDecode|inst20                                                                  ; regout           ;
+; |IrDecode|Rom_Ad_Decode1:inst6|Alu_Or_Gate:inst138|inst6~39                       ; |IrDecode|Rom_Ad_Decode1:inst6|Alu_Or_Gate:inst138|inst6~39                       ; combout          ;
+; |IrDecode|Rom_Ad_Decode1:inst6|Alu_Or_Gate:inst140|inst4~76                       ; |IrDecode|Rom_Ad_Decode1:inst6|Alu_Or_Gate:inst140|inst4~76                       ; combout          ;
+; |IrDecode|Rom_Ad_Decode1:inst6|Load~20                                            ; |IrDecode|Rom_Ad_Decode1:inst6|Load~20                                            ; combout          ;
+; |IrDecode|Rom_Ad_Decode1:inst6|Alu_Or_Gate:inst140|inst3~67                       ; |IrDecode|Rom_Ad_Decode1:inst6|Alu_Or_Gate:inst140|inst3~67                       ; combout          ;
+; |IrDecode|Rom_Ad_Decode1:inst6|Alu_Or_Gate:inst138|inst6~40                       ; |IrDecode|Rom_Ad_Decode1:inst6|Alu_Or_Gate:inst138|inst6~40                       ; combout          ;
+; |IrDecode|Rom_Ad_Decode1:inst6|Alu_Or_Gate:inst140|inst2~46                       ; |IrDecode|Rom_Ad_Decode1:inst6|Alu_Or_Gate:inst140|inst2~46                       ; combout          ;
+; |IrDecode|Rom_Ad_Decode1:inst6|Alu_Or_Gate:inst140|inst2                          ; |IrDecode|Rom_Ad_Decode1:inst6|Alu_Or_Gate:inst140|inst2                          ; combout          ;
+; |IrDecode|Rom_Ad_Decode1:inst6|Alu_Or_Gate:inst140|inst1~152                      ; |IrDecode|Rom_Ad_Decode1:inst6|Alu_Or_Gate:inst140|inst1~152                      ; combout          ;
+; |IrDecode|Rom_Ad_Decode1:inst6|Alu_Or_Gate:inst140|inst1~153                      ; |IrDecode|Rom_Ad_Decode1:inst6|Alu_Or_Gate:inst140|inst1~153                      ; combout          ;
+; |IrDecode|Alu:inst39|8Bit_Adder:inst|4Bit_Adder:inst|PositionChain:inst4|inst12~8 ; |IrDecode|Alu:inst39|8Bit_Adder:inst|4Bit_Adder:inst|PositionChain:inst4|inst12~8 ; combout          ;
+; |IrDecode|Alu:inst39|8Bit_Adder:inst|Alu_high:inst1|PositionChain:inst4|inst12~12 ; |IrDecode|Alu:inst39|8Bit_Adder:inst|Alu_high:inst1|PositionChain:inst4|inst12~12 ; combout          ;
+; |IrDecode|mux_2:inst29|inst1                                                      ; |IrDecode|mux_2:inst29|inst1                                                      ; combout          ;
+; |IrDecode|Alu:inst39|8Bit_Adder:inst|Alu_high:inst1|1Bit_Adder:inst6|inst5~31     ; |IrDecode|Alu:inst39|8Bit_Adder:inst|Alu_high:inst1|1Bit_Adder:inst6|inst5~31     ; combout          ;
+; |IrDecode|Alu:inst39|8Bit_Adder:inst|Alu_high:inst1|1Bit_Adder:inst6|inst5        ; |IrDecode|Alu:inst39|8Bit_Adder:inst|Alu_high:inst1|1Bit_Adder:inst6|inst5        ; combout          ;
+; |IrDecode|Rom_Ad_Decode3:inst44|inst1                                             ; |IrDecode|Rom_Ad_Decode3:inst44|inst1                                             ; combout          ;
+; |IrDecode|mux_2:inst30|inst3~66                                                   ; |IrDecode|mux_2:inst30|inst3~66                                                   ; combout          ;
+; |IrDecode|Alu:inst39|8Bit_Adder:inst|Alu_high:inst1|1Bit_Adder:inst5|inst5~29     ; |IrDecode|Alu:inst39|8Bit_Adder:inst|Alu_high:inst1|1Bit_Adder:inst5|inst5~29     ; combout          ;
+; |IrDecode|Alu:inst39|8Bit_Adder:inst|Alu_high:inst1|1Bit_Adder:inst5|inst5        ; |IrDecode|Alu:inst39|8Bit_Adder:inst|Alu_high:inst1|1Bit_Adder:inst5|inst5        ; combout          ;
+; |IrDecode|Rom_Ad_Decode3:inst44|inst25~8                                          ; |IrDecode|Rom_Ad_Decode3:inst44|inst25~8                                          ; combout          ;
+; |IrDecode|mux_2:inst31|inst3~82                                                   ; |IrDecode|mux_2:inst31|inst3~82                                                   ; combout          ;
+; |IrDecode|Alu:inst39|8Bit_Adder:inst|Alu_high:inst1|1Bit_Adder:inst|inst5~27      ; |IrDecode|Alu:inst39|8Bit_Adder:inst|Alu_high:inst1|1Bit_Adder:inst|inst5~27      ; combout          ;
+; |IrDecode|Rom_Ad_Decode3:inst44|Alu_Or_Gate:inst44|inst4~23                       ; |IrDecode|Rom_Ad_Decode3:inst44|Alu_Or_Gate:inst44|inst4~23                       ; combout          ;
+; |IrDecode|mux_2:inst32|inst3~82                                                   ; |IrDecode|mux_2:inst32|inst3~82                                                   ; combout          ;
+; |IrDecode|mux_2:inst33|inst3~209                                                  ; |IrDecode|mux_2:inst33|inst3~209                                                  ; combout          ;
+; |IrDecode|Rom_Ad_Decode3:inst44|inst25                                            ; |IrDecode|Rom_Ad_Decode3:inst44|inst25                                            ; combout          ;
+; |IrDecode|mux_2:inst34|inst3~112                                                  ; |IrDecode|mux_2:inst34|inst3~112                                                  ; combout          ;
+; |IrDecode|mux_2:inst35|inst3~377                                                  ; |IrDecode|mux_2:inst35|inst3~377                                                  ; combout          ;
+; |IrDecode|Rom_Ad_Decode3:inst44|inst1~8                                           ; |IrDecode|Rom_Ad_Decode3:inst44|inst1~8                                           ; combout          ;
+; |IrDecode|mux_2:inst35|inst3~378                                                  ; |IrDecode|mux_2:inst35|inst3~378                                                  ; combout          ;
+; |IrDecode|mux_2:inst35|inst3~379                                                  ; |IrDecode|mux_2:inst35|inst3~379                                                  ; combout          ;
+; |IrDecode|mux_2:inst35|inst3~380                                                  ; |IrDecode|mux_2:inst35|inst3~380                                                  ; combout          ;
+; |IrDecode|mux_2:inst36|inst3~228                                                  ; |IrDecode|mux_2:inst36|inst3~228                                                  ; combout          ;
+; |IrDecode|mux_2:inst36|inst3~229                                                  ; |IrDecode|mux_2:inst36|inst3~229                                                  ; combout          ;
+; |IrDecode|mux_2:inst36|inst3~230                                                  ; |IrDecode|mux_2:inst36|inst3~230                                                  ; combout          ;
+; |IrDecode|test4                                                                   ; |IrDecode|test4                                                                   ; padio            ;
+; |IrDecode|Rom_Rd                                                                  ; |IrDecode|Rom_Rd                                                                  ; padio            ;
+; |IrDecode|test001                                                                 ; |IrDecode|test001                                                                 ; padio            ;
+; |IrDecode|Rom_Ad[7]                                                               ; |IrDecode|Rom_Ad[7]                                                               ; padio            ;
+; |IrDecode|Rom_Ad[6]                                                               ; |IrDecode|Rom_Ad[6]                                                               ; padio            ;
+; |IrDecode|Rom_Ad[5]                                                               ; |IrDecode|Rom_Ad[5]                                                               ; padio            ;
+; |IrDecode|Rom_Ad[1]                                                               ; |IrDecode|Rom_Ad[1]                                                               ; padio            ;
+; |IrDecode|Rom_Ad[0]                                                               ; |IrDecode|Rom_Ad[0]                                                               ; padio            ;
+; |IrDecode|test[7]                                                                 ; |IrDecode|test[7]                                                                 ; padio            ;
+; |IrDecode|test[6]                                                                 ; |IrDecode|test[6]                                                                 ; padio            ;
+; |IrDecode|test[5]                                                                 ; |IrDecode|test[5]                                                                 ; padio            ;
+; |IrDecode|test[1]                                                                 ; |IrDecode|test[1]                                                                 ; padio            ;
+; |IrDecode|test[0]                                                                 ; |IrDecode|test[0]                                                                 ; padio            ;
+; |IrDecode|test_decode3[7]                                                         ; |IrDecode|test_decode3[7]                                                         ; padio            ;
+; |IrDecode|test_decode3[6]                                                         ; |IrDecode|test_decode3[6]                                                         ; padio            ;
+; |IrDecode|test_decode3[5]                                                         ; |IrDecode|test_decode3[5]                                                         ; padio            ;
+; |IrDecode|test_decode3[4]                                                         ; |IrDecode|test_decode3[4]                                                         ; padio            ;
+; |IrDecode|test_decode3[3]                                                         ; |IrDecode|test_decode3[3]                                                         ; padio            ;
+; |IrDecode|test_decode3[2]                                                         ; |IrDecode|test_decode3[2]                                                         ; padio            ;
+; |IrDecode|test_decode3[1]                                                         ; |IrDecode|test_decode3[1]                                                         ; padio            ;
+; |IrDecode|test_decode3[0]                                                         ; |IrDecode|test_decode3[0]                                                         ; padio            ;
+; |IrDecode|Rom_In[4]                                                               ; |IrDecode|Rom_In[4]~corein                                                        ; combout          ;
+; |IrDecode|Rom_In[3]                                                               ; |IrDecode|Rom_In[3]~corein                                                        ; combout          ;
+; |IrDecode|Rom_In[5]                                                               ; |IrDecode|Rom_In[5]~corein                                                        ; combout          ;
+; |IrDecode|IR[4]                                                                   ; |IrDecode|IR[4]~corein                                                            ; combout          ;
+; |IrDecode|IR[6]                                                                   ; |IrDecode|IR[6]~corein                                                            ; combout          ;
+; |IrDecode|IR[5]                                                                   ; |IrDecode|IR[5]~corein                                                            ; combout          ;
+; |IrDecode|IR[7]                                                                   ; |IrDecode|IR[7]~corein                                                            ; combout          ;
+; |IrDecode|IR[1]                                                                   ; |IrDecode|IR[1]~corein                                                            ; combout          ;
+; |IrDecode|IR[0]                                                                   ; |IrDecode|IR[0]~corein                                                            ; combout          ;
++-----------------------------------------------------------------------------------+-----------------------------------------------------------------------------------+------------------+
+
+
+The following table displays output ports that do not toggle to 0 during simulation.
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Missing 0-Value Coverage                                                                                                                                                                 ;
++-----------------------------------------------------------------------------------+-----------------------------------------------------------------------------------+------------------+
+; Node Name                                                                         ; Output Port Name                                                                  ; Output Port Type ;
++-----------------------------------------------------------------------------------+-----------------------------------------------------------------------------------+------------------+
+; |IrDecode|inst13                                                                  ; |IrDecode|inst13                                                                  ; regout           ;
+; |IrDecode|inst14                                                                  ; |IrDecode|inst14                                                                  ; regout           ;
+; |IrDecode|inst15                                                                  ; |IrDecode|inst15                                                                  ; regout           ;
+; |IrDecode|inst18                                                                  ; |IrDecode|inst18                                                                  ; regout           ;
+; |IrDecode|inst13~2                                                                ; |IrDecode|inst13~2                                                                ; combout          ;
+; |IrDecode|inst14~2                                                                ; |IrDecode|inst14~2                                                                ; combout          ;
+; |IrDecode|inst15~2                                                                ; |IrDecode|inst15~2                                                                ; combout          ;
+; |IrDecode|inst18~2                                                                ; |IrDecode|inst18~2                                                                ; combout          ;
+; |IrDecode|8Bit_Decoder:inst|inst~10                                               ; |IrDecode|8Bit_Decoder:inst|inst~10                                               ; combout          ;
+; |IrDecode|8Bit_Decoder:inst|inst2~9                                               ; |IrDecode|8Bit_Decoder:inst|inst2~9                                               ; combout          ;
+; |IrDecode|inst10                                                                  ; |IrDecode|inst10                                                                  ; regout           ;
+; |IrDecode|inst17                                                                  ; |IrDecode|inst17                                                                  ; regout           ;
+; |IrDecode|inst19                                                                  ; |IrDecode|inst19                                                                  ; regout           ;
+; |IrDecode|inst20                                                                  ; |IrDecode|inst20                                                                  ; regout           ;
+; |IrDecode|Rom_Ad_Decode1:inst6|Alu_Or_Gate:inst138|inst6~39                       ; |IrDecode|Rom_Ad_Decode1:inst6|Alu_Or_Gate:inst138|inst6~39                       ; combout          ;
+; |IrDecode|Rom_Ad_Decode1:inst6|Alu_Or_Gate:inst140|inst4~76                       ; |IrDecode|Rom_Ad_Decode1:inst6|Alu_Or_Gate:inst140|inst4~76                       ; combout          ;
+; |IrDecode|Rom_Ad_Decode1:inst6|Load~20                                            ; |IrDecode|Rom_Ad_Decode1:inst6|Load~20                                            ; combout          ;
+; |IrDecode|Rom_Ad_Decode1:inst6|Alu_Or_Gate:inst140|inst3~67                       ; |IrDecode|Rom_Ad_Decode1:inst6|Alu_Or_Gate:inst140|inst3~67                       ; combout          ;
+; |IrDecode|Rom_Ad_Decode1:inst6|Alu_Or_Gate:inst138|inst6~40                       ; |IrDecode|Rom_Ad_Decode1:inst6|Alu_Or_Gate:inst138|inst6~40                       ; combout          ;
+; |IrDecode|Rom_Ad_Decode1:inst6|Alu_Or_Gate:inst140|inst2~46                       ; |IrDecode|Rom_Ad_Decode1:inst6|Alu_Or_Gate:inst140|inst2~46                       ; combout          ;
+; |IrDecode|Rom_Ad_Decode1:inst6|Alu_Or_Gate:inst140|inst2                          ; |IrDecode|Rom_Ad_Decode1:inst6|Alu_Or_Gate:inst140|inst2                          ; combout          ;
+; |IrDecode|Rom_Ad_Decode1:inst6|Alu_Or_Gate:inst140|inst1~152                      ; |IrDecode|Rom_Ad_Decode1:inst6|Alu_Or_Gate:inst140|inst1~152                      ; combout          ;
+; |IrDecode|Rom_Ad_Decode1:inst6|Alu_Or_Gate:inst140|inst1~153                      ; |IrDecode|Rom_Ad_Decode1:inst6|Alu_Or_Gate:inst140|inst1~153                      ; combout          ;
+; |IrDecode|Alu:inst39|8Bit_Adder:inst|4Bit_Adder:inst|PositionChain:inst4|inst12~8 ; |IrDecode|Alu:inst39|8Bit_Adder:inst|4Bit_Adder:inst|PositionChain:inst4|inst12~8 ; combout          ;
+; |IrDecode|Alu:inst39|8Bit_Adder:inst|Alu_high:inst1|PositionChain:inst4|inst12~11 ; |IrDecode|Alu:inst39|8Bit_Adder:inst|Alu_high:inst1|PositionChain:inst4|inst12~11 ; combout          ;
+; |IrDecode|Alu:inst39|8Bit_Adder:inst|Alu_high:inst1|PositionChain:inst4|inst12~12 ; |IrDecode|Alu:inst39|8Bit_Adder:inst|Alu_high:inst1|PositionChain:inst4|inst12~12 ; combout          ;
+; |IrDecode|mux_2:inst29|inst1                                                      ; |IrDecode|mux_2:inst29|inst1                                                      ; combout          ;
+; |IrDecode|Alu:inst39|8Bit_Adder:inst|Alu_high:inst1|1Bit_Adder:inst6|inst5~31     ; |IrDecode|Alu:inst39|8Bit_Adder:inst|Alu_high:inst1|1Bit_Adder:inst6|inst5~31     ; combout          ;
+; |IrDecode|Alu:inst39|8Bit_Adder:inst|Alu_high:inst1|1Bit_Adder:inst6|inst5        ; |IrDecode|Alu:inst39|8Bit_Adder:inst|Alu_high:inst1|1Bit_Adder:inst6|inst5        ; combout          ;
+; |IrDecode|Rom_Ad_Decode3:inst44|inst1                                             ; |IrDecode|Rom_Ad_Decode3:inst44|inst1                                             ; combout          ;
+; |IrDecode|mux_2:inst30|inst3~66                                                   ; |IrDecode|mux_2:inst30|inst3~66                                                   ; combout          ;
+; |IrDecode|Alu:inst39|8Bit_Adder:inst|Alu_high:inst1|1Bit_Adder:inst5|inst5        ; |IrDecode|Alu:inst39|8Bit_Adder:inst|Alu_high:inst1|1Bit_Adder:inst5|inst5        ; combout          ;
+; |IrDecode|Rom_Ad_Decode3:inst44|inst25~8                                          ; |IrDecode|Rom_Ad_Decode3:inst44|inst25~8                                          ; combout          ;
+; |IrDecode|mux_2:inst31|inst3~82                                                   ; |IrDecode|mux_2:inst31|inst3~82                                                   ; combout          ;
+; |IrDecode|Alu:inst39|8Bit_Adder:inst|Alu_high:inst1|1Bit_Adder:inst|inst5         ; |IrDecode|Alu:inst39|8Bit_Adder:inst|Alu_high:inst1|1Bit_Adder:inst|inst5         ; combout          ;
+; |IrDecode|Rom_Ad_Decode3:inst44|Alu_Or_Gate:inst44|inst4~23                       ; |IrDecode|Rom_Ad_Decode3:inst44|Alu_Or_Gate:inst44|inst4~23                       ; combout          ;
+; |IrDecode|mux_2:inst32|inst3~82                                                   ; |IrDecode|mux_2:inst32|inst3~82                                                   ; combout          ;
+; |IrDecode|Alu:inst39|8Bit_Adder:inst|4Bit_Adder:inst|1Bit_Adder:inst7|inst5       ; |IrDecode|Alu:inst39|8Bit_Adder:inst|4Bit_Adder:inst|1Bit_Adder:inst7|inst5       ; combout          ;
+; |IrDecode|mux_2:inst33|inst3~209                                                  ; |IrDecode|mux_2:inst33|inst3~209                                                  ; combout          ;
+; |IrDecode|Alu:inst39|8Bit_Adder:inst|4Bit_Adder:inst|1Bit_Adder:inst6|inst5       ; |IrDecode|Alu:inst39|8Bit_Adder:inst|4Bit_Adder:inst|1Bit_Adder:inst6|inst5       ; combout          ;
+; |IrDecode|Rom_Ad_Decode3:inst44|inst25                                            ; |IrDecode|Rom_Ad_Decode3:inst44|inst25                                            ; combout          ;
+; |IrDecode|mux_2:inst34|inst3~112                                                  ; |IrDecode|mux_2:inst34|inst3~112                                                  ; combout          ;
+; |IrDecode|mux_2:inst35|inst3~377                                                  ; |IrDecode|mux_2:inst35|inst3~377                                                  ; combout          ;
+; |IrDecode|Rom_Ad_Decode3:inst44|inst1~8                                           ; |IrDecode|Rom_Ad_Decode3:inst44|inst1~8                                           ; combout          ;
+; |IrDecode|mux_2:inst35|inst3~378                                                  ; |IrDecode|mux_2:inst35|inst3~378                                                  ; combout          ;
+; |IrDecode|mux_2:inst35|inst3~379                                                  ; |IrDecode|mux_2:inst35|inst3~379                                                  ; combout          ;
+; |IrDecode|mux_2:inst35|inst3~380                                                  ; |IrDecode|mux_2:inst35|inst3~380                                                  ; combout          ;
+; |IrDecode|mux_2:inst36|inst3~228                                                  ; |IrDecode|mux_2:inst36|inst3~228                                                  ; combout          ;
+; |IrDecode|mux_2:inst36|inst3~229                                                  ; |IrDecode|mux_2:inst36|inst3~229                                                  ; combout          ;
+; |IrDecode|mux_2:inst36|inst3~230                                                  ; |IrDecode|mux_2:inst36|inst3~230                                                  ; combout          ;
+; |IrDecode|test4                                                                   ; |IrDecode|test4                                                                   ; padio            ;
+; |IrDecode|Rom_Rd                                                                  ; |IrDecode|Rom_Rd                                                                  ; padio            ;
+; |IrDecode|test001                                                                 ; |IrDecode|test001                                                                 ; padio            ;
+; |IrDecode|Rom_Ad[7]                                                               ; |IrDecode|Rom_Ad[7]                                                               ; padio            ;
+; |IrDecode|Rom_Ad[6]                                                               ; |IrDecode|Rom_Ad[6]                                                               ; padio            ;
+; |IrDecode|Rom_Ad[5]                                                               ; |IrDecode|Rom_Ad[5]                                                               ; padio            ;
+; |IrDecode|Rom_Ad[4]                                                               ; |IrDecode|Rom_Ad[4]                                                               ; padio            ;
+; |IrDecode|Rom_Ad[3]                                                               ; |IrDecode|Rom_Ad[3]                                                               ; padio            ;
+; |IrDecode|Rom_Ad[2]                                                               ; |IrDecode|Rom_Ad[2]                                                               ; padio            ;
+; |IrDecode|Rom_Ad[1]                                                               ; |IrDecode|Rom_Ad[1]                                                               ; padio            ;
+; |IrDecode|Rom_Ad[0]                                                               ; |IrDecode|Rom_Ad[0]                                                               ; padio            ;
+; |IrDecode|test[7]                                                                 ; |IrDecode|test[7]                                                                 ; padio            ;
+; |IrDecode|test[6]                                                                 ; |IrDecode|test[6]                                                                 ; padio            ;
+; |IrDecode|test[5]                                                                 ; |IrDecode|test[5]                                                                 ; padio            ;
+; |IrDecode|test[4]                                                                 ; |IrDecode|test[4]                                                                 ; padio            ;
+; |IrDecode|test[3]                                                                 ; |IrDecode|test[3]                                                                 ; padio            ;
+; |IrDecode|test[2]                                                                 ; |IrDecode|test[2]                                                                 ; padio            ;
+; |IrDecode|test[1]                                                                 ; |IrDecode|test[1]                                                                 ; padio            ;
+; |IrDecode|test[0]                                                                 ; |IrDecode|test[0]                                                                 ; padio            ;
+; |IrDecode|test_decode3[7]                                                         ; |IrDecode|test_decode3[7]                                                         ; padio            ;
+; |IrDecode|test_decode3[6]                                                         ; |IrDecode|test_decode3[6]                                                         ; padio            ;
+; |IrDecode|test_decode3[5]                                                         ; |IrDecode|test_decode3[5]                                                         ; padio            ;
+; |IrDecode|test_decode3[4]                                                         ; |IrDecode|test_decode3[4]                                                         ; padio            ;
+; |IrDecode|test_decode3[3]                                                         ; |IrDecode|test_decode3[3]                                                         ; padio            ;
+; |IrDecode|test_decode3[2]                                                         ; |IrDecode|test_decode3[2]                                                         ; padio            ;
+; |IrDecode|test_decode3[1]                                                         ; |IrDecode|test_decode3[1]                                                         ; padio            ;
+; |IrDecode|test_decode3[0]                                                         ; |IrDecode|test_decode3[0]                                                         ; padio            ;
+; |IrDecode|Rom_In[4]                                                               ; |IrDecode|Rom_In[4]~corein                                                        ; combout          ;
+; |IrDecode|Rom_In[3]                                                               ; |IrDecode|Rom_In[3]~corein                                                        ; combout          ;
+; |IrDecode|Rom_In[5]                                                               ; |IrDecode|Rom_In[5]~corein                                                        ; combout          ;
+; |IrDecode|IR[4]                                                                   ; |IrDecode|IR[4]~corein                                                            ; combout          ;
+; |IrDecode|IR[6]                                                                   ; |IrDecode|IR[6]~corein                                                            ; combout          ;
+; |IrDecode|IR[5]                                                                   ; |IrDecode|IR[5]~corein                                                            ; combout          ;
+; |IrDecode|IR[7]                                                                   ; |IrDecode|IR[7]~corein                                                            ; combout          ;
+; |IrDecode|IR[1]                                                                   ; |IrDecode|IR[1]~corein                                                            ; combout          ;
+; |IrDecode|IR[0]                                                                   ; |IrDecode|IR[0]~corein                                                            ; combout          ;
++-----------------------------------------------------------------------------------+-----------------------------------------------------------------------------------+------------------+
+
+
++---------------------+
+; Simulator INI Usage ;
++--------+------------+
+; Option ; Usage      ;
++--------+------------+
+
+
++--------------------+
+; Simulator Messages ;
++--------------------+
+Info: *******************************************************************
+Info: Running Quartus II Simulator
+    Info: Version 8.1 Build 163 10/28/2008 SJ Web Edition
+    Info: Processing started: Sun May 24 09:22:35 2026
+Info: Command: quartus_sim --read_settings_files=on --write_settings_files=off IrDecode -c IrDecode
+Info: Using vector source file "D:/lgh2/Ir_Decode2/IrDecode.vwf"
+Info: Option to preserve fewer signal transitions to reduce memory requirements is enabled
+    Info: Simulation has been partitioned into sub-simulations according to the maximum transition count determined by the engine. Transitions from memory will be flushed out to disk at the end of each sub-simulation to reduce memory requirements.
+Info: Simulation partitioned into 1 sub-simulations
+Info: Simulation coverage is       3.30 %
+Info: Number of transitions in simulation is 110
+Info: Quartus II Simulator was successful. 0 errors, 0 warnings
+    Info: Peak virtual memory: 156 megabytes
+    Info: Processing ended: Sun May 24 09:22:35 2026
+    Info: Elapsed time: 00:00:00
+    Info: Total CPU time (on all processors): 00:00:00
+
+

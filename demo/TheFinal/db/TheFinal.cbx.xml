@@ -1,0 +1,6 @@
+<?xml version="1.0" ?>
+<LOG_ROOT>
+	<PROJECT NAME="TheFinal">
+		<CBX_INST_ENTRY INSTANCE_NAME="|TheFinal|lpm_counter0:inst88|lpm_counter:lpm_counter_component" CBX_FILE_NAME="cntr_j9i.tdf"/>
+	</PROJECT>
+</LOG_ROOT>

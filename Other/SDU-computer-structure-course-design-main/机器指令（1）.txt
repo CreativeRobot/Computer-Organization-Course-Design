@@ -1,0 +1,43 @@
+1.load Op[0000]+R[2]+X[2]+Ad[8]
+2.Store Op[0001]+R[2]+X[2]+Ad[8]
+3.Add  Op[0010]+R[2]+X[2]+Ad[8]
+4.Jo Op[0011]+~[4]+Ad[8]
+5.MovSp Op[0100]+~[4]+Ad[8]
+6MovXr Op[0101]+~[4]+Ad[8]
+
+
+7.Push Op[1000]
+8Pop Op[1001]
+9Hlt Op[1010]
+
+
+
+
+
+1.取值周期1
+	Load
+	Store
+	Add
+	Mov
+	JO执行取值周期2
+		Add，Store，Load执行间址周期（立即寻址，寄存器间址，变址寻址，存储器寻址，寄存器寻址）
+			执行各自的执行周期
+		Jo 执行周期
+		MovSp执行
+		MovXr执行周期
+	
+	push
+	pop
+	Hlt执行执行周期
+
+
+Jo 执行周期
+MovSp执行
+MovXr执行周期
+Hlt执行周期
+
+
+
+1.单字节执行和其他取值2
+2.三个指令的间址和JO，两个mov的执行以及JO的执行
+3三个指令各自执行周期

@@ -1,0 +1,602 @@
+Analysis & Synthesis report for TheFinal
+Sun May 24 18:08:42 2026
+Quartus II Version 8.1 Build 163 10/28/2008 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Analysis & Synthesis Source Files Read
+  5. Analysis & Synthesis Resource Usage Summary
+  6. Analysis & Synthesis Resource Utilization by Entity
+  7. General Register Statistics
+  8. Multiplexer Restructuring Statistics (Restructuring Performed)
+  9. Source assignments for lpm_counter0:inst88|lpm_counter:lpm_counter_component
+ 10. Parameter Settings for User Entity Instance: lpm_counter0:inst88|lpm_counter:lpm_counter_component
+ 11. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2008 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                 ;
++------------------------------------+-----------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Sun May 24 18:08:42 2026   ;
+; Quartus II Version                 ; 8.1 Build 163 10/28/2008 SJ Web Edition ;
+; Revision Name                      ; TheFinal                                ;
+; Top-level Entity Name              ; TheFinal                                ;
+; Family                             ; Cyclone II                              ;
+; Total logic elements               ; 206                                     ;
+;     Total combinational functions  ; 206                                     ;
+;     Dedicated logic registers      ; 104                                     ;
+; Total registers                    ; 104                                     ;
+; Total pins                         ; 89                                      ;
+; Total virtual pins                 ; 0                                       ;
+; Total memory bits                  ; 0                                       ;
+; Embedded Multiplier 9-bit elements ; 0                                       ;
+; Total PLLs                         ; 0                                       ;
++------------------------------------+-----------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                            ;
++----------------------------------------------------------------+--------------------+--------------------+
+; Option                                                         ; Setting            ; Default Value      ;
++----------------------------------------------------------------+--------------------+--------------------+
+; Device                                                         ; EP2C8Q208C8        ;                    ;
+; Top-level entity name                                          ; TheFinal           ; TheFinal           ;
+; Family name                                                    ; Cyclone II         ; Stratix II         ;
+; Use Generated Physical Constraints File                        ; Off                ;                    ;
+; Use smart compilation                                          ; Off                ; Off                ;
+; Restructure Multiplexers                                       ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                            ; Off                ; Off                ;
+; Preserve fewer node names                                      ; On                 ; On                 ;
+; Disable OpenCore Plus hardware evaluation                      ; Off                ; Off                ;
+; Verilog Version                                                ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                   ; VHDL93             ; VHDL93             ;
+; State Machine Processing                                       ; Auto               ; Auto               ;
+; Safe State Machine                                             ; Off                ; Off                ;
+; Extract Verilog State Machines                                 ; On                 ; On                 ;
+; Extract VHDL State Machines                                    ; On                 ; On                 ;
+; Ignore Verilog initial constructs                              ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                     ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                 ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                        ; On                 ; On                 ;
+; Parallel Synthesis                                             ; Off                ; Off                ;
+; DSP Block Balancing                                            ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                             ; On                 ; On                 ;
+; Power-Up Don't Care                                            ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                   ; Off                ; Off                ;
+; Remove Duplicate Registers                                     ; On                 ; On                 ;
+; Ignore CARRY Buffers                                           ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                         ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                          ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                      ; Off                ; Off                ;
+; Ignore LCELL Buffers                                           ; Off                ; Off                ;
+; Ignore SOFT Buffers                                            ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                 ; Off                ; Off                ;
+; Optimization Technique                                         ; Balanced           ; Balanced           ;
+; Carry Chain Length                                             ; 70                 ; 70                 ;
+; Auto Carry Chains                                              ; On                 ; On                 ;
+; Auto Open-Drain Pins                                           ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                          ; Off                ; Off                ;
+; Perform gate-level register retiming                           ; Off                ; Off                ;
+; Allow register retiming to trade off Tsu/Tco with Fmax         ; On                 ; On                 ;
+; Auto ROM Replacement                                           ; On                 ; On                 ;
+; Auto RAM Replacement                                           ; On                 ; On                 ;
+; Auto Shift Register Replacement                                ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                  ; On                 ; On                 ;
+; Strict RAM Replacement                                         ; Off                ; Off                ;
+; Allow Synchronous Control Signals                              ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                         ; Off                ; Off                ;
+; Auto RAM to Logic Cell Conversion                              ; Off                ; Off                ;
+; Auto Resource Sharing                                          ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                             ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                             ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                  ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing            ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives              ; Off                ; Off                ;
+; Show Parameter Settings Tables in Synthesis Report             ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                             ; Off                ; Off                ;
+; Synchronization Register Chain Length                          ; 2                  ; 2                  ;
+; PowerPlay Power Optimization                                   ; Normal compilation ; Normal compilation ;
+; HDL message level                                              ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report       ; 100                ; 100                ;
+; Number of Inverted Registers Reported in Synthesis Report      ; 100                ; 100                ;
+; Clock MUX Protection                                           ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                    ; Off                ; Off                ;
+; Block Design Naming                                            ; Auto               ; Auto               ;
+; SDC constraint protection                                      ; Off                ; Off                ;
+; Synthesis Effort                                               ; Auto               ; Auto               ;
+; Allows Asynchronous Clear Usage For Shift Register Replacement ; On                 ; On                 ;
+; Analysis & Synthesis Message Level                             ; Medium             ; Medium             ;
++----------------------------------------------------------------+--------------------+--------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                  ;
++-------------------------------------------+-----------------+------------------------------------+----------------------------------------------------------------------+
+; File Name with User-Entered Path          ; Used in Netlist ; File Type                          ; File Name with Absolute Path                                         ;
++-------------------------------------------+-----------------+------------------------------------+----------------------------------------------------------------------+
+; Components/Alu_Comnents/Alu_high.bdf      ; yes             ; User Block Diagram/Schematic File  ; D:/lgh2/TheFinal/Components/Alu_Comnents/Alu_high.bdf                ;
+; Components/Alu_Comnents/4Bit_Adder.bdf    ; yes             ; User Block Diagram/Schematic File  ; D:/lgh2/TheFinal/Components/Alu_Comnents/4Bit_Adder.bdf              ;
+; Components/Register/Counter.bdf           ; yes             ; User Block Diagram/Schematic File  ; D:/lgh2/TheFinal/Components/Register/Counter.bdf                     ;
+; Components/Logic/8Bit_Decoder.bdf         ; yes             ; User Block Diagram/Schematic File  ; D:/lgh2/TheFinal/Components/Logic/8Bit_Decoder.bdf                   ;
+; Components/Logic/mux_2.bdf                ; yes             ; User Block Diagram/Schematic File  ; D:/lgh2/TheFinal/Components/Logic/mux_2.bdf                          ;
+; Components/Alu_Comnents/PositionChain.bdf ; yes             ; User Block Diagram/Schematic File  ; D:/lgh2/TheFinal/Components/Alu_Comnents/PositionChain.bdf           ;
+; Components/Ir_Decode/Rom_Ad_Decode3.bdf   ; yes             ; User Block Diagram/Schematic File  ; D:/lgh2/TheFinal/Components/Ir_Decode/Rom_Ad_Decode3.bdf             ;
+; Components/Ir_Decode/Rom_Ad_Decode1.bdf   ; yes             ; User Block Diagram/Schematic File  ; D:/lgh2/TheFinal/Components/Ir_Decode/Rom_Ad_Decode1.bdf             ;
+; Components/Ir_Decode/Rom_Ad_Decode2.bdf   ; yes             ; User Block Diagram/Schematic File  ; D:/lgh2/TheFinal/Components/Ir_Decode/Rom_Ad_Decode2.bdf             ;
+; Components/Logic/OutputController.bdf     ; yes             ; User Block Diagram/Schematic File  ; D:/lgh2/TheFinal/Components/Logic/OutputController.bdf               ;
+; Components/Logic/24Decoder.bdf            ; yes             ; User Block Diagram/Schematic File  ; D:/lgh2/TheFinal/Components/Logic/24Decoder.bdf                      ;
+; Components/Logic/multiplexer2_1.bdf       ; yes             ; User Block Diagram/Schematic File  ; D:/lgh2/TheFinal/Components/Logic/multiplexer2_1.bdf                 ;
+; Components/Register/register8.bdf         ; yes             ; User Block Diagram/Schematic File  ; D:/lgh2/TheFinal/Components/Register/register8.bdf                   ;
+; Components/Register/RegisterGroup.bdf     ; yes             ; User Block Diagram/Schematic File  ; D:/lgh2/TheFinal/Components/Register/RegisterGroup.bdf               ;
+; Components/Register/Sp_Register.bdf       ; yes             ; User Block Diagram/Schematic File  ; D:/lgh2/TheFinal/Components/Register/Sp_Register.bdf                 ;
+; Components/Alu_Comnents/Alu.bdf           ; yes             ; User Block Diagram/Schematic File  ; D:/lgh2/TheFinal/Components/Alu_Comnents/Alu.bdf                     ;
+; Components/Alu_Comnents/1Bit_Adder.bdf    ; yes             ; User Block Diagram/Schematic File  ; D:/lgh2/TheFinal/Components/Alu_Comnents/1Bit_Adder.bdf              ;
+; Components/Alu_Comnents/Not_Gate.bdf      ; yes             ; User Block Diagram/Schematic File  ; D:/lgh2/TheFinal/Components/Alu_Comnents/Not_Gate.bdf                ;
+; Components/Alu_Comnents/8Bit_Adder.bdf    ; yes             ; User Block Diagram/Schematic File  ; D:/lgh2/TheFinal/Components/Alu_Comnents/8Bit_Adder.bdf              ;
+; Components/Alu_Comnents/Alu_And_Gate.bdf  ; yes             ; User Block Diagram/Schematic File  ; D:/lgh2/TheFinal/Components/Alu_Comnents/Alu_And_Gate.bdf            ;
+; Components/Alu_Comnents/Alu_And1_Gate.bdf ; yes             ; User Block Diagram/Schematic File  ; D:/lgh2/TheFinal/Components/Alu_Comnents/Alu_And1_Gate.bdf           ;
+; Components/Alu_Comnents/Alu_B_Mux.bdf     ; yes             ; User Block Diagram/Schematic File  ; D:/lgh2/TheFinal/Components/Alu_Comnents/Alu_B_Mux.bdf               ;
+; Components/Alu_Comnents/Alu_Not_Gate.bdf  ; yes             ; User Block Diagram/Schematic File  ; D:/lgh2/TheFinal/Components/Alu_Comnents/Alu_Not_Gate.bdf            ;
+; Components/Alu_Comnents/Alu_Or_Gate.bdf   ; yes             ; User Block Diagram/Schematic File  ; D:/lgh2/TheFinal/Components/Alu_Comnents/Alu_Or_Gate.bdf             ;
+; Components/Alu_Comnents/Alu_Xor_Gate.bdf  ; yes             ; User Block Diagram/Schematic File  ; D:/lgh2/TheFinal/Components/Alu_Comnents/Alu_Xor_Gate.bdf            ;
+; TheFinal.bdf                              ; yes             ; User Block Diagram/Schematic File  ; D:/lgh2/TheFinal/TheFinal.bdf                                        ;
+; Components/Logic/8_To_4.bdf               ; yes             ; User Block Diagram/Schematic File  ; D:/lgh2/TheFinal/Components/Logic/8_To_4.bdf                         ;
+; lpm_counter0.v                            ; yes             ; User Wizard-Generated File         ; D:/lgh2/TheFinal/lpm_counter0.v                                      ;
+; Components/Register/Register_test.bdf     ; yes             ; User Block Diagram/Schematic File  ; D:/lgh2/TheFinal/Components/Register/Register_test.bdf               ;
+; lpm_counter.tdf                           ; yes             ; Megafunction                       ; c:/altera/81/quartus/libraries/megafunctions/lpm_counter.tdf         ;
+; lpm_constant.inc                          ; yes             ; Megafunction                       ; c:/altera/81/quartus/libraries/megafunctions/lpm_constant.inc        ;
+; lpm_decode.inc                            ; yes             ; Megafunction                       ; c:/altera/81/quartus/libraries/megafunctions/lpm_decode.inc          ;
+; lpm_add_sub.inc                           ; yes             ; Megafunction                       ; c:/altera/81/quartus/libraries/megafunctions/lpm_add_sub.inc         ;
+; cmpconst.inc                              ; yes             ; Megafunction                       ; c:/altera/81/quartus/libraries/megafunctions/cmpconst.inc            ;
+; lpm_compare.inc                           ; yes             ; Megafunction                       ; c:/altera/81/quartus/libraries/megafunctions/lpm_compare.inc         ;
+; lpm_counter.inc                           ; yes             ; Megafunction                       ; c:/altera/81/quartus/libraries/megafunctions/lpm_counter.inc         ;
+; dffeea.inc                                ; yes             ; Megafunction                       ; c:/altera/81/quartus/libraries/megafunctions/dffeea.inc              ;
+; alt_synch_counter.inc                     ; yes             ; Megafunction                       ; c:/altera/81/quartus/libraries/megafunctions/alt_synch_counter.inc   ;
+; alt_synch_counter_f.inc                   ; yes             ; Megafunction                       ; c:/altera/81/quartus/libraries/megafunctions/alt_synch_counter_f.inc ;
+; alt_counter_f10ke.inc                     ; yes             ; Megafunction                       ; c:/altera/81/quartus/libraries/megafunctions/alt_counter_f10ke.inc   ;
+; alt_counter_stratix.inc                   ; yes             ; Megafunction                       ; c:/altera/81/quartus/libraries/megafunctions/alt_counter_stratix.inc ;
+; aglobal81.inc                             ; yes             ; Megafunction                       ; c:/altera/81/quartus/libraries/megafunctions/aglobal81.inc           ;
+; db/cntr_j9i.tdf                           ; yes             ; Auto-Generated Megafunction        ; D:/lgh2/TheFinal/db/cntr_j9i.tdf                                     ;
++-------------------------------------------+-----------------+------------------------------------+----------------------------------------------------------------------+
+
+
++-----------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary         ;
++---------------------------------------------+-------+
+; Resource                                    ; Usage ;
++---------------------------------------------+-------+
+; Estimated Total logic elements              ; 206   ;
+;                                             ;       ;
+; Total combinational functions               ; 206   ;
+; Logic element usage by number of LUT inputs ;       ;
+;     -- 4 input functions                    ; 132   ;
+;     -- 3 input functions                    ; 53    ;
+;     -- <=2 input functions                  ; 21    ;
+;                                             ;       ;
+; Logic elements by mode                      ;       ;
+;     -- normal mode                          ; 199   ;
+;     -- arithmetic mode                      ; 7     ;
+;                                             ;       ;
+; Total registers                             ; 104   ;
+;     -- Dedicated logic registers            ; 104   ;
+;     -- I/O registers                        ; 0     ;
+;                                             ;       ;
+; I/O pins                                    ; 89    ;
+; Maximum fan-out node                        ; Cp    ;
+; Maximum fan-out                             ; 106   ;
+; Total fan-out                               ; 1108  ;
+; Average fan-out                             ; 2.78  ;
++---------------------------------------------+-------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                ;
++-------------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+---------------------------------------------------------------------------------------------+--------------+
+; Compilation Hierarchy Node                ; LC Combinationals ; LC Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                         ; Library Name ;
++-------------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+---------------------------------------------------------------------------------------------+--------------+
+; |TheFinal                                 ; 206 (4)           ; 104 (8)      ; 0           ; 0            ; 0       ; 0         ; 89   ; 0            ; |TheFinal                                                                                   ; work         ;
+;    |8Bit_Decoder:inst21|                  ; 2 (2)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|8Bit_Decoder:inst21                                                               ; work         ;
+;    |8Bit_Decoder:inst5|                   ; 5 (5)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|8Bit_Decoder:inst5                                                                ; work         ;
+;    |8Bit_Decoder:inst6|                   ; 6 (6)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|8Bit_Decoder:inst6                                                                ; work         ;
+;    |Alu:inst55|                           ; 7 (0)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Alu:inst55                                                                        ; work         ;
+;       |8Bit_Adder:inst|                   ; 7 (0)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Alu:inst55|8Bit_Adder:inst                                                        ; work         ;
+;          |4Bit_Adder:inst|                ; 3 (0)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Alu:inst55|8Bit_Adder:inst|4Bit_Adder:inst                                        ; work         ;
+;             |1Bit_Adder:inst6|            ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Alu:inst55|8Bit_Adder:inst|4Bit_Adder:inst|1Bit_Adder:inst6                       ; work         ;
+;             |PositionChain:inst4|         ; 2 (2)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Alu:inst55|8Bit_Adder:inst|4Bit_Adder:inst|PositionChain:inst4                    ; work         ;
+;          |Alu_high:inst1|                 ; 4 (0)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Alu:inst55|8Bit_Adder:inst|Alu_high:inst1                                         ; work         ;
+;             |1Bit_Adder:inst5|            ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Alu:inst55|8Bit_Adder:inst|Alu_high:inst1|1Bit_Adder:inst5                        ; work         ;
+;             |1Bit_Adder:inst6|            ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Alu:inst55|8Bit_Adder:inst|Alu_high:inst1|1Bit_Adder:inst6                        ; work         ;
+;             |1Bit_Adder:inst|             ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Alu:inst55|8Bit_Adder:inst|Alu_high:inst1|1Bit_Adder:inst                         ; work         ;
+;             |PositionChain:inst4|         ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Alu:inst55|8Bit_Adder:inst|Alu_high:inst1|PositionChain:inst4                     ; work         ;
+;    |Alu:inst|                             ; 35 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Alu:inst                                                                          ; work         ;
+;       |8Bit_Adder:inst|                   ; 31 (1)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Alu:inst|8Bit_Adder:inst                                                          ; work         ;
+;          |4Bit_Adder:inst|                ; 13 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Alu:inst|8Bit_Adder:inst|4Bit_Adder:inst                                          ; work         ;
+;             |1Bit_Adder:inst5|            ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Alu:inst|8Bit_Adder:inst|4Bit_Adder:inst|1Bit_Adder:inst5                         ; work         ;
+;             |1Bit_Adder:inst6|            ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Alu:inst|8Bit_Adder:inst|4Bit_Adder:inst|1Bit_Adder:inst6                         ; work         ;
+;             |1Bit_Adder:inst7|            ; 3 (3)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Alu:inst|8Bit_Adder:inst|4Bit_Adder:inst|1Bit_Adder:inst7                         ; work         ;
+;             |PositionChain:inst4|         ; 8 (8)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Alu:inst|8Bit_Adder:inst|4Bit_Adder:inst|PositionChain:inst4                      ; work         ;
+;          |Alu_high:inst1|                 ; 17 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Alu:inst|8Bit_Adder:inst|Alu_high:inst1                                           ; work         ;
+;             |1Bit_Adder:inst5|            ; 3 (3)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Alu:inst|8Bit_Adder:inst|Alu_high:inst1|1Bit_Adder:inst5                          ; work         ;
+;             |1Bit_Adder:inst6|            ; 2 (2)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Alu:inst|8Bit_Adder:inst|Alu_high:inst1|1Bit_Adder:inst6                          ; work         ;
+;             |1Bit_Adder:inst7|            ; 2 (2)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Alu:inst|8Bit_Adder:inst|Alu_high:inst1|1Bit_Adder:inst7                          ; work         ;
+;             |1Bit_Adder:inst|             ; 2 (2)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Alu:inst|8Bit_Adder:inst|Alu_high:inst1|1Bit_Adder:inst                           ; work         ;
+;             |PositionChain:inst4|         ; 8 (8)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Alu:inst|8Bit_Adder:inst|Alu_high:inst1|PositionChain:inst4                       ; work         ;
+;       |Alu_B_Mux:inst1|                   ; 4 (0)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Alu:inst|Alu_B_Mux:inst1                                                          ; work         ;
+;          |multiplexer2_1:inst|            ; 4 (4)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Alu:inst|Alu_B_Mux:inst1|multiplexer2_1:inst                                      ; work         ;
+;    |Alu_Or_Gate:inst25|                   ; 3 (3)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Alu_Or_Gate:inst25                                                                ; work         ;
+;    |OutputController:Alu0|                ; 15 (15)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|OutputController:Alu0                                                             ; work         ;
+;    |OutputController:inst89|              ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|OutputController:inst89                                                           ; work         ;
+;    |RegisterGroup:RegisterGroup|          ; 58 (7)            ; 32 (0)       ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|RegisterGroup:RegisterGroup                                                       ; work         ;
+;       |register8:inst1|                   ; 0 (0)             ; 8 (8)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|RegisterGroup:RegisterGroup|register8:inst1                                       ; work         ;
+;       |register8:inst2|                   ; 0 (0)             ; 8 (8)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|RegisterGroup:RegisterGroup|register8:inst2                                       ; work         ;
+;       |register8:inst3|                   ; 0 (0)             ; 8 (8)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|RegisterGroup:RegisterGroup|register8:inst3                                       ; work         ;
+;       |register8:inst|                    ; 51 (51)           ; 8 (8)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|RegisterGroup:RegisterGroup|register8:inst                                        ; work         ;
+;    |Register_test:XR|                     ; 0 (0)             ; 8 (8)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Register_test:XR                                                                  ; work         ;
+;    |Register_test:mdr|                    ; 11 (0)            ; 8 (8)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Register_test:mdr                                                                 ; work         ;
+;       |mux_2:inst12|                      ; 2 (2)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Register_test:mdr|mux_2:inst12                                                    ; work         ;
+;       |mux_2:inst17|                      ; 2 (2)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Register_test:mdr|mux_2:inst17                                                    ; work         ;
+;       |mux_2:inst18|                      ; 2 (2)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Register_test:mdr|mux_2:inst18                                                    ; work         ;
+;       |mux_2:inst19|                      ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Register_test:mdr|mux_2:inst19                                                    ; work         ;
+;       |mux_2:inst20|                      ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Register_test:mdr|mux_2:inst20                                                    ; work         ;
+;       |mux_2:inst21|                      ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Register_test:mdr|mux_2:inst21                                                    ; work         ;
+;       |mux_2:inst22|                      ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Register_test:mdr|mux_2:inst22                                                    ; work         ;
+;       |mux_2:inst23|                      ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Register_test:mdr|mux_2:inst23                                                    ; work         ;
+;    |Rom_Ad_Decode1:inst27|                ; 2 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Rom_Ad_Decode1:inst27                                                             ; work         ;
+;       |Alu_Or_Gate:inst138|               ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Rom_Ad_Decode1:inst27|Alu_Or_Gate:inst138                                         ; work         ;
+;    |Rom_Ad_Decode3:inst96|                ; 6 (3)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Rom_Ad_Decode3:inst96                                                             ; work         ;
+;       |Alu_Or_Gate:inst28|                ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Rom_Ad_Decode3:inst96|Alu_Or_Gate:inst28                                          ; work         ;
+;       |Alu_Or_Gate:inst29|                ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Rom_Ad_Decode3:inst96|Alu_Or_Gate:inst29                                          ; work         ;
+;       |Alu_Or_Gate:inst44|                ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Rom_Ad_Decode3:inst96|Alu_Or_Gate:inst44                                          ; work         ;
+;    |Sp_Register:inst98|                   ; 26 (0)            ; 8 (8)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Sp_Register:inst98                                                                ; work         ;
+;       |Alu:inst27|                        ; 15 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Sp_Register:inst98|Alu:inst27                                                     ; work         ;
+;          |8Bit_Adder:inst|                ; 15 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Sp_Register:inst98|Alu:inst27|8Bit_Adder:inst                                     ; work         ;
+;             |4Bit_Adder:inst|             ; 7 (0)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Sp_Register:inst98|Alu:inst27|8Bit_Adder:inst|4Bit_Adder:inst                     ; work         ;
+;                |1Bit_Adder:inst5|         ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Sp_Register:inst98|Alu:inst27|8Bit_Adder:inst|4Bit_Adder:inst|1Bit_Adder:inst5    ; work         ;
+;                |1Bit_Adder:inst6|         ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Sp_Register:inst98|Alu:inst27|8Bit_Adder:inst|4Bit_Adder:inst|1Bit_Adder:inst6    ; work         ;
+;                |PositionChain:inst4|      ; 5 (5)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Sp_Register:inst98|Alu:inst27|8Bit_Adder:inst|4Bit_Adder:inst|PositionChain:inst4 ; work         ;
+;             |Alu_high:inst1|              ; 8 (0)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Sp_Register:inst98|Alu:inst27|8Bit_Adder:inst|Alu_high:inst1                      ; work         ;
+;                |1Bit_Adder:inst5|         ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Sp_Register:inst98|Alu:inst27|8Bit_Adder:inst|Alu_high:inst1|1Bit_Adder:inst5     ; work         ;
+;                |1Bit_Adder:inst6|         ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Sp_Register:inst98|Alu:inst27|8Bit_Adder:inst|Alu_high:inst1|1Bit_Adder:inst6     ; work         ;
+;                |1Bit_Adder:inst7|         ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Sp_Register:inst98|Alu:inst27|8Bit_Adder:inst|Alu_high:inst1|1Bit_Adder:inst7     ; work         ;
+;                |1Bit_Adder:inst|          ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Sp_Register:inst98|Alu:inst27|8Bit_Adder:inst|Alu_high:inst1|1Bit_Adder:inst      ; work         ;
+;                |PositionChain:inst4|      ; 4 (4)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Sp_Register:inst98|Alu:inst27|8Bit_Adder:inst|Alu_high:inst1|PositionChain:inst4  ; work         ;
+;       |mux_2:inst17|                      ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Sp_Register:inst98|mux_2:inst17                                                   ; work         ;
+;       |mux_2:inst18|                      ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Sp_Register:inst98|mux_2:inst18                                                   ; work         ;
+;       |mux_2:inst19|                      ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Sp_Register:inst98|mux_2:inst19                                                   ; work         ;
+;       |mux_2:inst20|                      ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Sp_Register:inst98|mux_2:inst20                                                   ; work         ;
+;       |mux_2:inst21|                      ; 4 (4)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Sp_Register:inst98|mux_2:inst21                                                   ; work         ;
+;       |mux_2:inst22|                      ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Sp_Register:inst98|mux_2:inst22                                                   ; work         ;
+;       |mux_2:inst23|                      ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Sp_Register:inst98|mux_2:inst23                                                   ; work         ;
+;       |mux_2:inst24|                      ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|Sp_Register:inst98|mux_2:inst24                                                   ; work         ;
+;    |lpm_counter0:inst88|                  ; 8 (0)             ; 8 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|lpm_counter0:inst88                                                               ; work         ;
+;       |lpm_counter:lpm_counter_component| ; 8 (0)             ; 8 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|lpm_counter0:inst88|lpm_counter:lpm_counter_component                             ; work         ;
+;          |cntr_j9i:auto_generated|        ; 8 (8)             ; 8 (8)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|lpm_counter0:inst88|lpm_counter:lpm_counter_component|cntr_j9i:auto_generated     ; work         ;
+;    |mux_2:inst45|                         ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|mux_2:inst45                                                                      ; work         ;
+;    |mux_2:inst46|                         ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|mux_2:inst46                                                                      ; work         ;
+;    |mux_2:inst47|                         ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|mux_2:inst47                                                                      ; work         ;
+;    |mux_2:inst48|                         ; 2 (2)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|mux_2:inst48                                                                      ; work         ;
+;    |mux_2:inst49|                         ; 3 (3)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|mux_2:inst49                                                                      ; work         ;
+;    |mux_2:inst50|                         ; 4 (4)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|mux_2:inst50                                                                      ; work         ;
+;    |mux_2:inst51|                         ; 2 (2)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|mux_2:inst51                                                                      ; work         ;
+;    |mux_2:inst52|                         ; 3 (3)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|mux_2:inst52                                                                      ; work         ;
+;    |register8:A|                          ; 0 (0)             ; 8 (8)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|register8:A                                                                       ; work         ;
+;    |register8:B|                          ; 0 (0)             ; 8 (8)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|register8:B                                                                       ; work         ;
+;    |register8:IR_Register|                ; 0 (0)             ; 8 (8)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|register8:IR_Register                                                             ; work         ;
+;    |register8:MAR|                        ; 0 (0)             ; 8 (8)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |TheFinal|register8:MAR                                                                     ; work         ;
++-------------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+---------------------------------------------------------------------------------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 104   ;
+; Number of registers using Synchronous Clear  ; 4     ;
+; Number of registers using Synchronous Load   ; 4     ;
+; Number of registers using Asynchronous Clear ; 0     ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 88    ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                   ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output         ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------+
+; 3:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; Yes        ; |TheFinal|Register_test:mdr|inst15 ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------+
+
+
++------------------------------------------------------------------------------+
+; Source assignments for lpm_counter0:inst88|lpm_counter:lpm_counter_component ;
++---------------------------+-------+------+-----------------------------------+
+; Assignment                ; Value ; From ; To                                ;
++---------------------------+-------+------+-----------------------------------+
+; SUPPRESS_DA_RULE_INTERNAL ; a101  ; -    ; -                                 ;
+; SUPPRESS_DA_RULE_INTERNAL ; s102  ; -    ; -                                 ;
+; SUPPRESS_DA_RULE_INTERNAL ; s103  ; -    ; -                                 ;
++---------------------------+-------+------+-----------------------------------+
+
+
++----------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: lpm_counter0:inst88|lpm_counter:lpm_counter_component ;
++------------------------+-------------+-------------------------------------------------------------+
+; Parameter Name         ; Value       ; Type                                                        ;
++------------------------+-------------+-------------------------------------------------------------+
+; AUTO_CARRY_CHAINS      ; ON          ; AUTO_CARRY                                                  ;
+; IGNORE_CARRY_BUFFERS   ; OFF         ; IGNORE_CARRY                                                ;
+; AUTO_CASCADE_CHAINS    ; ON          ; AUTO_CASCADE                                                ;
+; IGNORE_CASCADE_BUFFERS ; OFF         ; IGNORE_CASCADE                                              ;
+; LPM_WIDTH              ; 8           ; Signed Integer                                              ;
+; LPM_DIRECTION          ; UP          ; Untyped                                                     ;
+; LPM_MODULUS            ; 0           ; Untyped                                                     ;
+; LPM_AVALUE             ; UNUSED      ; Untyped                                                     ;
+; LPM_SVALUE             ; UNUSED      ; Untyped                                                     ;
+; LPM_PORT_UPDOWN        ; PORT_UNUSED ; Untyped                                                     ;
+; DEVICE_FAMILY          ; Cyclone II  ; Untyped                                                     ;
+; CARRY_CHAIN            ; MANUAL      ; Untyped                                                     ;
+; CARRY_CHAIN_LENGTH     ; 48          ; CARRY_CHAIN_LENGTH                                          ;
+; NOT_GATE_PUSH_BACK     ; ON          ; NOT_GATE_PUSH_BACK                                          ;
+; CARRY_CNT_EN           ; SMART       ; Untyped                                                     ;
+; LABWIDE_SCLR           ; ON          ; Untyped                                                     ;
+; USE_NEW_VERSION        ; TRUE        ; Untyped                                                     ;
+; CBXI_PARAMETER         ; cntr_j9i    ; Untyped                                                     ;
++------------------------+-------------+-------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II Analysis & Synthesis
+    Info: Version 8.1 Build 163 10/28/2008 SJ Web Edition
+    Info: Processing started: Sun May 24 18:08:39 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off TheFinal -c TheFinal
+Info: Found 1 design units, including 1 entities, in source file Components/Logic/HLT.bdf
+    Info: Found entity 1: HLT
+Info: Found 1 design units, including 1 entities, in source file Components/Alu_Comnents/Alu_high.bdf
+    Info: Found entity 1: Alu_high
+Info: Found 1 design units, including 1 entities, in source file Components/Alu_Comnents/4Bit_Adder.bdf
+    Info: Found entity 1: 4Bit_Adder
+Info: Found 1 design units, including 1 entities, in source file Components/Ir_Decode/IrDecode.bdf
+    Info: Found entity 1: IrDecode
+Info: Found 1 design units, including 1 entities, in source file Components/Register/Counter.bdf
+    Info: Found entity 1: Counter
+Info: Found 1 design units, including 1 entities, in source file Components/Logic/8Bit_Decoder.bdf
+    Info: Found entity 1: 8Bit_Decoder
+Info: Found 1 design units, including 1 entities, in source file Components/Logic/8Bit_Tri.bdf
+    Info: Found entity 1: 8Bit_Tri
+Info: Found 1 design units, including 1 entities, in source file Components/Logic/mux_2.bdf
+    Info: Found entity 1: mux_2
+Info: Found 1 design units, including 1 entities, in source file Components/Alu_Comnents/PositionChain.bdf
+    Info: Found entity 1: PositionChain
+Info: Found 1 design units, including 1 entities, in source file Components/Ir_Decode/Rom_Ad_Decode3.bdf
+    Info: Found entity 1: Rom_Ad_Decode3
+Info: Found 1 design units, including 1 entities, in source file Components/Ir_Decode/Rom_Ad_Decode1.bdf
+    Info: Found entity 1: Rom_Ad_Decode1
+Info: Found 1 design units, including 1 entities, in source file Components/Ir_Decode/Rom_Ad_Decode2.bdf
+    Info: Found entity 1: Rom_Ad_Decode2
+Info: Found 1 design units, including 1 entities, in source file Components/Logic/multiplexer3_1.bdf
+    Info: Found entity 1: multiplexer3_1
+Info: Found 1 design units, including 1 entities, in source file Components/Logic/OutputController.bdf
+    Info: Found entity 1: OutputController
+Info: Found 1 design units, including 1 entities, in source file Components/Logic/24Decoder.bdf
+    Info: Found entity 1: 24Decoder
+Info: Found 1 design units, including 1 entities, in source file Components/Logic/multiplexer2_1.bdf
+    Info: Found entity 1: multiplexer2_1
+Info: Found 1 design units, including 1 entities, in source file Components/Register/register8.bdf
+    Info: Found entity 1: register8
+Info: Found 1 design units, including 1 entities, in source file Components/Register/RegisterGroup.bdf
+    Info: Found entity 1: RegisterGroup
+Info: Found 1 design units, including 1 entities, in source file Components/Register/Sp_Register.bdf
+    Info: Found entity 1: Sp_Register
+Info: Found 1 design units, including 1 entities, in source file Components/Alu_Comnents/Alu.bdf
+    Info: Found entity 1: Alu
+Info: Found 1 design units, including 1 entities, in source file Components/Alu_Comnents/1Bit_Adder.bdf
+    Info: Found entity 1: 1Bit_Adder
+Info: Found 1 design units, including 1 entities, in source file Components/Alu_Comnents/Not_Gate.bdf
+    Info: Found entity 1: Not_Gate
+Warning: Can't analyze file -- file D:/lgh2/TheFinal/Components/Alu_Comnents/4Bit_Alu.bdf is missing
+Info: Found 1 design units, including 1 entities, in source file Components/Alu_Comnents/8Bit_Adder.bdf
+    Info: Found entity 1: 8Bit_Adder
+Info: Found 1 design units, including 1 entities, in source file Components/Alu_Comnents/Alu_And_Gate.bdf
+    Info: Found entity 1: Alu_And_Gate
+Info: Found 1 design units, including 1 entities, in source file Components/Alu_Comnents/Alu_And1_Gate.bdf
+    Info: Found entity 1: Alu_And1_Gate
+Info: Found 1 design units, including 1 entities, in source file Components/Alu_Comnents/Alu_B_Mux.bdf
+    Info: Found entity 1: Alu_B_Mux
+Info: Found 1 design units, including 1 entities, in source file Components/Alu_Comnents/alu_decoder.bdf
+    Info: Found entity 1: alu_decoder
+Info: Found 1 design units, including 1 entities, in source file Components/Alu_Comnents/Alu_Not_Gate.bdf
+    Info: Found entity 1: Alu_Not_Gate
+Info: Found 1 design units, including 1 entities, in source file Components/Alu_Comnents/Alu_Or_Gate.bdf
+    Info: Found entity 1: Alu_Or_Gate
+Info: Found 1 design units, including 1 entities, in source file Components/Alu_Comnents/Alu_Xor_Gate.bdf
+    Info: Found entity 1: Alu_Xor_Gate
+Info: Found 1 design units, including 1 entities, in source file Components/Alu_Comnents/ALU8_with_set_model.bdf
+    Info: Found entity 1: ALU8_with_set_model
+Info: Found 1 design units, including 1 entities, in source file TheFinal.bdf
+    Info: Found entity 1: TheFinal
+Info: Found 2 design units, including 1 entities, in source file lpm_fifo0.vhd
+    Info: Found design unit 1: lpm_fifo0-SYN
+    Info: Found entity 1: lpm_fifo0
+Info: Found 1 design units, including 1 entities, in source file Components/Interrupt/Transltor1.bdf
+    Info: Found entity 1: Transltor1
+Info: Found 1 design units, including 1 entities, in source file Components/Interrupt/Interrupt_Decode.bdf
+    Info: Found entity 1: Interrupt_Decode
+Info: Found 1 design units, including 1 entities, in source file Components/Interrupt/Signal_To_Ad.bdf
+    Info: Found entity 1: Signal_To_Ad
+Info: Found 1 design units, including 1 entities, in source file Components/Interrupt/Interrupy_To_Data.bdf
+    Info: Found entity 1: Interrupy_To_Data
+Info: Found 1 design units, including 1 entities, in source file Components/Logic/8_To_4.bdf
+    Info: Found entity 1: 8_To_4
+Info: Found 1 design units, including 1 entities, in source file lpm_counter0.v
+    Info: Found entity 1: lpm_counter0
+Info: Found 1 design units, including 1 entities, in source file Components/Register/Register_test.bdf
+    Info: Found entity 1: Register_test
+Info: Elaborating entity "TheFinal" for the top level hierarchy
+Warning: Block or symbol "Counter" of instance "PC" overlaps another block or symbol
+Warning: Block or symbol "8Bit_Decoder" of instance "inst21" overlaps another block or symbol
+Warning: Block or symbol "Register_test" of instance "XR" overlaps another block or symbol
+Info: Elaborating entity "8Bit_Decoder" for hierarchy "8Bit_Decoder:inst5"
+Info: Elaborating entity "Alu" for hierarchy "Alu:inst"
+Info: Elaborating entity "8Bit_Adder" for hierarchy "Alu:inst|8Bit_Adder:inst"
+Info: Elaborating entity "Alu_high" for hierarchy "Alu:inst|8Bit_Adder:inst|Alu_high:inst1"
+Info: Elaborating entity "1Bit_Adder" for hierarchy "Alu:inst|8Bit_Adder:inst|Alu_high:inst1|1Bit_Adder:inst"
+Info: Elaborating entity "PositionChain" for hierarchy "Alu:inst|8Bit_Adder:inst|Alu_high:inst1|PositionChain:inst4"
+Info: Elaborating entity "4Bit_Adder" for hierarchy "Alu:inst|8Bit_Adder:inst|4Bit_Adder:inst"
+Info: Elaborating entity "Alu_B_Mux" for hierarchy "Alu:inst|Alu_B_Mux:inst1"
+Info: Elaborating entity "multiplexer2_1" for hierarchy "Alu:inst|Alu_B_Mux:inst1|multiplexer2_1:inst"
+Info: Elaborating entity "Not_Gate" for hierarchy "Alu:inst|Alu_B_Mux:inst1|Not_Gate:inst17"
+Info: Elaborating entity "Alu_Or_Gate" for hierarchy "Alu:inst|Alu_Or_Gate:inst14"
+Info: Elaborating entity "Alu_And1_Gate" for hierarchy "Alu:inst|Alu_And1_Gate:inst7"
+Info: Elaborating entity "24Decoder" for hierarchy "Alu:inst|24Decoder:inst11"
+Info: Elaborating entity "Alu_And_Gate" for hierarchy "Alu:inst|Alu_And_Gate:inst3"
+Info: Elaborating entity "Alu_Xor_Gate" for hierarchy "Alu:inst|Alu_Xor_Gate:inst5"
+Info: Elaborating entity "Alu_Not_Gate" for hierarchy "Alu:inst|Alu_Not_Gate:inst6"
+Info: Elaborating entity "register8" for hierarchy "register8:A"
+Info: Elaborating entity "mux_2" for hierarchy "register8:A|mux_2:inst18"
+Info: Elaborating entity "OutputController" for hierarchy "OutputController:Alu0"
+Info: Elaborating entity "Register_test" for hierarchy "Register_test:mdr"
+Info: Elaborating entity "lpm_counter0" for hierarchy "lpm_counter0:inst88"
+Info: Elaborating entity "lpm_counter" for hierarchy "lpm_counter0:inst88|lpm_counter:lpm_counter_component"
+Info: Elaborated megafunction instantiation "lpm_counter0:inst88|lpm_counter:lpm_counter_component"
+Info: Instantiated megafunction "lpm_counter0:inst88|lpm_counter:lpm_counter_component" with the following parameter:
+    Info: Parameter "lpm_direction" = "UP"
+    Info: Parameter "lpm_port_updown" = "PORT_UNUSED"
+    Info: Parameter "lpm_type" = "LPM_COUNTER"
+    Info: Parameter "lpm_width" = "8"
+Info: Found 1 design units, including 1 entities, in source file db/cntr_j9i.tdf
+    Info: Found entity 1: cntr_j9i
+Info: Elaborating entity "cntr_j9i" for hierarchy "lpm_counter0:inst88|lpm_counter:lpm_counter_component|cntr_j9i:auto_generated"
+Info: Elaborating entity "Sp_Register" for hierarchy "Sp_Register:inst98"
+Info: Elaborating entity "RegisterGroup" for hierarchy "RegisterGroup:RegisterGroup"
+Info: Elaborating entity "Rom_Ad_Decode3" for hierarchy "Rom_Ad_Decode3:inst96"
+Info: Elaborating entity "8_To_4" for hierarchy "8_To_4:inst28"
+Info: Elaborating entity "Rom_Ad_Decode1" for hierarchy "Rom_Ad_Decode1:inst27"
+Info: Elaborating entity "Rom_Ad_Decode2" for hierarchy "Rom_Ad_Decode2:inst26"
+Info: Elaborating entity "Counter" for hierarchy "Counter:PC"
+Warning: Tri-state node(s) do not directly drive top-level pin(s)
+    Warning: Converted tri-state buffer "register8:B|inst3" feeding internal logic into a wire
+    Warning: Converted tri-state buffer "register8:B|inst4" feeding internal logic into a wire
+    Warning: Converted tri-state buffer "register8:B|inst5" feeding internal logic into a wire
+    Warning: Converted tri-state buffer "register8:B|inst6" feeding internal logic into a wire
+    Warning: Converted tri-state buffer "register8:B|inst8" feeding internal logic into a wire
+    Warning: Converted tri-state buffer "register8:B|inst10" feeding internal logic into a wire
+    Warning: Converted tri-state buffer "register8:B|inst2" feeding internal logic into a wire
+    Warning: Converted tri-state buffer "register8:B|inst1" feeding internal logic into a wire
+    Warning: Converted tri-state buffer "register8:A|inst3" feeding internal logic into a wire
+    Warning: Converted tri-state buffer "register8:A|inst4" feeding internal logic into a wire
+    Warning: Converted tri-state buffer "register8:A|inst5" feeding internal logic into a wire
+    Warning: Converted tri-state buffer "register8:A|inst6" feeding internal logic into a wire
+    Warning: Converted tri-state buffer "register8:A|inst8" feeding internal logic into a wire
+    Warning: Converted tri-state buffer "register8:A|inst10" feeding internal logic into a wire
+    Warning: Converted tri-state buffer "register8:A|inst2" feeding internal logic into a wire
+    Warning: Converted tri-state buffer "register8:A|inst1" feeding internal logic into a wire
+Warning: Always-enabled tri-state buffer(s) removed
+    Warning: Converted the fanout from the always-enabled tri-state buffer "register8:IR_Register|inst3" to the node "monitor22[5]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "register8:IR_Register|inst4" to the node "monitor22[4]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "register8:IR_Register|inst1" to the node "monitor22[7]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "inst37" to the node "monitor[7]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "inst38" to the node "monitor[6]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "inst39" to the node "monitor[5]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "inst40" to the node "monitor[4]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "inst41" to the node "monitor[3]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "inst42" to the node "monitor[2]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "inst43" to the node "monitor[1]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "inst44" to the node "monitor[0]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "register8:IR_Register|inst2" to the node "monitor22[6]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "register8:IR_Register|inst5" to the node "monitor22[3]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "register8:IR_Register|inst6" to the node "monitor22[2]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "register8:IR_Register|inst8" to the node "monitor22[1]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "register8:IR_Register|inst10" to the node "monitor22[0]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "register8:MAR|inst1" to the node "PC_out[7]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "register8:MAR|inst2" to the node "PC_out[6]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "register8:MAR|inst3" to the node "PC_out[5]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "register8:MAR|inst4" to the node "PC_out[4]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "register8:MAR|inst5" to the node "PC_out[3]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "register8:MAR|inst6" to the node "PC_out[2]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "register8:MAR|inst8" to the node "PC_out[1]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "register8:MAR|inst10" to the node "PC_out[0]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "inst37" to the node "Rom_Ad[7]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "inst38" to the node "Rom_Ad[6]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "inst39" to the node "Rom_Ad[5]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "inst40" to the node "Rom_Ad[4]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "inst41" to the node "Rom_Ad[3]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "inst42" to the node "Rom_Ad[2]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "inst43" to the node "Rom_Ad[1]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "inst44" to the node "Rom_Ad[0]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "register8:MAR|inst1" to the node "Ram_Ad[7]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "register8:MAR|inst2" to the node "Ram_Ad[6]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "register8:MAR|inst3" to the node "Ram_Ad[5]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "register8:MAR|inst4" to the node "Ram_Ad[4]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "register8:MAR|inst5" to the node "Ram_Ad[3]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "register8:MAR|inst6" to the node "Ram_Ad[2]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "register8:MAR|inst8" to the node "Ram_Ad[1]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "register8:MAR|inst10" to the node "Ram_Ad[0]" into a wire
+Warning: Tri-state node(s) do not directly drive top-level pin(s)
+    Warning: Converted the fan-out from the tri-state buffer "register8:IR_Register|inst3" to the node "Rom_Ad_Decode1:inst27|MovSp" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "register8:IR_Register|inst4" to the node "Rom_Ad_Decode1:inst27|MovXr" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "register8:IR_Register|inst1" to the node "Rom_Ad_Decode1:inst27|MovSp" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "register8:IR_Register|inst2" to the node "Rom_Ad_Decode1:inst27|MovSp" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "register8:IR_Register|inst5" to the node "RegisterGroup:RegisterGroup|24Decoder:inst5|inst" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "register8:IR_Register|inst6" to the node "RegisterGroup:RegisterGroup|24Decoder:inst5|inst" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "register8:IR_Register|inst8" to the node "Rom_Ad_Decode1:inst27|JZ00" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "register8:IR_Register|inst10" to the node "Rom_Ad_Decode1:inst27|JZ00" into an OR gate
+Warning: Tri-state node(s) do not directly drive top-level pin(s)
+    Warning: Converted the fan-out from the tri-state buffer "RegisterGroup:RegisterGroup|register8:inst|inst3" to the node "register8:A|inst9" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "RegisterGroup:RegisterGroup|register8:inst|inst2" to the node "register8:A|inst7" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "RegisterGroup:RegisterGroup|register8:inst|inst5" to the node "register8:A|inst13" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "RegisterGroup:RegisterGroup|register8:inst|inst6" to the node "register8:A|inst15" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "RegisterGroup:RegisterGroup|register8:inst|inst10" to the node "register8:A|inst16" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "RegisterGroup:RegisterGroup|register8:inst|inst8" to the node "register8:A|inst14" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "RegisterGroup:RegisterGroup|register8:inst|inst4" to the node "register8:A|inst11" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "RegisterGroup:RegisterGroup|register8:inst|inst1" to the node "register8:A|inst" into an OR gate
+Warning: Design contains 4 input pin(s) that do not drive logic
+    Warning (15610): No output dependent on input pin "Mic_Instru[23]"
+    Warning (15610): No output dependent on input pin "Mic_Instru[22]"
+    Warning (15610): No output dependent on input pin "Mic_Instru[21]"
+    Warning (15610): No output dependent on input pin "Mic_Instru[12]"
+Info: Implemented 367 device resources after synthesis - the final resource count might be different
+    Info: Implemented 25 input pins
+    Info: Implemented 56 output pins
+    Info: Implemented 8 bidirectional pins
+    Info: Implemented 278 logic cells
+Info: Quartus II Analysis & Synthesis was successful. 0 errors, 85 warnings
+    Info: Peak virtual memory: 237 megabytes
+    Info: Processing ended: Sun May 24 18:08:42 2026
+    Info: Elapsed time: 00:00:03
+    Info: Total CPU time (on all processors): 00:00:03
+
+

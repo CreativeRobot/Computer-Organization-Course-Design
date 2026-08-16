@@ -1,0 +1,918 @@
+Analysis & Synthesis report for Alu_om
+Fri Apr 10 23:48:59 2026
+Quartus II Version 8.1 Build 163 10/28/2008 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Analysis & Synthesis Source Files Read
+  5. Analysis & Synthesis Resource Usage Summary
+  6. Analysis & Synthesis Resource Utilization by Entity
+  7. Analysis & Synthesis RAM Summary
+  8. General Register Statistics
+  9. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 10. Source assignments for LPM_ROM:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated
+ 11. Parameter Settings for User Entity Instance: regsiter_en:inst3
+ 12. Parameter Settings for User Entity Instance: regsiter_en:inst3|LPM_FF:inst4
+ 13. Parameter Settings for User Entity Instance: LPM_ROM:inst24
+ 14. Parameter Settings for User Entity Instance: countdevice_8_final:inst22|register_lib:inst1
+ 15. Parameter Settings for User Entity Instance: countdevice_8_final:inst22|register_lib:inst1|LPM_FF:inst4
+ 16. Parameter Settings for User Entity Instance: countdevice_8_final:inst22|selectdevice_param:inst2
+ 17. Parameter Settings for User Entity Instance: alucomb:inst|selectdevice_4to1_param:inst1
+ 18. Parameter Settings for User Entity Instance: alucomb:inst|selectdevice_4to1_param:inst1|selectdevice_param:inst2
+ 19. Parameter Settings for User Entity Instance: alucomb:inst|selectdevice_4to1_param:inst1|selectdevice_param:inst
+ 20. Parameter Settings for User Entity Instance: alucomb:inst|selectdevice_4to1_param:inst1|selectdevice_param:inst1
+ 21. Parameter Settings for User Entity Instance: alucomb:inst|shifter_test:inst3|lpm_mux1:inst|LPM_MUX:LPM_MUX_component
+ 22. Parameter Settings for User Entity Instance: alucomb:inst|selectdevice_4to1_param:inst
+ 23. Parameter Settings for User Entity Instance: alucomb:inst|selectdevice_4to1_param:inst|selectdevice_param:inst2
+ 24. Parameter Settings for User Entity Instance: alucomb:inst|selectdevice_4to1_param:inst|selectdevice_param:inst
+ 25. Parameter Settings for User Entity Instance: alucomb:inst|selectdevice_4to1_param:inst|selectdevice_param:inst1
+ 26. Parameter Settings for User Entity Instance: alucomb:inst|selectdevice_param:inst2
+ 27. Parameter Settings for User Entity Instance: selectdevice_4to1_param:inst19
+ 28. Parameter Settings for User Entity Instance: selectdevice_4to1_param:inst19|selectdevice_param:inst2
+ 29. Parameter Settings for User Entity Instance: selectdevice_4to1_param:inst19|selectdevice_param:inst
+ 30. Parameter Settings for User Entity Instance: selectdevice_4to1_param:inst19|selectdevice_param:inst1
+ 31. Parameter Settings for User Entity Instance: regsiter_en:inst4
+ 32. Parameter Settings for User Entity Instance: regsiter_en:inst4|LPM_FF:inst4
+ 33. Parameter Settings for User Entity Instance: regsiter_en:inst5
+ 34. Parameter Settings for User Entity Instance: regsiter_en:inst5|LPM_FF:inst4
+ 35. Parameter Settings for User Entity Instance: regsiter_en:inst6
+ 36. Parameter Settings for User Entity Instance: regsiter_en:inst6|LPM_FF:inst4
+ 37. Parameter Settings for User Entity Instance: selectdevice_param:inst21
+ 38. Parameter Settings for User Entity Instance: selectdevice_4to1_param:inst20
+ 39. Parameter Settings for User Entity Instance: selectdevice_4to1_param:inst20|selectdevice_param:inst2
+ 40. Parameter Settings for User Entity Instance: selectdevice_4to1_param:inst20|selectdevice_param:inst
+ 41. Parameter Settings for User Entity Instance: selectdevice_4to1_param:inst20|selectdevice_param:inst1
+ 42. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2008 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                 ;
++------------------------------------+-----------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Fri Apr 10 23:48:59 2026   ;
+; Quartus II Version                 ; 8.1 Build 163 10/28/2008 SJ Web Edition ;
+; Revision Name                      ; Alu_om                                  ;
+; Top-level Entity Name              ; alu_subsystem_rom                       ;
+; Family                             ; Cyclone II                              ;
+; Total logic elements               ; 130                                     ;
+;     Total combinational functions  ; 130                                     ;
+;     Dedicated logic registers      ; 40                                      ;
+; Total registers                    ; 40                                      ;
+; Total pins                         ; 58                                      ;
+; Total virtual pins                 ; 0                                       ;
+; Total memory bits                  ; 6,144                                   ;
+; Embedded Multiplier 9-bit elements ; 0                                       ;
+; Total PLLs                         ; 0                                       ;
++------------------------------------+-----------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                            ;
++----------------------------------------------------------------+--------------------+--------------------+
+; Option                                                         ; Setting            ; Default Value      ;
++----------------------------------------------------------------+--------------------+--------------------+
+; Device                                                         ; EP2C8Q208C8        ;                    ;
+; Top-level entity name                                          ; alu_subsystem_rom  ; Alu_om             ;
+; Family name                                                    ; Cyclone II         ; Stratix II         ;
+; Use Generated Physical Constraints File                        ; Off                ;                    ;
+; Use smart compilation                                          ; Off                ; Off                ;
+; Restructure Multiplexers                                       ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                            ; Off                ; Off                ;
+; Preserve fewer node names                                      ; On                 ; On                 ;
+; Disable OpenCore Plus hardware evaluation                      ; Off                ; Off                ;
+; Verilog Version                                                ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                   ; VHDL93             ; VHDL93             ;
+; State Machine Processing                                       ; Auto               ; Auto               ;
+; Safe State Machine                                             ; Off                ; Off                ;
+; Extract Verilog State Machines                                 ; On                 ; On                 ;
+; Extract VHDL State Machines                                    ; On                 ; On                 ;
+; Ignore Verilog initial constructs                              ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                     ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                 ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                        ; On                 ; On                 ;
+; Parallel Synthesis                                             ; Off                ; Off                ;
+; DSP Block Balancing                                            ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                             ; On                 ; On                 ;
+; Power-Up Don't Care                                            ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                   ; Off                ; Off                ;
+; Remove Duplicate Registers                                     ; On                 ; On                 ;
+; Ignore CARRY Buffers                                           ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                         ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                          ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                      ; Off                ; Off                ;
+; Ignore LCELL Buffers                                           ; Off                ; Off                ;
+; Ignore SOFT Buffers                                            ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                 ; Off                ; Off                ;
+; Optimization Technique                                         ; Balanced           ; Balanced           ;
+; Carry Chain Length                                             ; 70                 ; 70                 ;
+; Auto Carry Chains                                              ; On                 ; On                 ;
+; Auto Open-Drain Pins                                           ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                          ; Off                ; Off                ;
+; Perform gate-level register retiming                           ; Off                ; Off                ;
+; Allow register retiming to trade off Tsu/Tco with Fmax         ; On                 ; On                 ;
+; Auto ROM Replacement                                           ; On                 ; On                 ;
+; Auto RAM Replacement                                           ; On                 ; On                 ;
+; Auto Shift Register Replacement                                ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                  ; On                 ; On                 ;
+; Strict RAM Replacement                                         ; Off                ; Off                ;
+; Allow Synchronous Control Signals                              ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                         ; Off                ; Off                ;
+; Auto RAM to Logic Cell Conversion                              ; Off                ; Off                ;
+; Auto Resource Sharing                                          ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                             ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                             ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                  ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing            ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives              ; Off                ; Off                ;
+; Show Parameter Settings Tables in Synthesis Report             ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                             ; Off                ; Off                ;
+; Synchronization Register Chain Length                          ; 2                  ; 2                  ;
+; PowerPlay Power Optimization                                   ; Normal compilation ; Normal compilation ;
+; HDL message level                                              ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report       ; 100                ; 100                ;
+; Number of Inverted Registers Reported in Synthesis Report      ; 100                ; 100                ;
+; Clock MUX Protection                                           ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                    ; Off                ; Off                ;
+; Block Design Naming                                            ; Auto               ; Auto               ;
+; SDC constraint protection                                      ; Off                ; Off                ;
+; Synthesis Effort                                               ; Auto               ; Auto               ;
+; Allows Asynchronous Clear Usage For Shift Register Replacement ; On                 ; On                 ;
+; Analysis & Synthesis Message Level                             ; Medium             ; Medium             ;
++----------------------------------------------------------------+--------------------+--------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                           ;
++------------------------------------------------+-----------------+----------------------------------------+----------------------------------------------------------------------+
+; File Name with User-Entered Path               ; Used in Netlist ; File Type                              ; File Name with Absolute Path                                         ;
++------------------------------------------------+-----------------+----------------------------------------+----------------------------------------------------------------------+
+; ../quatus_projects/2-4Decoder.bdf              ; yes             ; User Block Diagram/Schematic File      ; D:/no game/Code/Computer/quatus_projects/2-4Decoder.bdf              ;
+; ../quatus_projects/addandsubdevice_8.bdf       ; yes             ; User Block Diagram/Schematic File      ; D:/no game/Code/Computer/quatus_projects/addandsubdevice_8.bdf       ;
+; ../quatus_projects/addbus4.bdf                 ; yes             ; User Block Diagram/Schematic File      ; D:/no game/Code/Computer/quatus_projects/addbus4.bdf                 ;
+; ../quatus_projects/adddevice_8.bdf             ; yes             ; User Block Diagram/Schematic File      ; D:/no game/Code/Computer/quatus_projects/adddevice_8.bdf             ;
+; ../quatus_projects/alu_subsystem_rom.bdf       ; yes             ; User Block Diagram/Schematic File      ; D:/no game/Code/Computer/quatus_projects/alu_subsystem_rom.bdf       ;
+; ../quatus_projects/alucomb.bdf                 ; yes             ; User Block Diagram/Schematic File      ; D:/no game/Code/Computer/quatus_projects/alucomb.bdf                 ;
+; ../quatus_projects/countdevice_8.bdf           ; yes             ; User Block Diagram/Schematic File      ; D:/no game/Code/Computer/quatus_projects/countdevice_8.bdf           ;
+; ../quatus_projects/countdevice_8_final.bdf     ; yes             ; User Block Diagram/Schematic File      ; D:/no game/Code/Computer/quatus_projects/countdevice_8_final.bdf     ;
+; ../quatus_projects/fullplus.bdf                ; yes             ; User Block Diagram/Schematic File      ; D:/no game/Code/Computer/quatus_projects/fullplus.bdf                ;
+; ../quatus_projects/halfadd.bdf                 ; yes             ; User Block Diagram/Schematic File      ; D:/no game/Code/Computer/quatus_projects/halfadd.bdf                 ;
+; ../quatus_projects/register_lib.bdf            ; yes             ; User Block Diagram/Schematic File      ; D:/no game/Code/Computer/quatus_projects/register_lib.bdf            ;
+; ../quatus_projects/regsiter_en.bdf             ; yes             ; User Block Diagram/Schematic File      ; D:/no game/Code/Computer/quatus_projects/regsiter_en.bdf             ;
+; ../quatus_projects/selectdevice_4to1_param.bdf ; yes             ; User Block Diagram/Schematic File      ; D:/no game/Code/Computer/quatus_projects/selectdevice_4to1_param.bdf ;
+; ../quatus_projects/selectdevice_param.bdf      ; yes             ; User Block Diagram/Schematic File      ; D:/no game/Code/Computer/quatus_projects/selectdevice_param.bdf      ;
+; ../quatus_projects/shifter_test.bdf            ; yes             ; User Block Diagram/Schematic File      ; D:/no game/Code/Computer/quatus_projects/shifter_test.bdf            ;
+; LPM_FF.tdf                                     ; yes             ; Megafunction                           ; e:/quautus/quartus/libraries/megafunctions/LPM_FF.tdf                ;
+; lpm_constant.inc                               ; yes             ; Megafunction                           ; e:/quautus/quartus/libraries/megafunctions/lpm_constant.inc          ;
+; aglobal81.inc                                  ; yes             ; Megafunction                           ; e:/quautus/quartus/libraries/megafunctions/aglobal81.inc             ;
+; LPM_ROM.tdf                                    ; yes             ; Megafunction                           ; e:/quautus/quartus/libraries/megafunctions/LPM_ROM.tdf               ;
+; altrom.inc                                     ; yes             ; Megafunction                           ; e:/quautus/quartus/libraries/megafunctions/altrom.inc                ;
+; altrom.tdf                                     ; yes             ; Megafunction                           ; e:/quautus/quartus/libraries/megafunctions/altrom.tdf                ;
+; memmodes.inc                                   ; yes             ; Megafunction                           ; e:/quautus/quartus/libraries/others/maxplus2/memmodes.inc            ;
+; lpm_decode.inc                                 ; yes             ; Megafunction                           ; e:/quautus/quartus/libraries/megafunctions/lpm_decode.inc            ;
+; lpm_mux.inc                                    ; yes             ; Megafunction                           ; e:/quautus/quartus/libraries/megafunctions/lpm_mux.inc               ;
+; altqpram.inc                                   ; yes             ; Megafunction                           ; e:/quautus/quartus/libraries/megafunctions/altqpram.inc              ;
+; altsyncram.inc                                 ; yes             ; Megafunction                           ; e:/quautus/quartus/libraries/megafunctions/altsyncram.inc            ;
+; altsyncram.tdf                                 ; yes             ; Megafunction                           ; e:/quautus/quartus/libraries/megafunctions/altsyncram.tdf            ;
+; stratix_ram_block.inc                          ; yes             ; Megafunction                           ; e:/quautus/quartus/libraries/megafunctions/stratix_ram_block.inc     ;
+; a_rdenreg.inc                                  ; yes             ; Megafunction                           ; e:/quautus/quartus/libraries/megafunctions/a_rdenreg.inc             ;
+; altram.inc                                     ; yes             ; Megafunction                           ; e:/quautus/quartus/libraries/megafunctions/altram.inc                ;
+; altdpram.inc                                   ; yes             ; Megafunction                           ; e:/quautus/quartus/libraries/megafunctions/altdpram.inc              ;
+; db/altsyncram_erv.tdf                          ; yes             ; Auto-Generated Megafunction            ; D:/no game/Code/Computer/Alu_rom/db/altsyncram_erv.tdf               ;
+; alu.mif                                        ; yes             ; Auto-Found Memory Initialization File  ; D:/no game/Code/Computer/Alu_rom/alu.mif                             ;
+; lpm_mux1.vhd                                   ; yes             ; Auto-Found Wizard-Generated File       ; D:/no game/Code/Computer/Alu_rom/lpm_mux1.vhd                        ;
+; LPM_MUX.tdf                                    ; yes             ; Megafunction                           ; e:/quautus/quartus/libraries/megafunctions/LPM_MUX.tdf               ;
+; muxlut.inc                                     ; yes             ; Megafunction                           ; e:/quautus/quartus/libraries/megafunctions/muxlut.inc                ;
+; bypassff.inc                                   ; yes             ; Megafunction                           ; e:/quautus/quartus/libraries/megafunctions/bypassff.inc              ;
+; altshift.inc                                   ; yes             ; Megafunction                           ; e:/quautus/quartus/libraries/megafunctions/altshift.inc              ;
+; db/mux_b3e.tdf                                 ; yes             ; Auto-Generated Megafunction            ; D:/no game/Code/Computer/Alu_rom/db/mux_b3e.tdf                      ;
++------------------------------------------------+-----------------+----------------------------------------+----------------------------------------------------------------------+
+
+
++-----------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary         ;
++---------------------------------------------+-------+
+; Resource                                    ; Usage ;
++---------------------------------------------+-------+
+; Estimated Total logic elements              ; 130   ;
+;                                             ;       ;
+; Total combinational functions               ; 130   ;
+; Logic element usage by number of LUT inputs ;       ;
+;     -- 4 input functions                    ; 83    ;
+;     -- 3 input functions                    ; 39    ;
+;     -- <=2 input functions                  ; 8     ;
+;                                             ;       ;
+; Logic elements by mode                      ;       ;
+;     -- normal mode                          ; 130   ;
+;     -- arithmetic mode                      ; 0     ;
+;                                             ;       ;
+; Total registers                             ; 40    ;
+;     -- Dedicated logic registers            ; 40    ;
+;     -- I/O registers                        ; 0     ;
+;                                             ;       ;
+; I/O pins                                    ; 58    ;
+; Total memory bits                           ; 6144  ;
+; Maximum fan-out node                        ; CLK   ;
+; Maximum fan-out                             ; 64    ;
+; Total fan-out                               ; 888   ;
+; Average fan-out                             ; 3.52  ;
++---------------------------------------------+-------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                          ;
++---------------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+---------------------------------------------------------------------------------------------------------------------+--------------+
+; Compilation Hierarchy Node                  ; LC Combinationals ; LC Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                                                 ; Library Name ;
++---------------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+---------------------------------------------------------------------------------------------------------------------+--------------+
+; |alu_subsystem_rom                          ; 130 (0)           ; 40 (0)       ; 6144        ; 0            ; 0       ; 0         ; 58   ; 0            ; |alu_subsystem_rom                                                                                                  ; work         ;
+;    |2-4Decoder:inst17|                      ; 4 (4)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|2-4Decoder:inst17                                                                                ; work         ;
+;    |alucomb:inst|                           ; 76 (3)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|alucomb:inst                                                                                     ; work         ;
+;       |addandsubdevice_8:inst4|             ; 12 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|alucomb:inst|addandsubdevice_8:inst4                                                             ; work         ;
+;          |adddevice_8:inst|                 ; 12 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst                                            ; work         ;
+;             |addbus4:inst1|                 ; 7 (0)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst1                              ; work         ;
+;                |fullplus:inst4|             ; 2 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst1|fullplus:inst4               ; work         ;
+;                   |halfadd:inst2|           ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst1|fullplus:inst4|halfadd:inst2 ; work         ;
+;                |fullplus:inst5|             ; 2 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst1|fullplus:inst5               ; work         ;
+;                   |halfadd:inst2|           ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst1|fullplus:inst5|halfadd:inst2 ; work         ;
+;                |fullplus:inst6|             ; 2 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst1|fullplus:inst6               ; work         ;
+;                   |halfadd:inst2|           ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst1|fullplus:inst6|halfadd:inst2 ; work         ;
+;                |fullplus:inst|              ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst1|fullplus:inst                ; work         ;
+;             |addbus4:inst|                  ; 5 (0)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst                               ; work         ;
+;                |fullplus:inst4|             ; 2 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst|fullplus:inst4                ; work         ;
+;                   |halfadd:inst2|           ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst|fullplus:inst4|halfadd:inst2  ; work         ;
+;                |fullplus:inst5|             ; 1 (0)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst|fullplus:inst5                ; work         ;
+;                   |halfadd:inst2|           ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst|fullplus:inst5|halfadd:inst2  ; work         ;
+;                |fullplus:inst|              ; 2 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst|fullplus:inst                 ; work         ;
+;                   |halfadd:inst2|           ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst|fullplus:inst|halfadd:inst2   ; work         ;
+;       |selectdevice_4to1_param:inst1|       ; 44 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|alucomb:inst|selectdevice_4to1_param:inst1                                                       ; work         ;
+;          |selectdevice_param:inst2|         ; 44 (44)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|alucomb:inst|selectdevice_4to1_param:inst1|selectdevice_param:inst2                              ; work         ;
+;       |selectdevice_4to1_param:inst|        ; 17 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|alucomb:inst|selectdevice_4to1_param:inst                                                        ; work         ;
+;          |selectdevice_param:inst|          ; 17 (17)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|alucomb:inst|selectdevice_4to1_param:inst|selectdevice_param:inst                                ; work         ;
+;    |countdevice_8_final:inst22|             ; 10 (0)            ; 8 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|countdevice_8_final:inst22                                                                       ; work         ;
+;       |countdevice_8:inst|                  ; 9 (0)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|countdevice_8_final:inst22|countdevice_8:inst                                                    ; work         ;
+;          |halfadd:inst2|                    ; 2 (2)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|countdevice_8_final:inst22|countdevice_8:inst|halfadd:inst2                                      ; work         ;
+;          |halfadd:inst3|                    ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|countdevice_8_final:inst22|countdevice_8:inst|halfadd:inst3                                      ; work         ;
+;          |halfadd:inst4|                    ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|countdevice_8_final:inst22|countdevice_8:inst|halfadd:inst4                                      ; work         ;
+;          |halfadd:inst5|                    ; 2 (2)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|countdevice_8_final:inst22|countdevice_8:inst|halfadd:inst5                                      ; work         ;
+;          |halfadd:inst6|                    ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|countdevice_8_final:inst22|countdevice_8:inst|halfadd:inst6                                      ; work         ;
+;          |halfadd:inst7|                    ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|countdevice_8_final:inst22|countdevice_8:inst|halfadd:inst7                                      ; work         ;
+;          |halfadd:inst8|                    ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|countdevice_8_final:inst22|countdevice_8:inst|halfadd:inst8                                      ; work         ;
+;       |register_lib:inst1|                  ; 1 (0)             ; 8 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|countdevice_8_final:inst22|register_lib:inst1                                                    ; work         ;
+;          |lpm_ff:inst4|                     ; 1 (1)             ; 8 (8)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4                                       ; work         ;
+;    |lpm_rom:inst24|                         ; 0 (0)             ; 0 (0)        ; 6144        ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|lpm_rom:inst24                                                                                   ; work         ;
+;       |altrom:srom|                         ; 0 (0)             ; 0 (0)        ; 6144        ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|lpm_rom:inst24|altrom:srom                                                                       ; work         ;
+;          |altsyncram:rom_block|             ; 0 (0)             ; 0 (0)        ; 6144        ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|lpm_rom:inst24|altrom:srom|altsyncram:rom_block                                                  ; work         ;
+;             |altsyncram_erv:auto_generated| ; 0 (0)             ; 0 (0)        ; 6144        ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated                    ; work         ;
+;    |regsiter_en:inst3|                      ; 0 (0)             ; 8 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|regsiter_en:inst3                                                                                ; work         ;
+;       |lpm_ff:inst4|                        ; 0 (0)             ; 8 (8)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|regsiter_en:inst3|lpm_ff:inst4                                                                   ; work         ;
+;    |regsiter_en:inst4|                      ; 0 (0)             ; 8 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|regsiter_en:inst4                                                                                ; work         ;
+;       |lpm_ff:inst4|                        ; 0 (0)             ; 8 (8)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|regsiter_en:inst4|lpm_ff:inst4                                                                   ; work         ;
+;    |regsiter_en:inst5|                      ; 0 (0)             ; 8 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|regsiter_en:inst5                                                                                ; work         ;
+;       |lpm_ff:inst4|                        ; 0 (0)             ; 8 (8)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|regsiter_en:inst5|lpm_ff:inst4                                                                   ; work         ;
+;    |regsiter_en:inst6|                      ; 0 (0)             ; 8 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|regsiter_en:inst6                                                                                ; work         ;
+;       |lpm_ff:inst4|                        ; 0 (0)             ; 8 (8)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|regsiter_en:inst6|lpm_ff:inst4                                                                   ; work         ;
+;    |selectdevice_4to1_param:inst19|         ; 16 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|selectdevice_4to1_param:inst19                                                                   ; work         ;
+;       |selectdevice_param:inst2|            ; 16 (16)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|selectdevice_4to1_param:inst19|selectdevice_param:inst2                                          ; work         ;
+;    |selectdevice_4to1_param:inst20|         ; 16 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|selectdevice_4to1_param:inst20                                                                   ; work         ;
+;       |selectdevice_param:inst2|            ; 16 (16)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|selectdevice_4to1_param:inst20|selectdevice_param:inst2                                          ; work         ;
+;    |selectdevice_param:inst21|              ; 8 (8)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |alu_subsystem_rom|selectdevice_param:inst21                                                                        ; work         ;
++---------------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+---------------------------------------------------------------------------------------------------------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis RAM Summary                                                                                                                                                    ;
++------------------------------------------------------------------------------------------+------+------+--------------+--------------+--------------+--------------+------+---------+
+; Name                                                                                     ; Type ; Mode ; Port A Depth ; Port A Width ; Port B Depth ; Port B Width ; Size ; MIF     ;
++------------------------------------------------------------------------------------------+------+------+--------------+--------------+--------------+--------------+------+---------+
+; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ALTSYNCRAM ; AUTO ; ROM  ; 256          ; 24           ; --           ; --           ; 6144 ; alu.mif ;
++------------------------------------------------------------------------------------------+------+------+--------------+--------------+--------------+--------------+------+---------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 40    ;
+; Number of registers using Synchronous Clear  ; 0     ;
+; Number of registers using Synchronous Load   ; 0     ;
+; Number of registers using Asynchronous Clear ; 40    ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 32    ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                                                ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-------------------------------------------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                                      ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-------------------------------------------------------------------------------------------------+
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |alu_subsystem_rom|selectdevice_4to1_param:inst20|selectdevice_param:inst2|inst2[6]             ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |alu_subsystem_rom|selectdevice_4to1_param:inst19|selectdevice_param:inst2|inst2[0]             ;
+; 6:1                ; 8 bits    ; 32 LEs        ; 32 LEs               ; 0 LEs                  ; No         ; |alu_subsystem_rom|alucomb:inst|selectdevice_4to1_param:inst1|selectdevice_param:inst2|inst2[7] ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-------------------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------+
+; Source assignments for LPM_ROM:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated ;
++---------------------------------+--------------------+------+----------------------------------------+
+; Assignment                      ; Value              ; From ; To                                     ;
++---------------------------------+--------------------+------+----------------------------------------+
+; OPTIMIZE_POWER_DURING_SYNTHESIS ; NORMAL_COMPILATION ; -    ; -                                      ;
++---------------------------------+--------------------+------+----------------------------------------+
+
+
++----------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: regsiter_en:inst3 ;
++----------------+-------+---------------------------------------+
+; Parameter Name ; Value ; Type                                  ;
++----------------+-------+---------------------------------------+
+; W              ; 8     ; Untyped                               ;
++----------------+-------+---------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: regsiter_en:inst3|LPM_FF:inst4 ;
++------------------------+------------+---------------------------------------+
+; Parameter Name         ; Value      ; Type                                  ;
++------------------------+------------+---------------------------------------+
+; LPM_WIDTH              ; 8          ; Untyped                               ;
+; LPM_AVALUE             ; UNUSED     ; Untyped                               ;
+; LPM_SVALUE             ; UNUSED     ; Untyped                               ;
+; LPM_FFTYPE             ; DFF        ; Untyped                               ;
+; DEVICE_FAMILY          ; Cyclone II ; Untyped                               ;
+; CBXI_PARAMETER         ; NOTHING    ; Untyped                               ;
+; AUTO_CARRY_CHAINS      ; ON         ; AUTO_CARRY                            ;
+; IGNORE_CARRY_BUFFERS   ; OFF        ; IGNORE_CARRY                          ;
+; AUTO_CASCADE_CHAINS    ; ON         ; AUTO_CASCADE                          ;
+; IGNORE_CASCADE_BUFFERS ; OFF        ; IGNORE_CASCADE                        ;
++------------------------+------------+---------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: LPM_ROM:inst24 ;
++------------------------+--------------+---------------------+
+; Parameter Name         ; Value        ; Type                ;
++------------------------+--------------+---------------------+
+; LPM_WIDTH              ; 24           ; Untyped             ;
+; LPM_WIDTHAD            ; 8            ; Untyped             ;
+; LPM_NUMWORDS           ; 256          ; Untyped             ;
+; LPM_ADDRESS_CONTROL    ; REGISTERED   ; Untyped             ;
+; LPM_OUTDATA            ; UNREGISTERED ; Untyped             ;
+; LPM_FILE               ; alu.mif      ; Untyped             ;
+; DEVICE_FAMILY          ; Cyclone II   ; Untyped             ;
+; AUTO_CARRY_CHAINS      ; ON           ; AUTO_CARRY          ;
+; IGNORE_CARRY_BUFFERS   ; OFF          ; IGNORE_CARRY        ;
+; AUTO_CASCADE_CHAINS    ; ON           ; AUTO_CASCADE        ;
+; IGNORE_CASCADE_BUFFERS ; OFF          ; IGNORE_CASCADE      ;
++------------------------+--------------+---------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: countdevice_8_final:inst22|register_lib:inst1 ;
++----------------+-------+-------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                              ;
++----------------+-------+-------------------------------------------------------------------+
+; W              ; 8     ; Untyped                                                           ;
++----------------+-------+-------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: countdevice_8_final:inst22|register_lib:inst1|LPM_FF:inst4 ;
++------------------------+------------+-------------------------------------------------------------------+
+; Parameter Name         ; Value      ; Type                                                              ;
++------------------------+------------+-------------------------------------------------------------------+
+; LPM_WIDTH              ; 8          ; Untyped                                                           ;
+; LPM_AVALUE             ; UNUSED     ; Untyped                                                           ;
+; LPM_SVALUE             ; UNUSED     ; Untyped                                                           ;
+; LPM_FFTYPE             ; DFF        ; Untyped                                                           ;
+; DEVICE_FAMILY          ; Cyclone II ; Untyped                                                           ;
+; CBXI_PARAMETER         ; NOTHING    ; Untyped                                                           ;
+; AUTO_CARRY_CHAINS      ; ON         ; AUTO_CARRY                                                        ;
+; IGNORE_CARRY_BUFFERS   ; OFF        ; IGNORE_CARRY                                                      ;
+; AUTO_CASCADE_CHAINS    ; ON         ; AUTO_CASCADE                                                      ;
+; IGNORE_CASCADE_BUFFERS ; OFF        ; IGNORE_CASCADE                                                    ;
++------------------------+------------+-------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: countdevice_8_final:inst22|selectdevice_param:inst2 ;
++----------------+-------+-------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                    ;
++----------------+-------+-------------------------------------------------------------------------+
+; W              ; 8     ; Untyped                                                                 ;
++----------------+-------+-------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: alucomb:inst|selectdevice_4to1_param:inst1 ;
++----------------+-------+----------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                           ;
++----------------+-------+----------------------------------------------------------------+
+; W              ; 9     ; Untyped                                                        ;
++----------------+-------+----------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: alucomb:inst|selectdevice_4to1_param:inst1|selectdevice_param:inst2 ;
++----------------+-------+-----------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                    ;
++----------------+-------+-----------------------------------------------------------------------------------------+
+; W              ; 9     ; Untyped                                                                                 ;
++----------------+-------+-----------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: alucomb:inst|selectdevice_4to1_param:inst1|selectdevice_param:inst ;
++----------------+-------+----------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                   ;
++----------------+-------+----------------------------------------------------------------------------------------+
+; W              ; 9     ; Untyped                                                                                ;
++----------------+-------+----------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: alucomb:inst|selectdevice_4to1_param:inst1|selectdevice_param:inst1 ;
++----------------+-------+-----------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                    ;
++----------------+-------+-----------------------------------------------------------------------------------------+
+; W              ; 9     ; Untyped                                                                                 ;
++----------------+-------+-----------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: alucomb:inst|shifter_test:inst3|lpm_mux1:inst|LPM_MUX:LPM_MUX_component ;
++------------------------+------------+--------------------------------------------------------------------------------+
+; Parameter Name         ; Value      ; Type                                                                           ;
++------------------------+------------+--------------------------------------------------------------------------------+
+; AUTO_CARRY_CHAINS      ; ON         ; AUTO_CARRY                                                                     ;
+; IGNORE_CARRY_BUFFERS   ; OFF        ; IGNORE_CARRY                                                                   ;
+; AUTO_CASCADE_CHAINS    ; ON         ; AUTO_CASCADE                                                                   ;
+; IGNORE_CASCADE_BUFFERS ; OFF        ; IGNORE_CASCADE                                                                 ;
+; LPM_WIDTH              ; 9          ; Signed Integer                                                                 ;
+; LPM_SIZE               ; 4          ; Signed Integer                                                                 ;
+; LPM_WIDTHS             ; 2          ; Signed Integer                                                                 ;
+; LPM_PIPELINE           ; 0          ; Signed Integer                                                                 ;
+; CBXI_PARAMETER         ; mux_b3e    ; Untyped                                                                        ;
+; DEVICE_FAMILY          ; Cyclone II ; Untyped                                                                        ;
++------------------------+------------+--------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: alucomb:inst|selectdevice_4to1_param:inst ;
++----------------+-------+---------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                          ;
++----------------+-------+---------------------------------------------------------------+
+; W              ; 8     ; Untyped                                                       ;
++----------------+-------+---------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: alucomb:inst|selectdevice_4to1_param:inst|selectdevice_param:inst2 ;
++----------------+-------+----------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                   ;
++----------------+-------+----------------------------------------------------------------------------------------+
+; W              ; 8     ; Untyped                                                                                ;
++----------------+-------+----------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: alucomb:inst|selectdevice_4to1_param:inst|selectdevice_param:inst ;
++----------------+-------+---------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                  ;
++----------------+-------+---------------------------------------------------------------------------------------+
+; W              ; 8     ; Untyped                                                                               ;
++----------------+-------+---------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: alucomb:inst|selectdevice_4to1_param:inst|selectdevice_param:inst1 ;
++----------------+-------+----------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                   ;
++----------------+-------+----------------------------------------------------------------------------------------+
+; W              ; 8     ; Untyped                                                                                ;
++----------------+-------+----------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: alucomb:inst|selectdevice_param:inst2 ;
++----------------+-------+-----------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                      ;
++----------------+-------+-----------------------------------------------------------+
+; W              ; 8     ; Untyped                                                   ;
++----------------+-------+-----------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: selectdevice_4to1_param:inst19 ;
++----------------+-------+----------------------------------------------------+
+; Parameter Name ; Value ; Type                                               ;
++----------------+-------+----------------------------------------------------+
+; W              ; 8     ; Untyped                                            ;
++----------------+-------+----------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: selectdevice_4to1_param:inst19|selectdevice_param:inst2 ;
++----------------+-------+-----------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                        ;
++----------------+-------+-----------------------------------------------------------------------------+
+; W              ; 8     ; Untyped                                                                     ;
++----------------+-------+-----------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: selectdevice_4to1_param:inst19|selectdevice_param:inst ;
++----------------+-------+----------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                       ;
++----------------+-------+----------------------------------------------------------------------------+
+; W              ; 8     ; Untyped                                                                    ;
++----------------+-------+----------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: selectdevice_4to1_param:inst19|selectdevice_param:inst1 ;
++----------------+-------+-----------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                        ;
++----------------+-------+-----------------------------------------------------------------------------+
+; W              ; 8     ; Untyped                                                                     ;
++----------------+-------+-----------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: regsiter_en:inst4 ;
++----------------+-------+---------------------------------------+
+; Parameter Name ; Value ; Type                                  ;
++----------------+-------+---------------------------------------+
+; W              ; 8     ; Untyped                               ;
++----------------+-------+---------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: regsiter_en:inst4|LPM_FF:inst4 ;
++------------------------+------------+---------------------------------------+
+; Parameter Name         ; Value      ; Type                                  ;
++------------------------+------------+---------------------------------------+
+; LPM_WIDTH              ; 8          ; Untyped                               ;
+; LPM_AVALUE             ; UNUSED     ; Untyped                               ;
+; LPM_SVALUE             ; UNUSED     ; Untyped                               ;
+; LPM_FFTYPE             ; DFF        ; Untyped                               ;
+; DEVICE_FAMILY          ; Cyclone II ; Untyped                               ;
+; CBXI_PARAMETER         ; NOTHING    ; Untyped                               ;
+; AUTO_CARRY_CHAINS      ; ON         ; AUTO_CARRY                            ;
+; IGNORE_CARRY_BUFFERS   ; OFF        ; IGNORE_CARRY                          ;
+; AUTO_CASCADE_CHAINS    ; ON         ; AUTO_CASCADE                          ;
+; IGNORE_CASCADE_BUFFERS ; OFF        ; IGNORE_CASCADE                        ;
++------------------------+------------+---------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: regsiter_en:inst5 ;
++----------------+-------+---------------------------------------+
+; Parameter Name ; Value ; Type                                  ;
++----------------+-------+---------------------------------------+
+; W              ; 8     ; Untyped                               ;
++----------------+-------+---------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: regsiter_en:inst5|LPM_FF:inst4 ;
++------------------------+------------+---------------------------------------+
+; Parameter Name         ; Value      ; Type                                  ;
++------------------------+------------+---------------------------------------+
+; LPM_WIDTH              ; 8          ; Untyped                               ;
+; LPM_AVALUE             ; UNUSED     ; Untyped                               ;
+; LPM_SVALUE             ; UNUSED     ; Untyped                               ;
+; LPM_FFTYPE             ; DFF        ; Untyped                               ;
+; DEVICE_FAMILY          ; Cyclone II ; Untyped                               ;
+; CBXI_PARAMETER         ; NOTHING    ; Untyped                               ;
+; AUTO_CARRY_CHAINS      ; ON         ; AUTO_CARRY                            ;
+; IGNORE_CARRY_BUFFERS   ; OFF        ; IGNORE_CARRY                          ;
+; AUTO_CASCADE_CHAINS    ; ON         ; AUTO_CASCADE                          ;
+; IGNORE_CASCADE_BUFFERS ; OFF        ; IGNORE_CASCADE                        ;
++------------------------+------------+---------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: regsiter_en:inst6 ;
++----------------+-------+---------------------------------------+
+; Parameter Name ; Value ; Type                                  ;
++----------------+-------+---------------------------------------+
+; W              ; 8     ; Untyped                               ;
++----------------+-------+---------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: regsiter_en:inst6|LPM_FF:inst4 ;
++------------------------+------------+---------------------------------------+
+; Parameter Name         ; Value      ; Type                                  ;
++------------------------+------------+---------------------------------------+
+; LPM_WIDTH              ; 8          ; Untyped                               ;
+; LPM_AVALUE             ; UNUSED     ; Untyped                               ;
+; LPM_SVALUE             ; UNUSED     ; Untyped                               ;
+; LPM_FFTYPE             ; DFF        ; Untyped                               ;
+; DEVICE_FAMILY          ; Cyclone II ; Untyped                               ;
+; CBXI_PARAMETER         ; NOTHING    ; Untyped                               ;
+; AUTO_CARRY_CHAINS      ; ON         ; AUTO_CARRY                            ;
+; IGNORE_CARRY_BUFFERS   ; OFF        ; IGNORE_CARRY                          ;
+; AUTO_CASCADE_CHAINS    ; ON         ; AUTO_CASCADE                          ;
+; IGNORE_CASCADE_BUFFERS ; OFF        ; IGNORE_CASCADE                        ;
++------------------------+------------+---------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: selectdevice_param:inst21 ;
++----------------+-------+-----------------------------------------------+
+; Parameter Name ; Value ; Type                                          ;
++----------------+-------+-----------------------------------------------+
+; W              ; 8     ; Untyped                                       ;
++----------------+-------+-----------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: selectdevice_4to1_param:inst20 ;
++----------------+-------+----------------------------------------------------+
+; Parameter Name ; Value ; Type                                               ;
++----------------+-------+----------------------------------------------------+
+; W              ; 8     ; Untyped                                            ;
++----------------+-------+----------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: selectdevice_4to1_param:inst20|selectdevice_param:inst2 ;
++----------------+-------+-----------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                        ;
++----------------+-------+-----------------------------------------------------------------------------+
+; W              ; 8     ; Untyped                                                                     ;
++----------------+-------+-----------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: selectdevice_4to1_param:inst20|selectdevice_param:inst ;
++----------------+-------+----------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                       ;
++----------------+-------+----------------------------------------------------------------------------+
+; W              ; 8     ; Untyped                                                                    ;
++----------------+-------+----------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: selectdevice_4to1_param:inst20|selectdevice_param:inst1 ;
++----------------+-------+-----------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                        ;
++----------------+-------+-----------------------------------------------------------------------------+
+; W              ; 8     ; Untyped                                                                     ;
++----------------+-------+-----------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II Analysis & Synthesis
+    Info: Version 8.1 Build 163 10/28/2008 SJ Web Edition
+    Info: Processing started: Fri Apr 10 23:48:57 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off Alu_om -c Alu_om
+Warning: Ignored assignments for entity "alu_subsystem_rom" -- entity does not exist in design
+    Warning: Assignment of entity set_global_assignment -name LL_ROOT_REGION ON -section_id "Root Region" is ignored
+    Warning: Assignment of entity set_global_assignment -name LL_MEMBER_STATE LOCKED -section_id "Root Region" is ignored
+    Warning: Assignment of entity set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top is ignored
+    Warning: Assignment of entity set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top is ignored
+    Warning: Assignment of entity set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top is ignored
+    Warning: Assignment of entity set_global_assignment -name PARTITION_IMPORT_ASSIGNMENTS ON -section_id Top is ignored
+    Warning: Assignment of entity set_global_assignment -name PARTITION_IMPORT_EXISTING_ASSIGNMENTS REPLACE_CONFLICTING -section_id Top is ignored
+    Warning: Assignment of entity set_global_assignment -name PARTITION_IMPORT_EXISTING_LOGICLOCK_REGIONS REPLACE_CONFLICTING -section_id Top is ignored
+    Warning: Assignment of entity set_global_assignment -name PARTITION_IMPORT_PIN_ASSIGNMENTS ON -section_id Top is ignored
+    Warning: Assignment of entity set_global_assignment -name PARTITION_IMPORT_PROMOTE_ASSIGNMENTS ON -section_id Top is ignored
+    Warning: Assignment of entity set_global_assignment -name PARTITION_TYPE STANDARD_PARTITION -section_id Top is ignored
+Info: Found 1 design units, including 1 entities, in source file ../quatus_projects/2-4Decoder.bdf
+    Info: Found entity 1: 2-4Decoder
+Info: Found 1 design units, including 1 entities, in source file ../quatus_projects/3-8decoder.bdf
+    Info: Found entity 1: 3-8decoder
+Info: Found 1 design units, including 1 entities, in source file ../quatus_projects/addandsubdevice_8.bdf
+    Info: Found entity 1: addandsubdevice_8
+Info: Found 1 design units, including 1 entities, in source file ../quatus_projects/addbus4.bdf
+    Info: Found entity 1: addbus4
+Info: Found 1 design units, including 1 entities, in source file ../quatus_projects/adddevice.bdf
+    Info: Found entity 1: adddevice
+Info: Found 1 design units, including 1 entities, in source file ../quatus_projects/adddevice_8.bdf
+    Info: Found entity 1: adddevice_8
+Info: Found 1 design units, including 1 entities, in source file ../quatus_projects/ALU_8_74181_bing78182.bdf
+    Info: Found entity 1: ALU_8_74181_bing78182
+Info: Found 1 design units, including 1 entities, in source file ../quatus_projects/ALU_8_74181_chuan.bdf
+    Info: Found entity 1: ALU_8_74181_chuan
+Info: Found 1 design units, including 1 entities, in source file ../quatus_projects/alu_subsystem.bdf
+    Info: Found entity 1: alu_subsystem
+Info: Found 1 design units, including 1 entities, in source file ../quatus_projects/alu_subsystem_rom.bdf
+    Info: Found entity 1: alu_subsystem_rom
+Info: Found 1 design units, including 1 entities, in source file ../quatus_projects/alucomb.bdf
+    Info: Found entity 1: alucomb
+Info: Found 1 design units, including 1 entities, in source file ../quatus_projects/countdevice_8.bdf
+    Info: Found entity 1: countdevice_8
+Info: Found 1 design units, including 1 entities, in source file ../quatus_projects/countdevice_8_final.bdf
+    Info: Found entity 1: countdevice_8_final
+Info: Found 1 design units, including 1 entities, in source file ../quatus_projects/fullplus.bdf
+    Info: Found entity 1: fullplus
+Info: Found 1 design units, including 1 entities, in source file ../quatus_projects/halfadd.bdf
+    Info: Found entity 1: halfadd
+Info: Found 1 design units, including 1 entities, in source file ../quatus_projects/register_lib.bdf
+    Info: Found entity 1: register_lib
+Info: Found 1 design units, including 1 entities, in source file ../quatus_projects/register_trigger.bdf
+    Info: Found entity 1: register_trigger
+Info: Found 1 design units, including 1 entities, in source file ../quatus_projects/regsiter_en.bdf
+    Info: Found entity 1: regsiter_en
+Info: Found 1 design units, including 1 entities, in source file ../quatus_projects/selectdevice.bdf
+    Info: Found entity 1: selectdevice
+Info: Found 1 design units, including 1 entities, in source file ../quatus_projects/selectdevice_4to1_9width.bdf
+    Info: Found entity 1: selectdevice_4to1_9width
+Info: Found 1 design units, including 1 entities, in source file ../quatus_projects/selectdevice_4to1_param.bdf
+    Info: Found entity 1: selectdevice_4to1_param
+Info: Found 1 design units, including 1 entities, in source file ../quatus_projects/selectdevice_param.bdf
+    Info: Found entity 1: selectdevice_param
+Info: Found 1 design units, including 1 entities, in source file ../quatus_projects/shifter.bdf
+    Info: Found entity 1: shifter
+Info: Found 1 design units, including 1 entities, in source file ../quatus_projects/shifter_improved.bdf
+    Info: Found entity 1: shifter_improved
+Info: Found 1 design units, including 1 entities, in source file ../quatus_projects/shifter_test.bdf
+    Info: Found entity 1: shifter_test
+Info: Found 1 design units, including 1 entities, in source file ../quatus_projects/test_fadd.bdf
+    Info: Found entity 1: test_fadd
+Info: Found 1 design units, including 1 entities, in source file ../Alu_om.bdf
+    Info: Found entity 1: Alu_om
+Info: Elaborating entity "alu_subsystem_rom" for the top level hierarchy
+Warning: Can't find a definition for parameter LPM_FILE -- assuming alu.mif was intended to be a quoted string
+Info: Elaborating entity "regsiter_en" for hierarchy "regsiter_en:inst3"
+Info: Elaborating entity "LPM_FF" for hierarchy "regsiter_en:inst3|LPM_FF:inst4"
+Info: Elaborated megafunction instantiation "regsiter_en:inst3|LPM_FF:inst4"
+Info: Instantiated megafunction "regsiter_en:inst3|LPM_FF:inst4" with the following parameter:
+    Info: Parameter "LPM_FFTYPE" = "DFF"
+    Info: Parameter "LPM_WIDTH" = "8"
+Info: Elaborating entity "2-4Decoder" for hierarchy "2-4Decoder:inst17"
+Info: Elaborating entity "LPM_ROM" for hierarchy "LPM_ROM:inst24"
+Info: Elaborated megafunction instantiation "LPM_ROM:inst24"
+Info: Instantiated megafunction "LPM_ROM:inst24" with the following parameter:
+    Info: Parameter "LPM_ADDRESS_CONTROL" = "REGISTERED"
+    Info: Parameter "LPM_FILE" = "alu.mif"
+    Info: Parameter "LPM_NUMWORDS" = "256"
+    Info: Parameter "LPM_OUTDATA" = "UNREGISTERED"
+    Info: Parameter "LPM_WIDTH" = "24"
+    Info: Parameter "LPM_WIDTHAD" = "8"
+Info: Elaborating entity "altrom" for hierarchy "LPM_ROM:inst24|altrom:srom"
+Warning: Assertion warning: altrom does not support Cyclone II device family -- attempting best-case memory conversions, but power-up states will be different for Cyclone II devices
+Info: Elaborated megafunction instantiation "LPM_ROM:inst24|altrom:srom", which is child of megafunction instantiation "LPM_ROM:inst24"
+Info: Elaborating entity "altsyncram" for hierarchy "LPM_ROM:inst24|altrom:srom|altsyncram:rom_block"
+Info: Elaborated megafunction instantiation "LPM_ROM:inst24|altrom:srom|altsyncram:rom_block", which is child of megafunction instantiation "LPM_ROM:inst24"
+Info: Found 1 design units, including 1 entities, in source file db/altsyncram_erv.tdf
+    Info: Found entity 1: altsyncram_erv
+Info: Elaborating entity "altsyncram_erv" for hierarchy "LPM_ROM:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated"
+Info: Elaborating entity "countdevice_8_final" for hierarchy "countdevice_8_final:inst22"
+Info: Elaborating entity "countdevice_8" for hierarchy "countdevice_8_final:inst22|countdevice_8:inst"
+Info: Elaborating entity "halfadd" for hierarchy "countdevice_8_final:inst22|countdevice_8:inst|halfadd:inst8"
+Info: Elaborating entity "register_lib" for hierarchy "countdevice_8_final:inst22|register_lib:inst1"
+Info: Elaborating entity "LPM_FF" for hierarchy "countdevice_8_final:inst22|register_lib:inst1|LPM_FF:inst4"
+Info: Elaborated megafunction instantiation "countdevice_8_final:inst22|register_lib:inst1|LPM_FF:inst4"
+Info: Instantiated megafunction "countdevice_8_final:inst22|register_lib:inst1|LPM_FF:inst4" with the following parameter:
+    Info: Parameter "LPM_FFTYPE" = "DFF"
+    Info: Parameter "LPM_WIDTH" = "8"
+Info: Elaborating entity "selectdevice_param" for hierarchy "countdevice_8_final:inst22|selectdevice_param:inst2"
+Info: Elaborating entity "alucomb" for hierarchy "alucomb:inst"
+Info: Elaborating entity "selectdevice_4to1_param" for hierarchy "alucomb:inst|selectdevice_4to1_param:inst1"
+Info: Elaborating entity "selectdevice_param" for hierarchy "alucomb:inst|selectdevice_4to1_param:inst1|selectdevice_param:inst2"
+Info: Elaborating entity "addandsubdevice_8" for hierarchy "alucomb:inst|addandsubdevice_8:inst4"
+Info: Elaborating entity "adddevice_8" for hierarchy "alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst"
+Info: Elaborating entity "addbus4" for hierarchy "alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst"
+Info: Elaborating entity "fullplus" for hierarchy "alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst|fullplus:inst6"
+Info: Elaborating entity "shifter_test" for hierarchy "alucomb:inst|shifter_test:inst3"
+Warning: No superset bus at connection
+Warning: Using design file lpm_mux1.vhd, which is not specified as a design file for the current project, but contains definitions for 2 design units and 1 entities in project
+    Info: Found design unit 1: lpm_mux1-SYN
+    Info: Found entity 1: lpm_mux1
+Info: Elaborating entity "lpm_mux1" for hierarchy "alucomb:inst|shifter_test:inst3|lpm_mux1:inst"
+Info: Elaborating entity "LPM_MUX" for hierarchy "alucomb:inst|shifter_test:inst3|lpm_mux1:inst|LPM_MUX:LPM_MUX_component"
+Info: Elaborated megafunction instantiation "alucomb:inst|shifter_test:inst3|lpm_mux1:inst|LPM_MUX:LPM_MUX_component"
+Info: Instantiated megafunction "alucomb:inst|shifter_test:inst3|lpm_mux1:inst|LPM_MUX:LPM_MUX_component" with the following parameter:
+    Info: Parameter "LPM_WIDTH" = "9"
+    Info: Parameter "LPM_SIZE" = "4"
+    Info: Parameter "LPM_WIDTHS" = "2"
+    Info: Parameter "LPM_PIPELINE" = "0"
+    Info: Parameter "LPM_TYPE" = "LPM_MUX"
+    Info: Parameter "LPM_HINT" = "UNUSED"
+Info: Found 1 design units, including 1 entities, in source file db/mux_b3e.tdf
+    Info: Found entity 1: mux_b3e
+Info: Elaborating entity "mux_b3e" for hierarchy "alucomb:inst|shifter_test:inst3|lpm_mux1:inst|LPM_MUX:LPM_MUX_component|mux_b3e:auto_generated"
+Info: Elaborating entity "selectdevice_4to1_param" for hierarchy "alucomb:inst|selectdevice_4to1_param:inst"
+Warning: Always-enabled tri-state buffer(s) removed
+    Warning: Converted the fanout from the always-enabled tri-state buffer "lpm_rom:inst24|otri[15]" to the node "uIR[15]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "lpm_rom:inst24|otri[14]" to the node "uIR[14]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "lpm_rom:inst24|otri[13]" to the node "uIR[13]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "lpm_rom:inst24|otri[12]" to the node "uIR[12]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "lpm_rom:inst24|otri[23]" to the node "uIR[23]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "lpm_rom:inst24|otri[22]" to the node "uIR[22]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "lpm_rom:inst24|otri[21]" to the node "uIR[21]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "lpm_rom:inst24|otri[20]" to the node "uIR[20]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "lpm_rom:inst24|otri[19]" to the node "uIR[19]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "lpm_rom:inst24|otri[18]" to the node "uIR[18]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "lpm_rom:inst24|otri[17]" to the node "uIR[17]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "lpm_rom:inst24|otri[16]" to the node "uIR[16]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "lpm_rom:inst24|otri[11]" to the node "uIR[11]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "lpm_rom:inst24|otri[10]" to the node "uIR[10]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "lpm_rom:inst24|otri[9]" to the node "uIR[9]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "lpm_rom:inst24|otri[8]" to the node "uIR[8]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "lpm_rom:inst24|otri[7]" to the node "uIR[7]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "lpm_rom:inst24|otri[6]" to the node "uIR[6]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "lpm_rom:inst24|otri[5]" to the node "uIR[5]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "lpm_rom:inst24|otri[4]" to the node "uIR[4]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "lpm_rom:inst24|otri[3]" to the node "uIR[3]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "lpm_rom:inst24|otri[2]" to the node "uIR[2]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "lpm_rom:inst24|otri[1]" to the node "uIR[1]" into a wire
+    Warning: Converted the fanout from the always-enabled tri-state buffer "lpm_rom:inst24|otri[0]" to the node "uIR[0]" into a wire
+Warning: Tri-state node(s) do not directly drive top-level pin(s)
+    Warning: Converted the fan-out from the tri-state buffer "lpm_rom:inst24|otri[23]" to the node "selectdevice_param:inst21|inst1[7]" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "lpm_rom:inst24|otri[22]" to the node "selectdevice_param:inst21|inst1[6]" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "lpm_rom:inst24|otri[21]" to the node "selectdevice_param:inst21|inst1[5]" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "lpm_rom:inst24|otri[20]" to the node "selectdevice_param:inst21|inst1[4]" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "lpm_rom:inst24|otri[19]" to the node "selectdevice_param:inst21|inst1[3]" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "lpm_rom:inst24|otri[18]" to the node "selectdevice_param:inst21|inst1[2]" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "lpm_rom:inst24|otri[17]" to the node "selectdevice_param:inst21|inst1[1]" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "lpm_rom:inst24|otri[16]" to the node "selectdevice_param:inst21|inst1[0]" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "lpm_rom:inst24|otri[11]" to the node "selectdevice_4to1_param:inst20|selectdevice_param:inst2|inst2[6]" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "lpm_rom:inst24|otri[10]" to the node "selectdevice_4to1_param:inst20|selectdevice_param:inst2|inst2[6]" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "lpm_rom:inst24|otri[9]" to the node "selectdevice_4to1_param:inst19|selectdevice_param:inst2|inst2[7]" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "lpm_rom:inst24|otri[8]" to the node "selectdevice_4to1_param:inst19|selectdevice_param:inst2|inst2[7]" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "lpm_rom:inst24|otri[7]" to the node "selectdevice_param:inst21|inst1[7]" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "lpm_rom:inst24|otri[6]" to the node "2-4Decoder:inst17|inst1" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "lpm_rom:inst24|otri[5]" to the node "2-4Decoder:inst17|inst3" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "lpm_rom:inst24|otri[4]" to the node "2-4Decoder:inst17|inst2" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "lpm_rom:inst24|otri[3]" to the node "alucomb:inst|selectdevice_4to1_param:inst1|selectdevice_param:inst2|inst2[0]" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "lpm_rom:inst24|otri[2]" to the node "alucomb:inst|selectdevice_4to1_param:inst1|selectdevice_param:inst2|inst2[7]" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "lpm_rom:inst24|otri[1]" to the node "alucomb:inst|selectdevice_4to1_param:inst1|selectdevice_param:inst2|inst2[0]" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "lpm_rom:inst24|otri[0]" to the node "alucomb:inst|selectdevice_4to1_param:inst|selectdevice_param:inst|inst2[7]" into an OR gate
+Info: Implemented 244 device resources after synthesis - the final resource count might be different
+    Info: Implemented 2 input pins
+    Info: Implemented 56 output pins
+    Info: Implemented 162 logic cells
+    Info: Implemented 24 RAM segments
+Info: Quartus II Analysis & Synthesis was successful. 0 errors, 62 warnings
+    Info: Peak virtual memory: 260 megabytes
+    Info: Processing ended: Fri Apr 10 23:48:59 2026
+    Info: Elapsed time: 00:00:02
+    Info: Total CPU time (on all processors): 00:00:02
+
+

@@ -1,0 +1,16 @@
+Fitter Status : Successful - Wed Apr 08 19:46:10 2026
+Quartus II 64-Bit Version : 13.0.0 Build 156 04/24/2013 SJ Full Version
+Revision Name : fullplus
+Top-level Entity Name : alu_subsystem_rom
+Family : Cyclone II
+Device : EP2C8Q208C8
+Timing Models : Final
+Total logic elements : 156 / 8,256 ( 2 % )
+    Total combinational functions : 143 / 8,256 ( 2 % )
+    Dedicated logic registers : 40 / 8,256 ( < 1 % )
+Total registers : 40
+Total pins : 58 / 138 ( 42 % )
+Total virtual pins : 0
+Total memory bits : 6,144 / 165,888 ( 4 % )
+Embedded Multiplier 9-bit elements : 0 / 36 ( 0 % )
+Total PLLs : 0 / 2 ( 0 % )

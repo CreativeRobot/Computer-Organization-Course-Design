@@ -1,0 +1,324 @@
+Classic Timing Analyzer report for Counter
+Sun May 24 14:48:36 2026
+Quartus II Version 8.1 Build 163 10/28/2008 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Timing Analyzer Summary
+  3. Timing Analyzer Settings
+  4. Clock Settings Summary
+  5. Clock Setup: 'CP'
+  6. tsu
+  7. tco
+  8. tpd
+  9. th
+ 10. Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2008 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------+
+; Timing Analyzer Summary                                                                                                                          ;
++------------------------------+-------+---------------+----------------------------------+--------+--------+------------+----------+--------------+
+; Type                         ; Slack ; Required Time ; Actual Time                      ; From   ; To     ; From Clock ; To Clock ; Failed Paths ;
++------------------------------+-------+---------------+----------------------------------+--------+--------+------------+----------+--------------+
+; Worst-case tsu               ; N/A   ; None          ; 6.967 ns                         ; Add1   ; inst11 ; --         ; CP       ; 0            ;
+; Worst-case tco               ; N/A   ; None          ; 9.516 ns                         ; inst14 ; Q[1]   ; CP         ; --       ; 0            ;
+; Worst-case tpd               ; N/A   ; None          ; 11.241 ns                        ; R      ; Q[0]   ; --         ; --       ; 0            ;
+; Worst-case th                ; N/A   ; None          ; -4.674 ns                        ; D[6]   ; inst7  ; --         ; CP       ; 0            ;
+; Clock Setup: 'CP'            ; N/A   ; None          ; 336.02 MHz ( period = 2.976 ns ) ; inst13 ; inst5  ; CP         ; CP       ; 0            ;
+; Total number of failed paths ;       ;               ;                                  ;        ;        ;            ;          ; 0            ;
++------------------------------+-------+---------------+----------------------------------+--------+--------+------------+----------+--------------+
+
+
++--------------------------------------------------------------------------------------------------------------------+
+; Timing Analyzer Settings                                                                                           ;
++---------------------------------------------------------------------+--------------------+------+----+-------------+
+; Option                                                              ; Setting            ; From ; To ; Entity Name ;
++---------------------------------------------------------------------+--------------------+------+----+-------------+
+; Device Name                                                         ; EP2C8Q208C8        ;      ;    ;             ;
+; Timing Models                                                       ; Final              ;      ;    ;             ;
+; Default hold multicycle                                             ; Same as Multicycle ;      ;    ;             ;
+; Cut paths between unrelated clock domains                           ; On                 ;      ;    ;             ;
+; Cut off read during write signal paths                              ; On                 ;      ;    ;             ;
+; Cut off feedback from I/O pins                                      ; On                 ;      ;    ;             ;
+; Report Combined Fast/Slow Timing                                    ; Off                ;      ;    ;             ;
+; Ignore Clock Settings                                               ; Off                ;      ;    ;             ;
+; Analyze latches as synchronous elements                             ; On                 ;      ;    ;             ;
+; Enable Recovery/Removal analysis                                    ; Off                ;      ;    ;             ;
+; Enable Clock Latency                                                ; Off                ;      ;    ;             ;
+; Use TimeQuest Timing Analyzer                                       ; Off                ;      ;    ;             ;
+; Minimum Core Junction Temperature                                   ; 0                  ;      ;    ;             ;
+; Maximum Core Junction Temperature                                   ; 85                 ;      ;    ;             ;
+; Number of source nodes to report per destination node               ; 10                 ;      ;    ;             ;
+; Number of destination nodes to report                               ; 10                 ;      ;    ;             ;
+; Number of paths to report                                           ; 200                ;      ;    ;             ;
+; Report Minimum Timing Checks                                        ; Off                ;      ;    ;             ;
+; Use Fast Timing Models                                              ; Off                ;      ;    ;             ;
+; Report IO Paths Separately                                          ; Off                ;      ;    ;             ;
+; Perform Multicorner Analysis                                        ; On                 ;      ;    ;             ;
+; Reports the worst-case path for each clock domain and analysis      ; Off                ;      ;    ;             ;
+; Removes common clock path pessimism (CCPP) during slack computation ; Off                ;      ;    ;             ;
+; Output I/O Timing Endpoint                                          ; Near End           ;      ;    ;             ;
++---------------------------------------------------------------------+--------------------+------+----+-------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Settings Summary                                                                                                                                                             ;
++-----------------+--------------------+----------+------------------+---------------+--------------+----------+-----------------------+---------------------+--------+--------------+
+; Clock Node Name ; Clock Setting Name ; Type     ; Fmax Requirement ; Early Latency ; Late Latency ; Based on ; Multiply Base Fmax by ; Divide Base Fmax by ; Offset ; Phase offset ;
++-----------------+--------------------+----------+------------------+---------------+--------------+----------+-----------------------+---------------------+--------+--------------+
+; CP              ;                    ; User Pin ; None             ; 0.000 ns      ; 0.000 ns     ; --       ; N/A                   ; N/A                 ; N/A    ;              ;
++-----------------+--------------------+----------+------------------+---------------+--------------+----------+-----------------------+---------------------+--------+--------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Setup: 'CP'                                                                                                                                                                    ;
++-------+------------------------------------------------+--------+--------+------------+----------+-----------------------------+---------------------------+-------------------------+
+; Slack ; Actual fmax (period)                           ; From   ; To     ; From Clock ; To Clock ; Required Setup Relationship ; Required Longest P2P Time ; Actual Longest P2P Time ;
++-------+------------------------------------------------+--------+--------+------------+----------+-----------------------------+---------------------------+-------------------------+
+; N/A   ; 336.02 MHz ( period = 2.976 ns )               ; inst13 ; inst5  ; CP         ; CP       ; None                        ; None                      ; 2.712 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; inst15 ; inst11 ; CP         ; CP       ; None                        ; None                      ; 2.509 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; inst15 ; inst7  ; CP         ; CP       ; None                        ; None                      ; 2.497 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; inst15 ; inst5  ; CP         ; CP       ; None                        ; None                      ; 2.495 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; inst15 ; inst9  ; CP         ; CP       ; None                        ; None                      ; 2.490 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; inst7  ; inst5  ; CP         ; CP       ; None                        ; None                      ; 2.321 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; inst14 ; inst11 ; CP         ; CP       ; None                        ; None                      ; 2.307 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; inst14 ; inst7  ; CP         ; CP       ; None                        ; None                      ; 2.295 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; inst14 ; inst5  ; CP         ; CP       ; None                        ; None                      ; 2.293 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; inst14 ; inst9  ; CP         ; CP       ; None                        ; None                      ; 2.288 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; inst16 ; inst11 ; CP         ; CP       ; None                        ; None                      ; 2.143 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; inst16 ; inst7  ; CP         ; CP       ; None                        ; None                      ; 2.131 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; inst16 ; inst5  ; CP         ; CP       ; None                        ; None                      ; 2.129 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; inst16 ; inst9  ; CP         ; CP       ; None                        ; None                      ; 2.124 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; inst11 ; inst5  ; CP         ; CP       ; None                        ; None                      ; 2.090 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; inst15 ; inst13 ; CP         ; CP       ; None                        ; None                      ; 2.023 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; inst9  ; inst5  ; CP         ; CP       ; None                        ; None                      ; 1.916 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; inst14 ; inst13 ; CP         ; CP       ; None                        ; None                      ; 1.821 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; inst14 ; inst15 ; CP         ; CP       ; None                        ; None                      ; 1.815 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; inst5  ; inst5  ; CP         ; CP       ; None                        ; None                      ; 1.808 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; inst9  ; inst7  ; CP         ; CP       ; None                        ; None                      ; 1.786 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; inst13 ; inst7  ; CP         ; CP       ; None                        ; None                      ; 1.730 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; inst13 ; inst9  ; CP         ; CP       ; None                        ; None                      ; 1.719 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; inst13 ; inst11 ; CP         ; CP       ; None                        ; None                      ; 1.678 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; inst16 ; inst13 ; CP         ; CP       ; None                        ; None                      ; 1.657 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; inst16 ; inst15 ; CP         ; CP       ; None                        ; None                      ; 1.651 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; inst11 ; inst7  ; CP         ; CP       ; None                        ; None                      ; 1.566 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; inst11 ; inst9  ; CP         ; CP       ; None                        ; None                      ; 1.557 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; inst16 ; inst14 ; CP         ; CP       ; None                        ; None                      ; 1.355 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; inst15 ; inst15 ; CP         ; CP       ; None                        ; None                      ; 0.501 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; inst14 ; inst14 ; CP         ; CP       ; None                        ; None                      ; 0.501 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; inst16 ; inst16 ; CP         ; CP       ; None                        ; None                      ; 0.501 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; inst13 ; inst13 ; CP         ; CP       ; None                        ; None                      ; 0.501 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; inst7  ; inst7  ; CP         ; CP       ; None                        ; None                      ; 0.501 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; inst11 ; inst11 ; CP         ; CP       ; None                        ; None                      ; 0.501 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; inst9  ; inst9  ; CP         ; CP       ; None                        ; None                      ; 0.501 ns                ;
++-------+------------------------------------------------+--------+--------+------------+----------+-----------------------------+---------------------------+-------------------------+
+
+
++--------------------------------------------------------------+
+; tsu                                                          ;
++-------+--------------+------------+------+--------+----------+
+; Slack ; Required tsu ; Actual tsu ; From ; To     ; To Clock ;
++-------+--------------+------------+------+--------+----------+
+; N/A   ; None         ; 6.967 ns   ; Add1 ; inst11 ; CP       ;
+; N/A   ; None         ; 6.955 ns   ; Add1 ; inst7  ; CP       ;
+; N/A   ; None         ; 6.953 ns   ; Add1 ; inst5  ; CP       ;
+; N/A   ; None         ; 6.948 ns   ; Add1 ; inst9  ; CP       ;
+; N/A   ; None         ; 6.481 ns   ; Add1 ; inst13 ; CP       ;
+; N/A   ; None         ; 6.475 ns   ; Add1 ; inst15 ; CP       ;
+; N/A   ; None         ; 6.314 ns   ; W    ; inst5  ; CP       ;
+; N/A   ; None         ; 6.179 ns   ; Add1 ; inst14 ; CP       ;
+; N/A   ; None         ; 5.831 ns   ; W    ; inst7  ; CP       ;
+; N/A   ; None         ; 5.829 ns   ; W    ; inst11 ; CP       ;
+; N/A   ; None         ; 5.828 ns   ; W    ; inst9  ; CP       ;
+; N/A   ; None         ; 5.826 ns   ; W    ; inst13 ; CP       ;
+; N/A   ; None         ; 5.820 ns   ; W    ; inst15 ; CP       ;
+; N/A   ; None         ; 5.819 ns   ; W    ; inst14 ; CP       ;
+; N/A   ; None         ; 5.789 ns   ; W    ; inst16 ; CP       ;
+; N/A   ; None         ; 5.635 ns   ; Add1 ; inst16 ; CP       ;
+; N/A   ; None         ; 5.301 ns   ; D[1] ; inst14 ; CP       ;
+; N/A   ; None         ; 5.282 ns   ; D[2] ; inst15 ; CP       ;
+; N/A   ; None         ; 5.212 ns   ; D[3] ; inst13 ; CP       ;
+; N/A   ; None         ; 5.062 ns   ; D[0] ; inst16 ; CP       ;
+; N/A   ; None         ; 4.975 ns   ; D[4] ; inst11 ; CP       ;
+; N/A   ; None         ; 4.957 ns   ; D[5] ; inst9  ; CP       ;
+; N/A   ; None         ; 4.949 ns   ; D[7] ; inst5  ; CP       ;
+; N/A   ; None         ; 4.940 ns   ; D[6] ; inst7  ; CP       ;
++-------+--------------+------------+------+--------+----------+
+
+
++----------------------------------------------------------------+
+; tco                                                            ;
++-------+--------------+------------+--------+------+------------+
+; Slack ; Required tco ; Actual tco ; From   ; To   ; From Clock ;
++-------+--------------+------------+--------+------+------------+
+; N/A   ; None         ; 9.516 ns   ; inst14 ; Q[1] ; CP         ;
+; N/A   ; None         ; 9.498 ns   ; inst16 ; Q[0] ; CP         ;
+; N/A   ; None         ; 9.178 ns   ; inst11 ; Q[4] ; CP         ;
+; N/A   ; None         ; 9.119 ns   ; inst7  ; Q[6] ; CP         ;
+; N/A   ; None         ; 9.098 ns   ; inst9  ; Q[5] ; CP         ;
+; N/A   ; None         ; 9.076 ns   ; inst15 ; Q[2] ; CP         ;
+; N/A   ; None         ; 8.757 ns   ; inst5  ; Q[7] ; CP         ;
+; N/A   ; None         ; 8.499 ns   ; inst13 ; Q[3] ; CP         ;
++-------+--------------+------------+--------+------+------------+
+
+
++-----------------------------------------------------------+
+; tpd                                                       ;
++-------+-------------------+-----------------+------+------+
+; Slack ; Required P2P Time ; Actual P2P Time ; From ; To   ;
++-------+-------------------+-----------------+------+------+
+; N/A   ; None              ; 11.241 ns       ; R    ; Q[0] ;
+; N/A   ; None              ; 11.231 ns       ; R    ; Q[1] ;
+; N/A   ; None              ; 11.051 ns       ; R    ; Q[5] ;
+; N/A   ; None              ; 11.051 ns       ; R    ; Q[6] ;
+; N/A   ; None              ; 11.045 ns       ; R    ; Q[3] ;
+; N/A   ; None              ; 11.045 ns       ; R    ; Q[4] ;
+; N/A   ; None              ; 11.041 ns       ; R    ; Q[7] ;
+; N/A   ; None              ; 11.025 ns       ; R    ; Q[2] ;
++-------+-------------------+-----------------+------+------+
+
+
++--------------------------------------------------------------------+
+; th                                                                 ;
++---------------+-------------+-----------+------+--------+----------+
+; Minimum Slack ; Required th ; Actual th ; From ; To     ; To Clock ;
++---------------+-------------+-----------+------+--------+----------+
+; N/A           ; None        ; -4.674 ns ; D[6] ; inst7  ; CP       ;
+; N/A           ; None        ; -4.683 ns ; D[7] ; inst5  ; CP       ;
+; N/A           ; None        ; -4.691 ns ; D[5] ; inst9  ; CP       ;
+; N/A           ; None        ; -4.709 ns ; D[4] ; inst11 ; CP       ;
+; N/A           ; None        ; -4.796 ns ; D[0] ; inst16 ; CP       ;
+; N/A           ; None        ; -4.946 ns ; D[3] ; inst13 ; CP       ;
+; N/A           ; None        ; -5.016 ns ; D[2] ; inst15 ; CP       ;
+; N/A           ; None        ; -5.035 ns ; D[1] ; inst14 ; CP       ;
+; N/A           ; None        ; -5.308 ns ; W    ; inst5  ; CP       ;
+; N/A           ; None        ; -5.369 ns ; Add1 ; inst16 ; CP       ;
+; N/A           ; None        ; -5.523 ns ; W    ; inst16 ; CP       ;
+; N/A           ; None        ; -5.553 ns ; W    ; inst14 ; CP       ;
+; N/A           ; None        ; -5.554 ns ; W    ; inst15 ; CP       ;
+; N/A           ; None        ; -5.560 ns ; W    ; inst13 ; CP       ;
+; N/A           ; None        ; -5.562 ns ; W    ; inst9  ; CP       ;
+; N/A           ; None        ; -5.563 ns ; W    ; inst11 ; CP       ;
+; N/A           ; None        ; -5.565 ns ; W    ; inst7  ; CP       ;
+; N/A           ; None        ; -5.913 ns ; Add1 ; inst14 ; CP       ;
+; N/A           ; None        ; -6.209 ns ; Add1 ; inst15 ; CP       ;
+; N/A           ; None        ; -6.215 ns ; Add1 ; inst13 ; CP       ;
+; N/A           ; None        ; -6.682 ns ; Add1 ; inst9  ; CP       ;
+; N/A           ; None        ; -6.687 ns ; Add1 ; inst5  ; CP       ;
+; N/A           ; None        ; -6.689 ns ; Add1 ; inst7  ; CP       ;
+; N/A           ; None        ; -6.701 ns ; Add1 ; inst11 ; CP       ;
++---------------+-------------+-----------+------+--------+----------+
+
+
++--------------------------+
+; Timing Analyzer Messages ;
++--------------------------+
+Info: *******************************************************************
+Info: Running Quartus II Classic Timing Analyzer
+    Info: Version 8.1 Build 163 10/28/2008 SJ Web Edition
+    Info: Processing started: Sun May 24 14:48:36 2026
+Info: Command: quartus_tan --read_settings_files=off --write_settings_files=off Counter -c Counter --timing_analysis_only
+Warning: Found pins functioning as undefined clocks and/or memory enables
+    Info: Assuming node "CP" is an undefined clock
+Info: Clock "CP" has Internal fmax of 336.02 MHz between source register "inst13" and destination register "inst5" (period= 2.976 ns)
+    Info: + Longest register to register delay is 2.712 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LCFF_X29_Y3_N9; Fanout = 6; REG Node = 'inst13'
+        Info: 2: + IC(0.813 ns) + CELL(0.651 ns) = 1.464 ns; Loc. = LCCOMB_X29_Y3_N26; Fanout = 1; COMB Node = 'mux_2:inst17|inst3~179'
+        Info: 3: + IC(0.364 ns) + CELL(0.206 ns) = 2.034 ns; Loc. = LCCOMB_X29_Y3_N28; Fanout = 1; COMB Node = 'mux_2:inst17|inst3~180'
+        Info: 4: + IC(0.364 ns) + CELL(0.206 ns) = 2.604 ns; Loc. = LCCOMB_X29_Y3_N24; Fanout = 1; COMB Node = 'mux_2:inst17|inst3~181'
+        Info: 5: + IC(0.000 ns) + CELL(0.108 ns) = 2.712 ns; Loc. = LCFF_X29_Y3_N25; Fanout = 2; REG Node = 'inst5'
+        Info: Total cell delay = 1.171 ns ( 43.18 % )
+        Info: Total interconnect delay = 1.541 ns ( 56.82 % )
+    Info: - Smallest clock skew is 0.000 ns
+        Info: + Shortest clock path from clock "CP" to destination register is 2.882 ns
+            Info: 1: + IC(0.000 ns) + CELL(1.150 ns) = 1.150 ns; Loc. = PIN_131; Fanout = 1; CLK Node = 'CP'
+            Info: 2: + IC(0.136 ns) + CELL(0.000 ns) = 1.286 ns; Loc. = CLKCTRL_G6; Fanout = 8; COMB Node = 'CP~clkctrl'
+            Info: 3: + IC(0.930 ns) + CELL(0.666 ns) = 2.882 ns; Loc. = LCFF_X29_Y3_N25; Fanout = 2; REG Node = 'inst5'
+            Info: Total cell delay = 1.816 ns ( 63.01 % )
+            Info: Total interconnect delay = 1.066 ns ( 36.99 % )
+        Info: - Longest clock path from clock "CP" to source register is 2.882 ns
+            Info: 1: + IC(0.000 ns) + CELL(1.150 ns) = 1.150 ns; Loc. = PIN_131; Fanout = 1; CLK Node = 'CP'
+            Info: 2: + IC(0.136 ns) + CELL(0.000 ns) = 1.286 ns; Loc. = CLKCTRL_G6; Fanout = 8; COMB Node = 'CP~clkctrl'
+            Info: 3: + IC(0.930 ns) + CELL(0.666 ns) = 2.882 ns; Loc. = LCFF_X29_Y3_N9; Fanout = 6; REG Node = 'inst13'
+            Info: Total cell delay = 1.816 ns ( 63.01 % )
+            Info: Total interconnect delay = 1.066 ns ( 36.99 % )
+    Info: + Micro clock to output delay of source is 0.304 ns
+    Info: + Micro setup delay of destination is -0.040 ns
+Info: tsu for register "inst11" (data pin = "Add1", clock pin = "CP") is 6.967 ns
+    Info: + Longest pin to register delay is 9.889 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.964 ns) = 0.964 ns; Loc. = PIN_74; Fanout = 4; PIN Node = 'Add1'
+        Info: 2: + IC(6.844 ns) + CELL(0.614 ns) = 8.422 ns; Loc. = LCCOMB_X29_Y3_N16; Fanout = 5; COMB Node = 'Alu:inst27|8Bit_Adder:inst|4Bit_Adder:inst|PositionChain:inst4|inst15~9'
+        Info: 3: + IC(0.408 ns) + CELL(0.366 ns) = 9.196 ns; Loc. = LCCOMB_X29_Y3_N10; Fanout = 1; COMB Node = 'Alu:inst27|8Bit_Adder:inst|4Bit_Adder:inst|PositionChain:inst4|inst20'
+        Info: 4: + IC(0.379 ns) + CELL(0.206 ns) = 9.781 ns; Loc. = LCCOMB_X29_Y3_N14; Fanout = 1; COMB Node = 'mux_2:inst20|inst3~100'
+        Info: 5: + IC(0.000 ns) + CELL(0.108 ns) = 9.889 ns; Loc. = LCFF_X29_Y3_N15; Fanout = 5; REG Node = 'inst11'
+        Info: Total cell delay = 2.258 ns ( 22.83 % )
+        Info: Total interconnect delay = 7.631 ns ( 77.17 % )
+    Info: + Micro setup delay of destination is -0.040 ns
+    Info: - Shortest clock path from clock "CP" to destination register is 2.882 ns
+        Info: 1: + IC(0.000 ns) + CELL(1.150 ns) = 1.150 ns; Loc. = PIN_131; Fanout = 1; CLK Node = 'CP'
+        Info: 2: + IC(0.136 ns) + CELL(0.000 ns) = 1.286 ns; Loc. = CLKCTRL_G6; Fanout = 8; COMB Node = 'CP~clkctrl'
+        Info: 3: + IC(0.930 ns) + CELL(0.666 ns) = 2.882 ns; Loc. = LCFF_X29_Y3_N15; Fanout = 5; REG Node = 'inst11'
+        Info: Total cell delay = 1.816 ns ( 63.01 % )
+        Info: Total interconnect delay = 1.066 ns ( 36.99 % )
+Info: tco from clock "CP" to destination pin "Q[1]" through register "inst14" is 9.516 ns
+    Info: + Longest clock path from clock "CP" to source register is 2.882 ns
+        Info: 1: + IC(0.000 ns) + CELL(1.150 ns) = 1.150 ns; Loc. = PIN_131; Fanout = 1; CLK Node = 'CP'
+        Info: 2: + IC(0.136 ns) + CELL(0.000 ns) = 1.286 ns; Loc. = CLKCTRL_G6; Fanout = 8; COMB Node = 'CP~clkctrl'
+        Info: 3: + IC(0.930 ns) + CELL(0.666 ns) = 2.882 ns; Loc. = LCFF_X29_Y3_N5; Fanout = 4; REG Node = 'inst14'
+        Info: Total cell delay = 1.816 ns ( 63.01 % )
+        Info: Total interconnect delay = 1.066 ns ( 36.99 % )
+    Info: + Micro clock to output delay of source is 0.304 ns
+    Info: + Longest register to pin delay is 6.330 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LCFF_X29_Y3_N5; Fanout = 4; REG Node = 'inst14'
+        Info: 2: + IC(3.060 ns) + CELL(3.270 ns) = 6.330 ns; Loc. = PIN_152; Fanout = 0; PIN Node = 'Q[1]'
+        Info: Total cell delay = 3.270 ns ( 51.66 % )
+        Info: Total interconnect delay = 3.060 ns ( 48.34 % )
+Info: Longest tpd from source pin "R" to destination pin "Q[0]" is 11.241 ns
+    Info: 1: + IC(0.000 ns) + CELL(0.974 ns) = 0.974 ns; Loc. = PIN_76; Fanout = 8; PIN Node = 'R'
+    Info: 2: + IC(7.122 ns) + CELL(3.145 ns) = 11.241 ns; Loc. = PIN_151; Fanout = 0; PIN Node = 'Q[0]'
+    Info: Total cell delay = 4.119 ns ( 36.64 % )
+    Info: Total interconnect delay = 7.122 ns ( 63.36 % )
+Info: th for register "inst7" (data pin = "D[6]", clock pin = "CP") is -4.674 ns
+    Info: + Longest clock path from clock "CP" to destination register is 2.882 ns
+        Info: 1: + IC(0.000 ns) + CELL(1.150 ns) = 1.150 ns; Loc. = PIN_131; Fanout = 1; CLK Node = 'CP'
+        Info: 2: + IC(0.136 ns) + CELL(0.000 ns) = 1.286 ns; Loc. = CLKCTRL_G6; Fanout = 8; COMB Node = 'CP~clkctrl'
+        Info: 3: + IC(0.930 ns) + CELL(0.666 ns) = 2.882 ns; Loc. = LCFF_X29_Y3_N19; Fanout = 3; REG Node = 'inst7'
+        Info: Total cell delay = 1.816 ns ( 63.01 % )
+        Info: Total interconnect delay = 1.066 ns ( 36.99 % )
+    Info: + Micro hold delay of destination is 0.306 ns
+    Info: - Shortest pin to register delay is 7.862 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.974 ns) = 0.974 ns; Loc. = PIN_87; Fanout = 1; PIN Node = 'D[6]'
+        Info: 2: + IC(6.129 ns) + CELL(0.651 ns) = 7.754 ns; Loc. = LCCOMB_X29_Y3_N18; Fanout = 1; COMB Node = 'mux_2:inst18|inst3~157'
+        Info: 3: + IC(0.000 ns) + CELL(0.108 ns) = 7.862 ns; Loc. = LCFF_X29_Y3_N19; Fanout = 3; REG Node = 'inst7'
+        Info: Total cell delay = 1.733 ns ( 22.04 % )
+        Info: Total interconnect delay = 6.129 ns ( 77.96 % )
+Info: Quartus II Classic Timing Analyzer was successful. 0 errors, 1 warning
+    Info: Peak virtual memory: 177 megabytes
+    Info: Processing ended: Sun May 24 14:48:36 2026
+    Info: Elapsed time: 00:00:00
+    Info: Total CPU time (on all processors): 00:00:00
+
+

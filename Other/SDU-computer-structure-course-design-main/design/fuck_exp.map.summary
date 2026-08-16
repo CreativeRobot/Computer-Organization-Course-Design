@@ -1,0 +1,14 @@
+Analysis & Synthesis Status : Successful - Sat May 17 14:00:53 2025
+Quartus II Version : 8.1 Build 163 10/28/2008 SJ Web Edition
+Revision Name : fuck_exp
+Top-level Entity Name : fuck_exp
+Family : Cyclone II
+Total logic elements : 185
+    Total combinational functions : 185
+    Dedicated logic registers : 98
+Total registers : 98
+Total pins : 56
+Total virtual pins : 0
+Total memory bits : 0
+Embedded Multiplier 9-bit elements : 0
+Total PLLs : 0

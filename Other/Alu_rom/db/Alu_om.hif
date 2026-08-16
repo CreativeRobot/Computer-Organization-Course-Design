@@ -1,0 +1,1944 @@
+Version 8.1 Build 163 10/28/2008 SJ Web Edition
+11
+945
+OFF
+OFF
+OFF
+OFF
+ON
+ON
+ON
+FV_OFF
+Level2
+0
+0
+VRSM_ON
+VHSM_ON
+0
+-- Start Partition --
+-- End Partition --
+-- Start Library Paths --
+-- End Library Paths --
+-- Start VHDL Libraries --
+-- End VHDL Libraries --
+# entity
+Alu_om
+# storage
+db|Alu_om.(0).cnf
+db|Alu_om.(0).cnf
+# case_insensitive
+# source_file
+..|Alu_om.bdf
+24b6112051a3ead14a9bcc46fd49bfa
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# macro_sequence
+
+# end
+# entity
+regsiter_en
+# storage
+db|Alu_om.(1).cnf
+db|Alu_om.(1).cnf
+# case_insensitive
+# source_file
+..|quatus_projects|regsiter_en.bdf
+5f95a8c6df507eb0914cf94793b899e9
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# user_parameter {
+W
+8
+PARAMETER_UNKNOWN
+USR
+}
+# hierarchies {
+regsiter_en:inst3
+regsiter_en:inst4
+regsiter_en:inst5
+regsiter_en:inst6
+}
+# macro_sequence
+
+# end
+# entity
+LPM_FF
+# storage
+db|Alu_om.(2).cnf
+db|Alu_om.(2).cnf
+# case_insensitive
+# source_file
+e:|quautus|quartus|libraries|megafunctions|LPM_FF.tdf
+3549d21918f4693a6fc64e871d3e4f7a
+7
+# user_parameter {
+LPM_WIDTH
+8
+PARAMETER_UNKNOWN
+USR
+LPM_AVALUE
+UNUSED
+PARAMETER_UNKNOWN
+DEF
+LPM_SVALUE
+UNUSED
+PARAMETER_UNKNOWN
+DEF
+LPM_FFTYPE
+DFF
+PARAMETER_UNKNOWN
+USR
+DEVICE_FAMILY
+Cyclone II
+PARAMETER_UNKNOWN
+USR
+CBXI_PARAMETER
+NOTHING
+PARAMETER_UNKNOWN
+DEF
+AUTO_CARRY_CHAINS
+ON
+AUTO_CARRY
+USR
+IGNORE_CARRY_BUFFERS
+OFF
+IGNORE_CARRY
+USR
+AUTO_CASCADE_CHAINS
+ON
+AUTO_CASCADE
+USR
+IGNORE_CASCADE_BUFFERS
+OFF
+IGNORE_CASCADE
+USR
+}
+# used_port {
+q7
+-1
+3
+q6
+-1
+3
+q5
+-1
+3
+q4
+-1
+3
+q3
+-1
+3
+q2
+-1
+3
+q1
+-1
+3
+q0
+-1
+3
+enable
+-1
+3
+data7
+-1
+3
+data6
+-1
+3
+data5
+-1
+3
+data4
+-1
+3
+data3
+-1
+3
+data2
+-1
+3
+data1
+-1
+3
+data0
+-1
+3
+clock
+-1
+3
+aclr
+-1
+3
+}
+# include_file {
+e:|quautus|quartus|libraries|megafunctions|lpm_constant.inc
+dcde44eee59335c1e2fe75d574f9646
+e:|quautus|quartus|libraries|megafunctions|aglobal81.inc
+ba79644cade9dcbd5df4af72a9b02986
+}
+# hierarchies {
+regsiter_en:inst3|lpm_ff:inst4
+regsiter_en:inst4|lpm_ff:inst4
+regsiter_en:inst5|lpm_ff:inst4
+regsiter_en:inst6|lpm_ff:inst4
+}
+# macro_sequence
+
+# end
+# entity
+2-4Decoder
+# storage
+db|Alu_om.(3).cnf
+db|Alu_om.(3).cnf
+# case_insensitive
+# source_file
+..|quatus_projects|2-4Decoder.bdf
+435f22444c69fbf13e11738e3adeed
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+2-4Decoder:inst17
+}
+# macro_sequence
+
+# end
+# entity
+LPM_ROM
+# storage
+db|Alu_om.(4).cnf
+db|Alu_om.(4).cnf
+# case_insensitive
+# source_file
+e:|quautus|quartus|libraries|megafunctions|LPM_ROM.tdf
+3e1a9c1ea6273c914482801024e7171
+7
+# user_parameter {
+LPM_WIDTH
+24
+PARAMETER_UNKNOWN
+USR
+LPM_WIDTHAD
+8
+PARAMETER_UNKNOWN
+USR
+LPM_NUMWORDS
+256
+PARAMETER_UNKNOWN
+USR
+LPM_ADDRESS_CONTROL
+REGISTERED
+PARAMETER_UNKNOWN
+USR
+LPM_OUTDATA
+UNREGISTERED
+PARAMETER_UNKNOWN
+USR
+LPM_FILE
+alu.mif
+PARAMETER_UNKNOWN
+USR
+DEVICE_FAMILY
+Cyclone II
+PARAMETER_UNKNOWN
+USR
+AUTO_CARRY_CHAINS
+ON
+AUTO_CARRY
+USR
+IGNORE_CARRY_BUFFERS
+OFF
+IGNORE_CARRY
+USR
+AUTO_CASCADE_CHAINS
+ON
+AUTO_CASCADE
+USR
+IGNORE_CASCADE_BUFFERS
+OFF
+IGNORE_CASCADE
+USR
+}
+# used_port {
+q9
+-1
+3
+q8
+-1
+3
+q7
+-1
+3
+q6
+-1
+3
+q5
+-1
+3
+q4
+-1
+3
+q3
+-1
+3
+q23
+-1
+3
+q22
+-1
+3
+q21
+-1
+3
+q20
+-1
+3
+q2
+-1
+3
+q19
+-1
+3
+q18
+-1
+3
+q17
+-1
+3
+q16
+-1
+3
+q15
+-1
+3
+q14
+-1
+3
+q13
+-1
+3
+q12
+-1
+3
+q11
+-1
+3
+q10
+-1
+3
+q1
+-1
+3
+q0
+-1
+3
+inclock
+-1
+3
+address7
+-1
+3
+address6
+-1
+3
+address5
+-1
+3
+address4
+-1
+3
+address3
+-1
+3
+address2
+-1
+3
+address1
+-1
+3
+address0
+-1
+3
+}
+# include_file {
+e:|quautus|quartus|libraries|megafunctions|aglobal81.inc
+ba79644cade9dcbd5df4af72a9b02986
+e:|quautus|quartus|libraries|megafunctions|altrom.inc
+d4e3a69a331d3a99d3281790d99a1ebd
+}
+# hierarchies {
+lpm_rom:inst24
+}
+# macro_sequence
+
+# end
+# entity
+altrom
+# storage
+db|Alu_om.(5).cnf
+db|Alu_om.(5).cnf
+# case_insensitive
+# source_file
+e:|quautus|quartus|libraries|megafunctions|altrom.tdf
+e06ad387aa7b72cc2b1c37ed83ac9ad
+7
+# user_parameter {
+WIDTH_BYTEENA_A
+1
+PARAMETER_UNKNOWN
+DEF
+WIDTH_BYTEENA_B
+1
+PARAMETER_UNKNOWN
+DEF
+WIDTH
+24
+PARAMETER_UNKNOWN
+USR
+AD_WIDTH
+8
+PARAMETER_UNKNOWN
+USR
+NUMWORDS
+256
+PARAMETER_UNKNOWN
+USR
+FILE
+alu.mif
+PARAMETER_UNKNOWN
+USR
+REGISTERINPUTMODE
+ADDRESS_CONTROL
+PARAMETER_UNKNOWN
+USR
+MAXIMUM_DEPTH
+2048
+PARAMETER_UNKNOWN
+DEF
+DEVICE_FAMILY
+Cyclone II
+PARAMETER_UNKNOWN
+USR
+SUPPRESS_MEMORY_CONVERSION_WARNINGS
+OFF
+PARAMETER_UNKNOWN
+DEF
+CBXI_PARAMETER
+NOTHING
+PARAMETER_UNKNOWN
+DEF
+AUTO_CARRY_CHAINS
+ON
+AUTO_CARRY
+USR
+IGNORE_CARRY_BUFFERS
+OFF
+IGNORE_CARRY
+USR
+AUTO_CASCADE_CHAINS
+ON
+AUTO_CASCADE
+USR
+IGNORE_CASCADE_BUFFERS
+OFF
+IGNORE_CASCADE
+USR
+}
+# used_port {
+q9
+-1
+3
+q8
+-1
+3
+q7
+-1
+3
+q6
+-1
+3
+q5
+-1
+3
+q4
+-1
+3
+q3
+-1
+3
+q23
+-1
+3
+q22
+-1
+3
+q21
+-1
+3
+q20
+-1
+3
+q2
+-1
+3
+q19
+-1
+3
+q18
+-1
+3
+q17
+-1
+3
+q16
+-1
+3
+q15
+-1
+3
+q14
+-1
+3
+q13
+-1
+3
+q12
+-1
+3
+q11
+-1
+3
+q10
+-1
+3
+q1
+-1
+3
+q0
+-1
+3
+clocki
+-1
+3
+address7
+-1
+3
+address6
+-1
+3
+address5
+-1
+3
+address4
+-1
+3
+address3
+-1
+3
+address2
+-1
+3
+address1
+-1
+3
+address0
+-1
+3
+}
+# include_file {
+e:|quautus|quartus|libraries|megafunctions|altsyncram.inc
+1b5760dd55919ddb45bfb2c0e896218b
+e:|quautus|quartus|libraries|megafunctions|altqpram.inc
+74e08939f96a7ea8e7a4d59a5b01fe7
+e:|quautus|quartus|libraries|others|maxplus2|memmodes.inc
+44d4551a35f349f0dbacaf799d39950
+e:|quautus|quartus|libraries|megafunctions|aglobal81.inc
+ba79644cade9dcbd5df4af72a9b02986
+e:|quautus|quartus|libraries|megafunctions|lpm_decode.inc
+bd0e2f5e01c1bd360461dceb53d48
+e:|quautus|quartus|libraries|megafunctions|lpm_mux.inc
+c22bfd353214c01495b560fc34e47d79
+}
+# hierarchies {
+lpm_rom:inst24|altrom:srom
+}
+# macro_sequence
+
+# end
+# entity
+altsyncram
+# storage
+db|Alu_om.(6).cnf
+db|Alu_om.(6).cnf
+# case_insensitive
+# source_file
+e:|quautus|quartus|libraries|megafunctions|altsyncram.tdf
+428afb9bbf965842aa82c9b05526af
+7
+# user_parameter {
+BYTE_SIZE_BLOCK
+8
+PARAMETER_UNKNOWN
+DEF
+AUTO_CARRY_CHAINS
+ON
+AUTO_CARRY
+USR
+IGNORE_CARRY_BUFFERS
+OFF
+IGNORE_CARRY
+USR
+AUTO_CASCADE_CHAINS
+ON
+AUTO_CASCADE
+USR
+IGNORE_CASCADE_BUFFERS
+OFF
+IGNORE_CASCADE
+USR
+WIDTH_BYTEENA
+1
+PARAMETER_UNKNOWN
+DEF
+OPERATION_MODE
+ROM
+PARAMETER_UNKNOWN
+USR
+WIDTH_A
+24
+PARAMETER_UNKNOWN
+USR
+WIDTHAD_A
+8
+PARAMETER_UNKNOWN
+USR
+NUMWORDS_A
+256
+PARAMETER_UNKNOWN
+USR
+OUTDATA_REG_A
+UNREGISTERED
+PARAMETER_UNKNOWN
+USR
+ADDRESS_ACLR_A
+NONE
+PARAMETER_UNKNOWN
+USR
+OUTDATA_ACLR_A
+NONE
+PARAMETER_UNKNOWN
+USR
+WRCONTROL_ACLR_A
+NONE
+PARAMETER_UNKNOWN
+DEF
+INDATA_ACLR_A
+NONE
+PARAMETER_UNKNOWN
+DEF
+BYTEENA_ACLR_A
+NONE
+PARAMETER_UNKNOWN
+DEF
+WIDTH_B
+1
+PARAMETER_UNKNOWN
+DEF
+WIDTHAD_B
+1
+PARAMETER_UNKNOWN
+DEF
+NUMWORDS_B
+1
+PARAMETER_UNKNOWN
+DEF
+INDATA_REG_B
+CLOCK1
+PARAMETER_UNKNOWN
+DEF
+WRCONTROL_WRADDRESS_REG_B
+CLOCK1
+PARAMETER_UNKNOWN
+DEF
+RDCONTROL_REG_B
+CLOCK1
+PARAMETER_UNKNOWN
+DEF
+ADDRESS_REG_B
+CLOCK1
+PARAMETER_UNKNOWN
+DEF
+OUTDATA_REG_B
+UNREGISTERED
+PARAMETER_UNKNOWN
+DEF
+BYTEENA_REG_B
+CLOCK1
+PARAMETER_UNKNOWN
+DEF
+INDATA_ACLR_B
+NONE
+PARAMETER_UNKNOWN
+DEF
+WRCONTROL_ACLR_B
+NONE
+PARAMETER_UNKNOWN
+DEF
+ADDRESS_ACLR_B
+NONE
+PARAMETER_UNKNOWN
+DEF
+OUTDATA_ACLR_B
+NONE
+PARAMETER_UNKNOWN
+DEF
+RDCONTROL_ACLR_B
+NONE
+PARAMETER_UNKNOWN
+DEF
+BYTEENA_ACLR_B
+NONE
+PARAMETER_UNKNOWN
+DEF
+WIDTH_BYTEENA_A
+1
+PARAMETER_UNKNOWN
+DEF
+WIDTH_BYTEENA_B
+1
+PARAMETER_UNKNOWN
+DEF
+RAM_BLOCK_TYPE
+AUTO
+PARAMETER_UNKNOWN
+DEF
+BYTE_SIZE
+8
+PARAMETER_UNKNOWN
+DEF
+READ_DURING_WRITE_MODE_MIXED_PORTS
+DONT_CARE
+PARAMETER_UNKNOWN
+DEF
+READ_DURING_WRITE_MODE_PORT_A
+NEW_DATA_NO_NBE_READ
+PARAMETER_UNKNOWN
+DEF
+READ_DURING_WRITE_MODE_PORT_B
+NEW_DATA_NO_NBE_READ
+PARAMETER_UNKNOWN
+DEF
+INIT_FILE
+alu.mif
+PARAMETER_UNKNOWN
+USR
+INIT_FILE_LAYOUT
+PORT_A
+PARAMETER_UNKNOWN
+DEF
+MAXIMUM_DEPTH
+0
+PARAMETER_UNKNOWN
+DEF
+CLOCK_ENABLE_INPUT_A
+NORMAL
+PARAMETER_UNKNOWN
+DEF
+CLOCK_ENABLE_INPUT_B
+NORMAL
+PARAMETER_UNKNOWN
+DEF
+CLOCK_ENABLE_OUTPUT_A
+NORMAL
+PARAMETER_UNKNOWN
+DEF
+CLOCK_ENABLE_OUTPUT_B
+NORMAL
+PARAMETER_UNKNOWN
+DEF
+CLOCK_ENABLE_CORE_A
+USE_INPUT_CLKEN
+PARAMETER_UNKNOWN
+DEF
+CLOCK_ENABLE_CORE_B
+USE_INPUT_CLKEN
+PARAMETER_UNKNOWN
+DEF
+ENABLE_ECC
+FALSE
+PARAMETER_UNKNOWN
+DEF
+DEVICE_FAMILY
+Cyclone II
+PARAMETER_UNKNOWN
+USR
+CBXI_PARAMETER
+altsyncram_erv
+PARAMETER_UNKNOWN
+USR
+}
+# used_port {
+q_a9
+-1
+3
+q_a8
+-1
+3
+q_a7
+-1
+3
+q_a6
+-1
+3
+q_a5
+-1
+3
+q_a4
+-1
+3
+q_a3
+-1
+3
+q_a23
+-1
+3
+q_a22
+-1
+3
+q_a21
+-1
+3
+q_a20
+-1
+3
+q_a2
+-1
+3
+q_a19
+-1
+3
+q_a18
+-1
+3
+q_a17
+-1
+3
+q_a16
+-1
+3
+q_a15
+-1
+3
+q_a14
+-1
+3
+q_a13
+-1
+3
+q_a12
+-1
+3
+q_a11
+-1
+3
+q_a10
+-1
+3
+q_a1
+-1
+3
+q_a0
+-1
+3
+clock0
+-1
+3
+address_a7
+-1
+3
+address_a6
+-1
+3
+address_a5
+-1
+3
+address_a4
+-1
+3
+address_a3
+-1
+3
+address_a2
+-1
+3
+address_a1
+-1
+3
+address_a0
+-1
+3
+}
+# include_file {
+e:|quautus|quartus|libraries|megafunctions|altdpram.inc
+99d442b5b66c88db4daf94d99c6e4e77
+e:|quautus|quartus|libraries|megafunctions|altram.inc
+e66a83eccf6717bed97c99d891ad085
+e:|quautus|quartus|libraries|megafunctions|a_rdenreg.inc
+60d229340bc3c24acb0a137b4849830
+e:|quautus|quartus|libraries|megafunctions|altqpram.inc
+74e08939f96a7ea8e7a4d59a5b01fe7
+e:|quautus|quartus|libraries|megafunctions|aglobal81.inc
+ba79644cade9dcbd5df4af72a9b02986
+e:|quautus|quartus|libraries|megafunctions|stratix_ram_block.inc
+2263a3bdfffeb150af977ee13902f70
+e:|quautus|quartus|libraries|megafunctions|lpm_decode.inc
+bd0e2f5e01c1bd360461dceb53d48
+e:|quautus|quartus|libraries|megafunctions|lpm_mux.inc
+c22bfd353214c01495b560fc34e47d79
+e:|quautus|quartus|libraries|megafunctions|altrom.inc
+d4e3a69a331d3a99d3281790d99a1ebd
+}
+# hierarchies {
+lpm_rom:inst24|altrom:srom|altsyncram:rom_block
+}
+# macro_sequence
+
+# end
+# entity
+alu_subsystem_rom
+# storage
+db|Alu_om.(7).cnf
+db|Alu_om.(7).cnf
+# case_insensitive
+# source_file
+..|quatus_projects|alu_subsystem_rom.bdf
+a19569c6e03f5ac30e3c0ad467bb37c
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+|
+}
+# macro_sequence
+
+# end
+# entity
+altsyncram_erv
+# storage
+db|Alu_om.(8).cnf
+db|Alu_om.(8).cnf
+# case_insensitive
+# source_file
+db|altsyncram_erv.tdf
+64653f48b4d2b32e77d864156676e47
+7
+# used_port {
+q_a9
+-1
+3
+q_a8
+-1
+3
+q_a7
+-1
+3
+q_a6
+-1
+3
+q_a5
+-1
+3
+q_a4
+-1
+3
+q_a3
+-1
+3
+q_a23
+-1
+3
+q_a22
+-1
+3
+q_a21
+-1
+3
+q_a20
+-1
+3
+q_a2
+-1
+3
+q_a19
+-1
+3
+q_a18
+-1
+3
+q_a17
+-1
+3
+q_a16
+-1
+3
+q_a15
+-1
+3
+q_a14
+-1
+3
+q_a13
+-1
+3
+q_a12
+-1
+3
+q_a11
+-1
+3
+q_a10
+-1
+3
+q_a1
+-1
+3
+q_a0
+-1
+3
+clock0
+-1
+3
+address_a7
+-1
+3
+address_a6
+-1
+3
+address_a5
+-1
+3
+address_a4
+-1
+3
+address_a3
+-1
+3
+address_a2
+-1
+3
+address_a1
+-1
+3
+address_a0
+-1
+3
+}
+# memory_file {
+alu.mif
+185a13833f8673fd1a5cf22ab5f623
+}
+# hierarchies {
+lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated
+}
+# macro_sequence
+
+# end
+# entity
+countdevice_8_final
+# storage
+db|Alu_om.(9).cnf
+db|Alu_om.(9).cnf
+# case_insensitive
+# source_file
+..|quatus_projects|countdevice_8_final.bdf
+c03428aed612765eb240ef8f4fa52459
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+countdevice_8_final:inst22
+}
+# macro_sequence
+
+# end
+# entity
+countdevice_8
+# storage
+db|Alu_om.(10).cnf
+db|Alu_om.(10).cnf
+# case_insensitive
+# source_file
+..|quatus_projects|countdevice_8.bdf
+2911df6dc1d4dbbdee7d9b6687792f94
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+countdevice_8_final:inst22|countdevice_8:inst
+}
+# macro_sequence
+
+# end
+# entity
+halfadd
+# storage
+db|Alu_om.(11).cnf
+db|Alu_om.(11).cnf
+# case_insensitive
+# source_file
+..|quatus_projects|halfadd.bdf
+8810cce3dfe0a2fc122bb2b7a64d5bfe
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+countdevice_8_final:inst22|countdevice_8:inst|halfadd:inst8
+countdevice_8_final:inst22|countdevice_8:inst|halfadd:inst7
+countdevice_8_final:inst22|countdevice_8:inst|halfadd:inst6
+countdevice_8_final:inst22|countdevice_8:inst|halfadd:inst5
+countdevice_8_final:inst22|countdevice_8:inst|halfadd:inst4
+countdevice_8_final:inst22|countdevice_8:inst|halfadd:inst3
+countdevice_8_final:inst22|countdevice_8:inst|halfadd:inst2
+countdevice_8_final:inst22|countdevice_8:inst|halfadd:inst
+alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst|fullplus:inst6|halfadd:inst2
+alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst|fullplus:inst6|halfadd:inst
+alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst|fullplus:inst5|halfadd:inst2
+alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst|fullplus:inst5|halfadd:inst
+alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst|fullplus:inst4|halfadd:inst2
+alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst|fullplus:inst4|halfadd:inst
+alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst|fullplus:inst|halfadd:inst2
+alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst|fullplus:inst|halfadd:inst
+alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst1|fullplus:inst6|halfadd:inst2
+alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst1|fullplus:inst6|halfadd:inst
+alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst1|fullplus:inst5|halfadd:inst2
+alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst1|fullplus:inst5|halfadd:inst
+alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst1|fullplus:inst4|halfadd:inst2
+alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst1|fullplus:inst4|halfadd:inst
+alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst1|fullplus:inst|halfadd:inst2
+alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst1|fullplus:inst|halfadd:inst
+}
+# macro_sequence
+
+# end
+# entity
+register_lib
+# storage
+db|Alu_om.(12).cnf
+db|Alu_om.(12).cnf
+# case_insensitive
+# source_file
+..|quatus_projects|register_lib.bdf
+a8ac38b9988a7b2337e1d37265c1978d
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# user_parameter {
+W
+8
+PARAMETER_UNKNOWN
+USR
+}
+# hierarchies {
+countdevice_8_final:inst22|register_lib:inst1
+}
+# macro_sequence
+
+# end
+# entity
+LPM_FF
+# storage
+db|Alu_om.(13).cnf
+db|Alu_om.(13).cnf
+# case_insensitive
+# source_file
+e:|quautus|quartus|libraries|megafunctions|LPM_FF.tdf
+3549d21918f4693a6fc64e871d3e4f7a
+7
+# user_parameter {
+LPM_WIDTH
+8
+PARAMETER_UNKNOWN
+USR
+LPM_AVALUE
+UNUSED
+PARAMETER_UNKNOWN
+DEF
+LPM_SVALUE
+UNUSED
+PARAMETER_UNKNOWN
+DEF
+LPM_FFTYPE
+DFF
+PARAMETER_UNKNOWN
+USR
+DEVICE_FAMILY
+Cyclone II
+PARAMETER_UNKNOWN
+USR
+CBXI_PARAMETER
+NOTHING
+PARAMETER_UNKNOWN
+DEF
+AUTO_CARRY_CHAINS
+ON
+AUTO_CARRY
+USR
+IGNORE_CARRY_BUFFERS
+OFF
+IGNORE_CARRY
+USR
+AUTO_CASCADE_CHAINS
+ON
+AUTO_CASCADE
+USR
+IGNORE_CASCADE_BUFFERS
+OFF
+IGNORE_CASCADE
+USR
+}
+# used_port {
+q7
+-1
+3
+q6
+-1
+3
+q5
+-1
+3
+q4
+-1
+3
+q3
+-1
+3
+q2
+-1
+3
+q1
+-1
+3
+q0
+-1
+3
+data7
+-1
+3
+data6
+-1
+3
+data5
+-1
+3
+data4
+-1
+3
+data3
+-1
+3
+data2
+-1
+3
+data1
+-1
+3
+data0
+-1
+3
+clock
+-1
+3
+aset
+-1
+3
+aclr
+-1
+3
+enable
+-1
+2
+}
+# include_file {
+e:|quautus|quartus|libraries|megafunctions|aglobal81.inc
+ba79644cade9dcbd5df4af72a9b02986
+e:|quautus|quartus|libraries|megafunctions|lpm_constant.inc
+dcde44eee59335c1e2fe75d574f9646
+}
+# hierarchies {
+countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4
+}
+# macro_sequence
+
+# end
+# entity
+selectdevice_param
+# storage
+db|Alu_om.(14).cnf
+db|Alu_om.(14).cnf
+# case_insensitive
+# source_file
+..|quatus_projects|selectdevice_param.bdf
+f7515f06bace8a7858b14f6bec4a3e
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# user_parameter {
+W
+8
+PARAMETER_UNKNOWN
+USR
+}
+# hierarchies {
+countdevice_8_final:inst22|selectdevice_param:inst2
+alucomb:inst|selectdevice_4to1_param:inst|selectdevice_param:inst2
+alucomb:inst|selectdevice_4to1_param:inst|selectdevice_param:inst
+alucomb:inst|selectdevice_4to1_param:inst|selectdevice_param:inst1
+alucomb:inst|selectdevice_param:inst2
+selectdevice_4to1_param:inst19|selectdevice_param:inst2
+selectdevice_4to1_param:inst19|selectdevice_param:inst
+selectdevice_4to1_param:inst19|selectdevice_param:inst1
+selectdevice_param:inst21
+selectdevice_4to1_param:inst20|selectdevice_param:inst2
+selectdevice_4to1_param:inst20|selectdevice_param:inst
+selectdevice_4to1_param:inst20|selectdevice_param:inst1
+}
+# macro_sequence
+
+# end
+# entity
+alucomb
+# storage
+db|Alu_om.(15).cnf
+db|Alu_om.(15).cnf
+# case_insensitive
+# source_file
+..|quatus_projects|alucomb.bdf
+abf763f2135220234208d1bb7db7c
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+alucomb:inst
+}
+# macro_sequence
+
+# end
+# entity
+selectdevice_4to1_param
+# storage
+db|Alu_om.(16).cnf
+db|Alu_om.(16).cnf
+# case_insensitive
+# source_file
+..|quatus_projects|selectdevice_4to1_param.bdf
+585d69d6068b458be1afbbfea3bf0e4
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# user_parameter {
+W
+9
+PARAMETER_UNKNOWN
+USR
+}
+# hierarchies {
+alucomb:inst|selectdevice_4to1_param:inst1
+}
+# macro_sequence
+
+# end
+# entity
+selectdevice_param
+# storage
+db|Alu_om.(17).cnf
+db|Alu_om.(17).cnf
+# case_insensitive
+# source_file
+..|quatus_projects|selectdevice_param.bdf
+f7515f06bace8a7858b14f6bec4a3e
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# user_parameter {
+W
+9
+PARAMETER_UNKNOWN
+USR
+}
+# hierarchies {
+alucomb:inst|selectdevice_4to1_param:inst1|selectdevice_param:inst2
+alucomb:inst|selectdevice_4to1_param:inst1|selectdevice_param:inst
+alucomb:inst|selectdevice_4to1_param:inst1|selectdevice_param:inst1
+}
+# macro_sequence
+
+# end
+# entity
+addandsubdevice_8
+# storage
+db|Alu_om.(18).cnf
+db|Alu_om.(18).cnf
+# case_insensitive
+# source_file
+..|quatus_projects|addandsubdevice_8.bdf
+7bdc75e2122428249f49e532905762e
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+alucomb:inst|addandsubdevice_8:inst4
+}
+# macro_sequence
+
+# end
+# entity
+adddevice_8
+# storage
+db|Alu_om.(19).cnf
+db|Alu_om.(19).cnf
+# case_insensitive
+# source_file
+..|quatus_projects|adddevice_8.bdf
+94dab34c1d9246ede9d9b6feef8b413
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst
+}
+# macro_sequence
+
+# end
+# entity
+addbus4
+# storage
+db|Alu_om.(20).cnf
+db|Alu_om.(20).cnf
+# case_insensitive
+# source_file
+..|quatus_projects|addbus4.bdf
+37bc2dd3be068b0bc66572a4465eb49
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst
+alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst1
+}
+# macro_sequence
+
+# end
+# entity
+fullplus
+# storage
+db|Alu_om.(21).cnf
+db|Alu_om.(21).cnf
+# case_insensitive
+# source_file
+..|quatus_projects|fullplus.bdf
+6611ea6f91a77a34f9471f3614236a9
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst|fullplus:inst6
+alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst|fullplus:inst5
+alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst|fullplus:inst4
+alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst|fullplus:inst
+alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst1|fullplus:inst6
+alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst1|fullplus:inst5
+alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst1|fullplus:inst4
+alucomb:inst|addandsubdevice_8:inst4|adddevice_8:inst|addbus4:inst1|fullplus:inst
+}
+# macro_sequence
+
+# end
+# entity
+shifter_test
+# storage
+db|Alu_om.(22).cnf
+db|Alu_om.(22).cnf
+# case_insensitive
+# source_file
+..|quatus_projects|shifter_test.bdf
+35ba6f58902cc6f7faedb56cb4bf3e72
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+alucomb:inst|shifter_test:inst3
+}
+# macro_sequence
+
+# end
+# entity
+lpm_mux1
+# storage
+db|Alu_om.(23).cnf
+db|Alu_om.(23).cnf
+# logic_option {
+AUTO_RAM_RECOGNITION
+ON
+}
+# case_insensitive
+# source_file
+lpm_mux1.vhd
+1efea517f5de8dd9c6c9337d19acefa9
+5
+# internal_option {
+HDL_INITIAL_FANOUT_LIMIT
+OFF
+AUTO_RESOURCE_SHARING
+OFF
+AUTO_RAM_RECOGNITION
+ON
+AUTO_ROM_RECOGNITION
+ON
+}
+# hierarchies {
+alucomb:inst|shifter_test:inst3|lpm_mux1:inst
+}
+# lmf
+e:|quautus|quartus|lmf|maxplus2.lmf
+9a59d39b0706640b4b2718e8a1ff1f
+# macro_sequence
+
+# end
+# entity
+LPM_MUX
+# storage
+db|Alu_om.(24).cnf
+db|Alu_om.(24).cnf
+# case_insensitive
+# source_file
+e:|quautus|quartus|libraries|megafunctions|LPM_MUX.tdf
+7c9bc4aea68d44225bca51c71f79ff5
+7
+# user_parameter {
+AUTO_CARRY_CHAINS
+ON
+AUTO_CARRY
+USR
+IGNORE_CARRY_BUFFERS
+OFF
+IGNORE_CARRY
+USR
+AUTO_CASCADE_CHAINS
+ON
+AUTO_CASCADE
+USR
+IGNORE_CASCADE_BUFFERS
+OFF
+IGNORE_CASCADE
+USR
+LPM_WIDTH
+9
+PARAMETER_SIGNED_DEC
+USR
+LPM_SIZE
+4
+PARAMETER_SIGNED_DEC
+USR
+LPM_WIDTHS
+2
+PARAMETER_SIGNED_DEC
+USR
+LPM_PIPELINE
+0
+PARAMETER_SIGNED_DEC
+USR
+CBXI_PARAMETER
+mux_b3e
+PARAMETER_UNKNOWN
+USR
+DEVICE_FAMILY
+Cyclone II
+PARAMETER_UNKNOWN
+USR
+}
+# used_port {
+SEL1
+-1
+3
+SEL0
+-1
+3
+RESULT8
+-1
+3
+RESULT7
+-1
+3
+RESULT6
+-1
+3
+RESULT5
+-1
+3
+RESULT4
+-1
+3
+RESULT3
+-1
+3
+RESULT2
+-1
+3
+RESULT1
+-1
+3
+RESULT0
+-1
+3
+DATA3_8
+-1
+3
+DATA3_7
+-1
+3
+DATA3_6
+-1
+3
+DATA3_5
+-1
+3
+DATA3_4
+-1
+3
+DATA3_3
+-1
+3
+DATA3_2
+-1
+3
+DATA3_1
+-1
+3
+DATA3_0
+-1
+3
+DATA2_8
+-1
+3
+DATA2_7
+-1
+3
+DATA2_6
+-1
+3
+DATA2_5
+-1
+3
+DATA2_4
+-1
+3
+DATA2_3
+-1
+3
+DATA2_2
+-1
+3
+DATA2_1
+-1
+3
+DATA2_0
+-1
+3
+DATA1_8
+-1
+3
+DATA1_7
+-1
+3
+DATA1_6
+-1
+3
+DATA1_5
+-1
+3
+DATA1_4
+-1
+3
+DATA1_3
+-1
+3
+DATA1_2
+-1
+3
+DATA1_1
+-1
+3
+DATA1_0
+-1
+3
+DATA0_8
+-1
+3
+DATA0_7
+-1
+3
+DATA0_6
+-1
+3
+DATA0_5
+-1
+3
+DATA0_4
+-1
+3
+DATA0_3
+-1
+3
+DATA0_2
+-1
+3
+DATA0_1
+-1
+3
+DATA0_0
+-1
+3
+}
+# include_file {
+e:|quautus|quartus|libraries|megafunctions|aglobal81.inc
+ba79644cade9dcbd5df4af72a9b02986
+e:|quautus|quartus|libraries|megafunctions|bypassff.inc
+8e8df160d449a63ec15dc86ecf2b373f
+e:|quautus|quartus|libraries|megafunctions|muxlut.inc
+f172666ca13e5e31e17e3f6cb35af52
+e:|quautus|quartus|libraries|megafunctions|altshift.inc
+70fa13aee7d6d160ef20b2de32813a
+}
+# hierarchies {
+alucomb:inst|shifter_test:inst3|lpm_mux1:inst|lpm_mux:LPM_MUX_component
+}
+# macro_sequence
+
+# end
+# entity
+mux_b3e
+# storage
+db|Alu_om.(25).cnf
+db|Alu_om.(25).cnf
+# case_insensitive
+# source_file
+db|mux_b3e.tdf
+dfe7fe4d3450a292b4951167e4d78b8a
+7
+# used_port {
+sel1
+-1
+3
+sel0
+-1
+3
+result8
+-1
+3
+result7
+-1
+3
+result6
+-1
+3
+result5
+-1
+3
+result4
+-1
+3
+result3
+-1
+3
+result2
+-1
+3
+result1
+-1
+3
+result0
+-1
+3
+data9
+-1
+3
+data8
+-1
+3
+data7
+-1
+3
+data6
+-1
+3
+data5
+-1
+3
+data4
+-1
+3
+data35
+-1
+3
+data34
+-1
+3
+data33
+-1
+3
+data32
+-1
+3
+data31
+-1
+3
+data30
+-1
+3
+data3
+-1
+3
+data29
+-1
+3
+data28
+-1
+3
+data27
+-1
+3
+data26
+-1
+3
+data25
+-1
+3
+data24
+-1
+3
+data23
+-1
+3
+data22
+-1
+3
+data21
+-1
+3
+data20
+-1
+3
+data2
+-1
+3
+data19
+-1
+3
+data18
+-1
+3
+data17
+-1
+3
+data16
+-1
+3
+data15
+-1
+3
+data14
+-1
+3
+data13
+-1
+3
+data12
+-1
+3
+data11
+-1
+3
+data10
+-1
+3
+data1
+-1
+3
+data0
+-1
+3
+}
+# hierarchies {
+alucomb:inst|shifter_test:inst3|lpm_mux1:inst|lpm_mux:LPM_MUX_component|mux_b3e:auto_generated
+}
+# macro_sequence
+
+# end
+# entity
+selectdevice_4to1_param
+# storage
+db|Alu_om.(26).cnf
+db|Alu_om.(26).cnf
+# case_insensitive
+# source_file
+..|quatus_projects|selectdevice_4to1_param.bdf
+585d69d6068b458be1afbbfea3bf0e4
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# user_parameter {
+W
+8
+PARAMETER_UNKNOWN
+USR
+}
+# hierarchies {
+alucomb:inst|selectdevice_4to1_param:inst
+selectdevice_4to1_param:inst19
+selectdevice_4to1_param:inst20
+}
+# macro_sequence
+
+# end
+# complete
+

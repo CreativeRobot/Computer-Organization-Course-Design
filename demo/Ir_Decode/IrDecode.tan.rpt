@@ -1,0 +1,361 @@
+Classic Timing Analyzer report for IrDecode
+Sat May 23 15:31:24 2026
+Quartus II Version 8.1 Build 163 10/28/2008 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Timing Analyzer Summary
+  3. Timing Analyzer Settings
+  4. Clock Settings Summary
+  5. Clock Setup: 'Cp'
+  6. tsu
+  7. tco
+  8. th
+  9. Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2008 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Timing Analyzer Summary                                                                                                                                                        ;
++------------------------------+-------+---------------+----------------------------------+-----------------------+-----------------------+------------+----------+--------------+
+; Type                         ; Slack ; Required Time ; Actual Time                      ; From                  ; To                    ; From Clock ; To Clock ; Failed Paths ;
++------------------------------+-------+---------------+----------------------------------+-----------------------+-----------------------+------------+----------+--------------+
+; Worst-case tsu               ; N/A   ; None          ; 9.996 ns                         ; IR[6]                 ; Counter:inst10|inst14 ; --         ; Cp       ; 0            ;
+; Worst-case tco               ; N/A   ; None          ; 9.719 ns                         ; Counter:inst10|inst16 ; Rom_Ad[0]             ; Cp         ; --       ; 0            ;
+; Worst-case th                ; N/A   ; None          ; -5.298 ns                        ; Rom_In[4]             ; Counter:inst10|inst11 ; --         ; Cp       ; 0            ;
+; Clock Setup: 'Cp'            ; N/A   ; None          ; 319.80 MHz ( period = 3.127 ns ) ; Counter:inst10|inst13 ; Counter:inst10|inst7  ; Cp         ; Cp       ; 0            ;
+; Total number of failed paths ;       ;               ;                                  ;                       ;                       ;            ;          ; 0            ;
++------------------------------+-------+---------------+----------------------------------+-----------------------+-----------------------+------------+----------+--------------+
+
+
++--------------------------------------------------------------------------------------------------------------------+
+; Timing Analyzer Settings                                                                                           ;
++---------------------------------------------------------------------+--------------------+------+----+-------------+
+; Option                                                              ; Setting            ; From ; To ; Entity Name ;
++---------------------------------------------------------------------+--------------------+------+----+-------------+
+; Device Name                                                         ; EP2C8Q208C8        ;      ;    ;             ;
+; Timing Models                                                       ; Final              ;      ;    ;             ;
+; Default hold multicycle                                             ; Same as Multicycle ;      ;    ;             ;
+; Cut paths between unrelated clock domains                           ; On                 ;      ;    ;             ;
+; Cut off read during write signal paths                              ; On                 ;      ;    ;             ;
+; Cut off feedback from I/O pins                                      ; On                 ;      ;    ;             ;
+; Report Combined Fast/Slow Timing                                    ; Off                ;      ;    ;             ;
+; Ignore Clock Settings                                               ; Off                ;      ;    ;             ;
+; Analyze latches as synchronous elements                             ; On                 ;      ;    ;             ;
+; Enable Recovery/Removal analysis                                    ; Off                ;      ;    ;             ;
+; Enable Clock Latency                                                ; Off                ;      ;    ;             ;
+; Use TimeQuest Timing Analyzer                                       ; Off                ;      ;    ;             ;
+; Minimum Core Junction Temperature                                   ; 0                  ;      ;    ;             ;
+; Maximum Core Junction Temperature                                   ; 85                 ;      ;    ;             ;
+; Number of source nodes to report per destination node               ; 10                 ;      ;    ;             ;
+; Number of destination nodes to report                               ; 10                 ;      ;    ;             ;
+; Number of paths to report                                           ; 200                ;      ;    ;             ;
+; Report Minimum Timing Checks                                        ; Off                ;      ;    ;             ;
+; Use Fast Timing Models                                              ; Off                ;      ;    ;             ;
+; Report IO Paths Separately                                          ; Off                ;      ;    ;             ;
+; Perform Multicorner Analysis                                        ; On                 ;      ;    ;             ;
+; Reports the worst-case path for each clock domain and analysis      ; Off                ;      ;    ;             ;
+; Removes common clock path pessimism (CCPP) during slack computation ; Off                ;      ;    ;             ;
+; Output I/O Timing Endpoint                                          ; Near End           ;      ;    ;             ;
++---------------------------------------------------------------------+--------------------+------+----+-------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Settings Summary                                                                                                                                                             ;
++-----------------+--------------------+----------+------------------+---------------+--------------+----------+-----------------------+---------------------+--------+--------------+
+; Clock Node Name ; Clock Setting Name ; Type     ; Fmax Requirement ; Early Latency ; Late Latency ; Based on ; Multiply Base Fmax by ; Divide Base Fmax by ; Offset ; Phase offset ;
++-----------------+--------------------+----------+------------------+---------------+--------------+----------+-----------------------+---------------------+--------+--------------+
+; Cp              ;                    ; User Pin ; None             ; 0.000 ns      ; 0.000 ns     ; --       ; N/A                   ; N/A                 ; N/A    ;              ;
++-----------------+--------------------+----------+------------------+---------------+--------------+----------+-----------------------+---------------------+--------+--------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Setup: 'Cp'                                                                                                                                                                                                  ;
++-------+------------------------------------------------+-----------------------+-----------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+; Slack ; Actual fmax (period)                           ; From                  ; To                    ; From Clock ; To Clock ; Required Setup Relationship ; Required Longest P2P Time ; Actual Longest P2P Time ;
++-------+------------------------------------------------+-----------------------+-----------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+; N/A   ; 319.80 MHz ( period = 3.127 ns )               ; Counter:inst10|inst13 ; Counter:inst10|inst5  ; Cp         ; Cp       ; None                        ; None                      ; 2.863 ns                ;
+; N/A   ; 319.80 MHz ( period = 3.127 ns )               ; Counter:inst10|inst13 ; Counter:inst10|inst7  ; Cp         ; Cp       ; None                        ; None                      ; 2.863 ns                ;
+; N/A   ; 338.18 MHz ( period = 2.957 ns )               ; Counter:inst10|inst16 ; Counter:inst10|inst15 ; Cp         ; Cp       ; None                        ; None                      ; 2.693 ns                ;
+; N/A   ; Restricted to 360.10 MHz ( period = 2.777 ns ) ; Counter:inst10|inst15 ; Counter:inst10|inst5  ; Cp         ; Cp       ; None                        ; None                      ; 2.495 ns                ;
+; N/A   ; Restricted to 360.10 MHz ( period = 2.777 ns ) ; Counter:inst10|inst15 ; Counter:inst10|inst7  ; Cp         ; Cp       ; None                        ; None                      ; 2.495 ns                ;
+; N/A   ; Restricted to 360.10 MHz ( period = 2.777 ns ) ; Counter:inst10|inst14 ; Counter:inst10|inst15 ; Cp         ; Cp       ; None                        ; None                      ; 2.456 ns                ;
+; N/A   ; Restricted to 360.10 MHz ( period = 2.777 ns ) ; Counter:inst10|inst16 ; Counter:inst10|inst11 ; Cp         ; Cp       ; None                        ; None                      ; 2.349 ns                ;
+; N/A   ; Restricted to 360.10 MHz ( period = 2.777 ns ) ; Counter:inst10|inst16 ; Counter:inst10|inst9  ; Cp         ; Cp       ; None                        ; None                      ; 2.322 ns                ;
+; N/A   ; Restricted to 360.10 MHz ( period = 2.777 ns ) ; Counter:inst10|inst16 ; Counter:inst10|inst5  ; Cp         ; Cp       ; None                        ; None                      ; 2.309 ns                ;
+; N/A   ; Restricted to 360.10 MHz ( period = 2.777 ns ) ; Counter:inst10|inst16 ; Counter:inst10|inst7  ; Cp         ; Cp       ; None                        ; None                      ; 2.309 ns                ;
+; N/A   ; Restricted to 360.10 MHz ( period = 2.777 ns ) ; Counter:inst10|inst14 ; Counter:inst10|inst5  ; Cp         ; Cp       ; None                        ; None                      ; 2.295 ns                ;
+; N/A   ; Restricted to 360.10 MHz ( period = 2.777 ns ) ; Counter:inst10|inst14 ; Counter:inst10|inst7  ; Cp         ; Cp       ; None                        ; None                      ; 2.295 ns                ;
+; N/A   ; Restricted to 360.10 MHz ( period = 2.777 ns ) ; Counter:inst10|inst11 ; Counter:inst10|inst9  ; Cp         ; Cp       ; None                        ; None                      ; 2.124 ns                ;
+; N/A   ; Restricted to 360.10 MHz ( period = 2.777 ns ) ; Counter:inst10|inst14 ; Counter:inst10|inst9  ; Cp         ; Cp       ; None                        ; None                      ; 2.119 ns                ;
+; N/A   ; Restricted to 360.10 MHz ( period = 2.777 ns ) ; Counter:inst10|inst11 ; Counter:inst10|inst11 ; Cp         ; Cp       ; None                        ; None                      ; 2.112 ns                ;
+; N/A   ; Restricted to 360.10 MHz ( period = 2.777 ns ) ; Counter:inst10|inst14 ; Counter:inst10|inst11 ; Cp         ; Cp       ; None                        ; None                      ; 2.106 ns                ;
+; N/A   ; Restricted to 360.10 MHz ( period = 2.777 ns ) ; Counter:inst10|inst15 ; Counter:inst10|inst13 ; Cp         ; Cp       ; None                        ; None                      ; 2.056 ns                ;
+; N/A   ; Restricted to 360.10 MHz ( period = 2.777 ns ) ; Counter:inst10|inst15 ; Counter:inst10|inst15 ; Cp         ; Cp       ; None                        ; None                      ; 2.016 ns                ;
+; N/A   ; Restricted to 360.10 MHz ( period = 2.777 ns ) ; Counter:inst10|inst11 ; Counter:inst10|inst5  ; Cp         ; Cp       ; None                        ; None                      ; 2.013 ns                ;
+; N/A   ; Restricted to 360.10 MHz ( period = 2.777 ns ) ; Counter:inst10|inst11 ; Counter:inst10|inst7  ; Cp         ; Cp       ; None                        ; None                      ; 2.013 ns                ;
+; N/A   ; Restricted to 360.10 MHz ( period = 2.777 ns ) ; Counter:inst10|inst14 ; Counter:inst10|inst13 ; Cp         ; Cp       ; None                        ; None                      ; 1.940 ns                ;
+; N/A   ; Restricted to 360.10 MHz ( period = 2.777 ns ) ; Counter:inst10|inst15 ; Counter:inst10|inst9  ; Cp         ; Cp       ; None                        ; None                      ; 1.928 ns                ;
+; N/A   ; Restricted to 360.10 MHz ( period = 2.777 ns ) ; Counter:inst10|inst15 ; Counter:inst10|inst11 ; Cp         ; Cp       ; None                        ; None                      ; 1.912 ns                ;
+; N/A   ; Restricted to 360.10 MHz ( period = 2.777 ns ) ; Counter:inst10|inst16 ; Counter:inst10|inst14 ; Cp         ; Cp       ; None                        ; None                      ; 1.884 ns                ;
+; N/A   ; Restricted to 360.10 MHz ( period = 2.777 ns ) ; Counter:inst10|inst16 ; Counter:inst10|inst13 ; Cp         ; Cp       ; None                        ; None                      ; 1.843 ns                ;
+; N/A   ; Restricted to 360.10 MHz ( period = 2.777 ns ) ; Counter:inst10|inst13 ; Counter:inst10|inst11 ; Cp         ; Cp       ; None                        ; None                      ; 1.776 ns                ;
+; N/A   ; Restricted to 360.10 MHz ( period = 2.777 ns ) ; Counter:inst10|inst13 ; Counter:inst10|inst9  ; Cp         ; Cp       ; None                        ; None                      ; 1.754 ns                ;
+; N/A   ; Restricted to 360.10 MHz ( period = 2.777 ns ) ; Counter:inst10|inst9  ; Counter:inst10|inst5  ; Cp         ; Cp       ; None                        ; None                      ; 1.730 ns                ;
+; N/A   ; Restricted to 360.10 MHz ( period = 2.777 ns ) ; Counter:inst10|inst9  ; Counter:inst10|inst7  ; Cp         ; Cp       ; None                        ; None                      ; 1.730 ns                ;
+; N/A   ; Restricted to 360.10 MHz ( period = 2.777 ns ) ; Counter:inst10|inst7  ; Counter:inst10|inst5  ; Cp         ; Cp       ; None                        ; None                      ; 1.195 ns                ;
+; N/A   ; Restricted to 360.10 MHz ( period = 2.777 ns ) ; Counter:inst10|inst5  ; Counter:inst10|inst5  ; Cp         ; Cp       ; None                        ; None                      ; 0.501 ns                ;
+; N/A   ; Restricted to 360.10 MHz ( period = 2.777 ns ) ; Counter:inst10|inst7  ; Counter:inst10|inst7  ; Cp         ; Cp       ; None                        ; None                      ; 0.501 ns                ;
+; N/A   ; Restricted to 360.10 MHz ( period = 2.777 ns ) ; Counter:inst10|inst9  ; Counter:inst10|inst9  ; Cp         ; Cp       ; None                        ; None                      ; 0.501 ns                ;
+; N/A   ; Restricted to 360.10 MHz ( period = 2.777 ns ) ; Counter:inst10|inst13 ; Counter:inst10|inst13 ; Cp         ; Cp       ; None                        ; None                      ; 0.501 ns                ;
+; N/A   ; Restricted to 360.10 MHz ( period = 2.777 ns ) ; Counter:inst10|inst14 ; Counter:inst10|inst14 ; Cp         ; Cp       ; None                        ; None                      ; 0.501 ns                ;
+; N/A   ; Restricted to 360.10 MHz ( period = 2.777 ns ) ; Counter:inst10|inst16 ; Counter:inst10|inst16 ; Cp         ; Cp       ; None                        ; None                      ; 0.501 ns                ;
++-------+------------------------------------------------+-----------------------+-----------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+
+
++----------------------------------------------------------------------------------+
+; tsu                                                                              ;
++-------+--------------+------------+-----------+-----------------------+----------+
+; Slack ; Required tsu ; Actual tsu ; From      ; To                    ; To Clock ;
++-------+--------------+------------+-----------+-----------------------+----------+
+; N/A   ; None         ; 9.996 ns   ; IR[6]     ; Counter:inst10|inst14 ; Cp       ;
+; N/A   ; None         ; 9.974 ns   ; Rom_In[5] ; Counter:inst10|inst14 ; Cp       ;
+; N/A   ; None         ; 9.962 ns   ; IR[5]     ; Counter:inst10|inst14 ; Cp       ;
+; N/A   ; None         ; 9.834 ns   ; IR[7]     ; Counter:inst10|inst14 ; Cp       ;
+; N/A   ; None         ; 9.612 ns   ; IR[4]     ; Counter:inst10|inst14 ; Cp       ;
+; N/A   ; None         ; 9.562 ns   ; Rom_In[5] ; Counter:inst10|inst13 ; Cp       ;
+; N/A   ; None         ; 9.476 ns   ; Rom_In[3] ; Counter:inst10|inst16 ; Cp       ;
+; N/A   ; None         ; 9.444 ns   ; Rom_In[3] ; Counter:inst10|inst13 ; Cp       ;
+; N/A   ; None         ; 9.432 ns   ; Rom_In[3] ; Counter:inst10|inst9  ; Cp       ;
+; N/A   ; None         ; 9.400 ns   ; Rom_In[4] ; Counter:inst10|inst16 ; Cp       ;
+; N/A   ; None         ; 9.356 ns   ; Rom_In[4] ; Counter:inst10|inst9  ; Cp       ;
+; N/A   ; None         ; 9.191 ns   ; IR[6]     ; Counter:inst10|inst13 ; Cp       ;
+; N/A   ; None         ; 9.157 ns   ; IR[5]     ; Counter:inst10|inst13 ; Cp       ;
+; N/A   ; None         ; 9.029 ns   ; IR[7]     ; Counter:inst10|inst13 ; Cp       ;
+; N/A   ; None         ; 9.011 ns   ; IR[1]     ; Counter:inst10|inst14 ; Cp       ;
+; N/A   ; None         ; 8.991 ns   ; Rom_In[4] ; Counter:inst10|inst13 ; Cp       ;
+; N/A   ; None         ; 8.875 ns   ; Rom_In[3] ; Counter:inst10|inst14 ; Cp       ;
+; N/A   ; None         ; 8.859 ns   ; Rom_In[5] ; Counter:inst10|inst11 ; Cp       ;
+; N/A   ; None         ; 8.843 ns   ; Rom_In[5] ; Counter:inst10|inst5  ; Cp       ;
+; N/A   ; None         ; 8.843 ns   ; Rom_In[5] ; Counter:inst10|inst7  ; Cp       ;
+; N/A   ; None         ; 8.836 ns   ; Rom_In[5] ; Counter:inst10|inst9  ; Cp       ;
+; N/A   ; None         ; 8.807 ns   ; IR[4]     ; Counter:inst10|inst13 ; Cp       ;
+; N/A   ; None         ; 8.799 ns   ; Rom_In[4] ; Counter:inst10|inst14 ; Cp       ;
+; N/A   ; None         ; 8.748 ns   ; IR[1]     ; Counter:inst10|inst13 ; Cp       ;
+; N/A   ; None         ; 8.723 ns   ; IR[6]     ; Counter:inst10|inst15 ; Cp       ;
+; N/A   ; None         ; 8.711 ns   ; IR[6]     ; Counter:inst10|inst16 ; Cp       ;
+; N/A   ; None         ; 8.675 ns   ; IR[6]     ; Counter:inst10|inst7  ; Cp       ;
+; N/A   ; None         ; 8.666 ns   ; IR[6]     ; Counter:inst10|inst9  ; Cp       ;
+; N/A   ; None         ; 8.613 ns   ; IR[5]     ; Counter:inst10|inst15 ; Cp       ;
+; N/A   ; None         ; 8.565 ns   ; IR[5]     ; Counter:inst10|inst7  ; Cp       ;
+; N/A   ; None         ; 8.547 ns   ; Rom_In[3] ; Counter:inst10|inst11 ; Cp       ;
+; N/A   ; None         ; 8.531 ns   ; Rom_In[3] ; Counter:inst10|inst5  ; Cp       ;
+; N/A   ; None         ; 8.531 ns   ; Rom_In[3] ; Counter:inst10|inst7  ; Cp       ;
+; N/A   ; None         ; 8.487 ns   ; Rom_In[4] ; Counter:inst10|inst11 ; Cp       ;
+; N/A   ; None         ; 8.471 ns   ; Rom_In[4] ; Counter:inst10|inst5  ; Cp       ;
+; N/A   ; None         ; 8.471 ns   ; Rom_In[4] ; Counter:inst10|inst7  ; Cp       ;
+; N/A   ; None         ; 8.442 ns   ; IR[7]     ; Counter:inst10|inst15 ; Cp       ;
+; N/A   ; None         ; 8.394 ns   ; IR[7]     ; Counter:inst10|inst7  ; Cp       ;
+; N/A   ; None         ; 8.364 ns   ; Rom_In[5] ; Counter:inst10|inst16 ; Cp       ;
+; N/A   ; None         ; 8.226 ns   ; IR[4]     ; Counter:inst10|inst15 ; Cp       ;
+; N/A   ; None         ; 8.178 ns   ; IR[4]     ; Counter:inst10|inst7  ; Cp       ;
+; N/A   ; None         ; 8.066 ns   ; Rom_In[4] ; Counter:inst10|inst15 ; Cp       ;
+; N/A   ; None         ; 7.953 ns   ; Rom_In[5] ; Counter:inst10|inst15 ; Cp       ;
+; N/A   ; None         ; 7.856 ns   ; IR[0]     ; Counter:inst10|inst14 ; Cp       ;
+; N/A   ; None         ; 7.835 ns   ; Rom_In[3] ; Counter:inst10|inst15 ; Cp       ;
+; N/A   ; None         ; 7.823 ns   ; IR[1]     ; Counter:inst10|inst15 ; Cp       ;
+; N/A   ; None         ; 7.793 ns   ; IR[6]     ; Counter:inst10|inst11 ; Cp       ;
+; N/A   ; None         ; 7.731 ns   ; IR[5]     ; Counter:inst10|inst11 ; Cp       ;
+; N/A   ; None         ; 7.664 ns   ; IR[0]     ; Counter:inst10|inst13 ; Cp       ;
+; N/A   ; None         ; 7.549 ns   ; IR[5]     ; Counter:inst10|inst16 ; Cp       ;
+; N/A   ; None         ; 7.544 ns   ; IR[4]     ; Counter:inst10|inst16 ; Cp       ;
+; N/A   ; None         ; 7.505 ns   ; IR[5]     ; Counter:inst10|inst9  ; Cp       ;
+; N/A   ; None         ; 7.500 ns   ; IR[4]     ; Counter:inst10|inst9  ; Cp       ;
+; N/A   ; None         ; 7.455 ns   ; IR[7]     ; Counter:inst10|inst11 ; Cp       ;
+; N/A   ; None         ; 7.290 ns   ; IR[4]     ; Counter:inst10|inst11 ; Cp       ;
+; N/A   ; None         ; 7.038 ns   ; IR[0]     ; Counter:inst10|inst15 ; Cp       ;
++-------+--------------+------------+-----------+-----------------------+----------+
+
+
++------------------------------------------------------------------------------------+
+; tco                                                                                ;
++-------+--------------+------------+-----------------------+-----------+------------+
+; Slack ; Required tco ; Actual tco ; From                  ; To        ; From Clock ;
++-------+--------------+------------+-----------------------+-----------+------------+
+; N/A   ; None         ; 9.719 ns   ; Counter:inst10|inst16 ; Rom_Ad[0] ; Cp         ;
+; N/A   ; None         ; 9.354 ns   ; Counter:inst10|inst15 ; Rom_Ad[2] ; Cp         ;
+; N/A   ; None         ; 9.324 ns   ; Counter:inst10|inst14 ; Rom_Ad[1] ; Cp         ;
+; N/A   ; None         ; 9.302 ns   ; Counter:inst10|inst11 ; Rom_Ad[4] ; Cp         ;
+; N/A   ; None         ; 9.041 ns   ; Counter:inst10|inst9  ; Rom_Ad[5] ; Cp         ;
+; N/A   ; None         ; 8.920 ns   ; Counter:inst10|inst13 ; Rom_Ad[3] ; Cp         ;
+; N/A   ; None         ; 8.642 ns   ; Counter:inst10|inst7  ; Rom_Ad[6] ; Cp         ;
+; N/A   ; None         ; 8.634 ns   ; Counter:inst10|inst5  ; Rom_Ad[7] ; Cp         ;
++-------+--------------+------------+-----------------------+-----------+------------+
+
+
++----------------------------------------------------------------------------------------+
+; th                                                                                     ;
++---------------+-------------+-----------+-----------+-----------------------+----------+
+; Minimum Slack ; Required th ; Actual th ; From      ; To                    ; To Clock ;
++---------------+-------------+-----------+-----------+-----------------------+----------+
+; N/A           ; None        ; -5.298 ns ; Rom_In[4] ; Counter:inst10|inst11 ; Cp       ;
+; N/A           ; None        ; -6.218 ns ; Rom_In[4] ; Counter:inst10|inst15 ; Cp       ;
+; N/A           ; None        ; -6.473 ns ; IR[0]     ; Counter:inst10|inst15 ; Cp       ;
+; N/A           ; None        ; -7.024 ns ; IR[4]     ; Counter:inst10|inst11 ; Cp       ;
+; N/A           ; None        ; -7.102 ns ; IR[1]     ; Counter:inst10|inst15 ; Cp       ;
+; N/A           ; None        ; -7.174 ns ; Rom_In[4] ; Counter:inst10|inst14 ; Cp       ;
+; N/A           ; None        ; -7.183 ns ; Rom_In[4] ; Counter:inst10|inst16 ; Cp       ;
+; N/A           ; None        ; -7.189 ns ; IR[7]     ; Counter:inst10|inst11 ; Cp       ;
+; N/A           ; None        ; -7.234 ns ; IR[4]     ; Counter:inst10|inst9  ; Cp       ;
+; N/A           ; None        ; -7.234 ns ; Rom_In[3] ; Counter:inst10|inst14 ; Cp       ;
+; N/A           ; None        ; -7.239 ns ; IR[5]     ; Counter:inst10|inst9  ; Cp       ;
+; N/A           ; None        ; -7.243 ns ; Rom_In[3] ; Counter:inst10|inst16 ; Cp       ;
+; N/A           ; None        ; -7.263 ns ; Rom_In[3] ; Counter:inst10|inst7  ; Cp       ;
+; N/A           ; None        ; -7.278 ns ; IR[4]     ; Counter:inst10|inst16 ; Cp       ;
+; N/A           ; None        ; -7.283 ns ; IR[5]     ; Counter:inst10|inst16 ; Cp       ;
+; N/A           ; None        ; -7.398 ns ; IR[0]     ; Counter:inst10|inst13 ; Cp       ;
+; N/A           ; None        ; -7.465 ns ; IR[5]     ; Counter:inst10|inst11 ; Cp       ;
+; N/A           ; None        ; -7.508 ns ; Rom_In[4] ; Counter:inst10|inst13 ; Cp       ;
+; N/A           ; None        ; -7.527 ns ; IR[6]     ; Counter:inst10|inst11 ; Cp       ;
+; N/A           ; None        ; -7.529 ns ; Rom_In[4] ; Counter:inst10|inst7  ; Cp       ;
+; N/A           ; None        ; -7.546 ns ; Rom_In[5] ; Counter:inst10|inst14 ; Cp       ;
+; N/A           ; None        ; -7.555 ns ; Rom_In[5] ; Counter:inst10|inst16 ; Cp       ;
+; N/A           ; None        ; -7.568 ns ; Rom_In[3] ; Counter:inst10|inst11 ; Cp       ;
+; N/A           ; None        ; -7.568 ns ; Rom_In[3] ; Counter:inst10|inst13 ; Cp       ;
+; N/A           ; None        ; -7.569 ns ; Rom_In[3] ; Counter:inst10|inst15 ; Cp       ;
+; N/A           ; None        ; -7.590 ns ; IR[0]     ; Counter:inst10|inst14 ; Cp       ;
+; N/A           ; None        ; -7.652 ns ; IR[4]     ; Counter:inst10|inst15 ; Cp       ;
+; N/A           ; None        ; -7.661 ns ; Rom_In[4] ; Counter:inst10|inst9  ; Cp       ;
+; N/A           ; None        ; -7.665 ns ; Rom_In[4] ; Counter:inst10|inst5  ; Cp       ;
+; N/A           ; None        ; -7.686 ns ; Rom_In[5] ; Counter:inst10|inst11 ; Cp       ;
+; N/A           ; None        ; -7.687 ns ; Rom_In[5] ; Counter:inst10|inst15 ; Cp       ;
+; N/A           ; None        ; -7.721 ns ; Rom_In[3] ; Counter:inst10|inst9  ; Cp       ;
+; N/A           ; None        ; -7.725 ns ; Rom_In[3] ; Counter:inst10|inst5  ; Cp       ;
+; N/A           ; None        ; -7.806 ns ; IR[7]     ; Counter:inst10|inst15 ; Cp       ;
+; N/A           ; None        ; -7.880 ns ; Rom_In[5] ; Counter:inst10|inst13 ; Cp       ;
+; N/A           ; None        ; -7.912 ns ; IR[4]     ; Counter:inst10|inst7  ; Cp       ;
+; N/A           ; None        ; -7.916 ns ; Rom_In[5] ; Counter:inst10|inst7  ; Cp       ;
+; N/A           ; None        ; -7.945 ns ; IR[5]     ; Counter:inst10|inst15 ; Cp       ;
+; N/A           ; None        ; -8.033 ns ; Rom_In[5] ; Counter:inst10|inst9  ; Cp       ;
+; N/A           ; None        ; -8.036 ns ; IR[6]     ; Counter:inst10|inst15 ; Cp       ;
+; N/A           ; None        ; -8.037 ns ; Rom_In[5] ; Counter:inst10|inst5  ; Cp       ;
+; N/A           ; None        ; -8.094 ns ; IR[4]     ; Counter:inst10|inst14 ; Cp       ;
+; N/A           ; None        ; -8.128 ns ; IR[7]     ; Counter:inst10|inst7  ; Cp       ;
+; N/A           ; None        ; -8.280 ns ; IR[4]     ; Counter:inst10|inst13 ; Cp       ;
+; N/A           ; None        ; -8.299 ns ; IR[5]     ; Counter:inst10|inst7  ; Cp       ;
+; N/A           ; None        ; -8.310 ns ; IR[7]     ; Counter:inst10|inst14 ; Cp       ;
+; N/A           ; None        ; -8.400 ns ; IR[6]     ; Counter:inst10|inst9  ; Cp       ;
+; N/A           ; None        ; -8.409 ns ; IR[6]     ; Counter:inst10|inst7  ; Cp       ;
+; N/A           ; None        ; -8.445 ns ; IR[6]     ; Counter:inst10|inst16 ; Cp       ;
+; N/A           ; None        ; -8.481 ns ; IR[5]     ; Counter:inst10|inst14 ; Cp       ;
+; N/A           ; None        ; -8.482 ns ; IR[1]     ; Counter:inst10|inst13 ; Cp       ;
+; N/A           ; None        ; -8.496 ns ; IR[7]     ; Counter:inst10|inst13 ; Cp       ;
+; N/A           ; None        ; -8.591 ns ; IR[6]     ; Counter:inst10|inst14 ; Cp       ;
+; N/A           ; None        ; -8.667 ns ; IR[5]     ; Counter:inst10|inst13 ; Cp       ;
+; N/A           ; None        ; -8.745 ns ; IR[1]     ; Counter:inst10|inst14 ; Cp       ;
+; N/A           ; None        ; -8.777 ns ; IR[6]     ; Counter:inst10|inst13 ; Cp       ;
++---------------+-------------+-----------+-----------+-----------------------+----------+
+
+
++--------------------------+
+; Timing Analyzer Messages ;
++--------------------------+
+Info: *******************************************************************
+Info: Running Quartus II Classic Timing Analyzer
+    Info: Version 8.1 Build 163 10/28/2008 SJ Web Edition
+    Info: Processing started: Sat May 23 15:31:24 2026
+Info: Command: quartus_tan --read_settings_files=off --write_settings_files=off IrDecode -c IrDecode --timing_analysis_only
+Warning: Found pins functioning as undefined clocks and/or memory enables
+    Info: Assuming node "Cp" is an undefined clock
+Info: Clock "Cp" has Internal fmax of 319.8 MHz between source register "Counter:inst10|inst13" and destination register "Counter:inst10|inst5" (period= 3.127 ns)
+    Info: + Longest register to register delay is 2.863 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LCFF_X9_Y2_N9; Fanout = 5; REG Node = 'Counter:inst10|inst13'
+        Info: 2: + IC(0.828 ns) + CELL(0.614 ns) = 1.442 ns; Loc. = LCCOMB_X9_Y2_N24; Fanout = 1; COMB Node = 'Counter:inst10|Alu:inst27|8Bit_Adder:inst|Alu_high:inst1|PositionChain:inst4|inst12~14'
+        Info: 3: + IC(0.363 ns) + CELL(0.370 ns) = 2.175 ns; Loc. = LCCOMB_X9_Y2_N26; Fanout = 2; COMB Node = 'Counter:inst10|Alu:inst27|8Bit_Adder:inst|Alu_high:inst1|PositionChain:inst4|inst12~15'
+        Info: 4: + IC(0.374 ns) + CELL(0.206 ns) = 2.755 ns; Loc. = LCCOMB_X9_Y2_N16; Fanout = 1; COMB Node = 'Counter:inst10|mux_2:inst17|inst1'
+        Info: 5: + IC(0.000 ns) + CELL(0.108 ns) = 2.863 ns; Loc. = LCFF_X9_Y2_N17; Fanout = 2; REG Node = 'Counter:inst10|inst5'
+        Info: Total cell delay = 1.298 ns ( 45.34 % )
+        Info: Total interconnect delay = 1.565 ns ( 54.66 % )
+    Info: - Smallest clock skew is 0.000 ns
+        Info: + Shortest clock path from clock "Cp" to destination register is 2.988 ns
+            Info: 1: + IC(0.000 ns) + CELL(0.994 ns) = 0.994 ns; Loc. = PIN_67; Fanout = 8; CLK Node = 'Cp'
+            Info: 2: + IC(1.328 ns) + CELL(0.666 ns) = 2.988 ns; Loc. = LCFF_X9_Y2_N17; Fanout = 2; REG Node = 'Counter:inst10|inst5'
+            Info: Total cell delay = 1.660 ns ( 55.56 % )
+            Info: Total interconnect delay = 1.328 ns ( 44.44 % )
+        Info: - Longest clock path from clock "Cp" to source register is 2.988 ns
+            Info: 1: + IC(0.000 ns) + CELL(0.994 ns) = 0.994 ns; Loc. = PIN_67; Fanout = 8; CLK Node = 'Cp'
+            Info: 2: + IC(1.328 ns) + CELL(0.666 ns) = 2.988 ns; Loc. = LCFF_X9_Y2_N9; Fanout = 5; REG Node = 'Counter:inst10|inst13'
+            Info: Total cell delay = 1.660 ns ( 55.56 % )
+            Info: Total interconnect delay = 1.328 ns ( 44.44 % )
+    Info: + Micro clock to output delay of source is 0.304 ns
+    Info: + Micro setup delay of destination is -0.040 ns
+Info: tsu for register "Counter:inst10|inst14" (data pin = "IR[6]", clock pin = "Cp") is 9.996 ns
+    Info: + Longest pin to register delay is 13.024 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.974 ns) = 0.974 ns; Loc. = PIN_87; Fanout = 6; PIN Node = 'IR[6]'
+        Info: 2: + IC(6.512 ns) + CELL(0.534 ns) = 8.020 ns; Loc. = LCCOMB_X18_Y3_N12; Fanout = 3; COMB Node = 'Rom_Ad_Decode1:inst6|Load~20'
+        Info: 3: + IC(0.414 ns) + CELL(0.646 ns) = 9.080 ns; Loc. = LCCOMB_X18_Y3_N18; Fanout = 1; COMB Node = 'Alu_Or_Gate:inst9|inst1~251'
+        Info: 4: + IC(0.370 ns) + CELL(0.589 ns) = 10.039 ns; Loc. = LCCOMB_X18_Y3_N20; Fanout = 1; COMB Node = 'Counter:inst10|mux_2:inst23|inst3~385'
+        Info: 5: + IC(2.226 ns) + CELL(0.651 ns) = 12.916 ns; Loc. = LCCOMB_X9_Y2_N4; Fanout = 1; COMB Node = 'Counter:inst10|mux_2:inst23|inst3~386'
+        Info: 6: + IC(0.000 ns) + CELL(0.108 ns) = 13.024 ns; Loc. = LCFF_X9_Y2_N5; Fanout = 7; REG Node = 'Counter:inst10|inst14'
+        Info: Total cell delay = 3.502 ns ( 26.89 % )
+        Info: Total interconnect delay = 9.522 ns ( 73.11 % )
+    Info: + Micro setup delay of destination is -0.040 ns
+    Info: - Shortest clock path from clock "Cp" to destination register is 2.988 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.994 ns) = 0.994 ns; Loc. = PIN_67; Fanout = 8; CLK Node = 'Cp'
+        Info: 2: + IC(1.328 ns) + CELL(0.666 ns) = 2.988 ns; Loc. = LCFF_X9_Y2_N5; Fanout = 7; REG Node = 'Counter:inst10|inst14'
+        Info: Total cell delay = 1.660 ns ( 55.56 % )
+        Info: Total interconnect delay = 1.328 ns ( 44.44 % )
+Info: tco from clock "Cp" to destination pin "Rom_Ad[0]" through register "Counter:inst10|inst16" is 9.719 ns
+    Info: + Longest clock path from clock "Cp" to source register is 2.988 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.994 ns) = 0.994 ns; Loc. = PIN_67; Fanout = 8; CLK Node = 'Cp'
+        Info: 2: + IC(1.328 ns) + CELL(0.666 ns) = 2.988 ns; Loc. = LCFF_X9_Y2_N15; Fanout = 8; REG Node = 'Counter:inst10|inst16'
+        Info: Total cell delay = 1.660 ns ( 55.56 % )
+        Info: Total interconnect delay = 1.328 ns ( 44.44 % )
+    Info: + Micro clock to output delay of source is 0.304 ns
+    Info: + Longest register to pin delay is 6.427 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LCFF_X9_Y2_N15; Fanout = 8; REG Node = 'Counter:inst10|inst16'
+        Info: 2: + IC(3.331 ns) + CELL(3.096 ns) = 6.427 ns; Loc. = PIN_11; Fanout = 0; PIN Node = 'Rom_Ad[0]'
+        Info: Total cell delay = 3.096 ns ( 48.17 % )
+        Info: Total interconnect delay = 3.331 ns ( 51.83 % )
+Info: th for register "Counter:inst10|inst11" (data pin = "Rom_In[4]", clock pin = "Cp") is -5.298 ns
+    Info: + Longest clock path from clock "Cp" to destination register is 2.988 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.994 ns) = 0.994 ns; Loc. = PIN_67; Fanout = 8; CLK Node = 'Cp'
+        Info: 2: + IC(1.328 ns) + CELL(0.666 ns) = 2.988 ns; Loc. = LCFF_X9_Y2_N7; Fanout = 4; REG Node = 'Counter:inst10|inst11'
+        Info: Total cell delay = 1.660 ns ( 55.56 % )
+        Info: Total interconnect delay = 1.328 ns ( 44.44 % )
+    Info: + Micro hold delay of destination is 0.306 ns
+    Info: - Shortest pin to register delay is 8.592 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.984 ns) = 0.984 ns; Loc. = PIN_95; Fanout = 8; PIN Node = 'Rom_In[4]'
+        Info: 2: + IC(6.850 ns) + CELL(0.650 ns) = 8.484 ns; Loc. = LCCOMB_X9_Y2_N6; Fanout = 1; COMB Node = 'Counter:inst10|mux_2:inst20|inst3~309'
+        Info: 3: + IC(0.000 ns) + CELL(0.108 ns) = 8.592 ns; Loc. = LCFF_X9_Y2_N7; Fanout = 4; REG Node = 'Counter:inst10|inst11'
+        Info: Total cell delay = 1.742 ns ( 20.27 % )
+        Info: Total interconnect delay = 6.850 ns ( 79.73 % )
+Info: Quartus II Classic Timing Analyzer was successful. 0 errors, 1 warning
+    Info: Peak virtual memory: 177 megabytes
+    Info: Processing ended: Sat May 23 15:31:24 2026
+    Info: Elapsed time: 00:00:00
+    Info: Total CPU time (on all processors): 00:00:00
+
+

@@ -1,0 +1,14 @@
+Analysis & Synthesis Status : Successful - Sun May 24 09:30:39 2026
+Quartus II Version : 8.1 Build 163 10/28/2008 SJ Web Edition
+Revision Name : IrDecode
+Top-level Entity Name : IrDecode
+Family : Cyclone II
+Total logic elements : 44
+    Total combinational functions : 44
+    Dedicated logic registers : 8
+Total registers : 8
+Total pins : 61
+Total virtual pins : 0
+Total memory bits : 0
+Embedded Multiplier 9-bit elements : 0
+Total PLLs : 0

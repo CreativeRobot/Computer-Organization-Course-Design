@@ -1,0 +1,954 @@
+Classic Timing Analyzer report for TheFinal
+Sun May 24 18:08:48 2026
+Quartus II Version 8.1 Build 163 10/28/2008 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Timing Analyzer Summary
+  3. Timing Analyzer Settings
+  4. Clock Settings Summary
+  5. Clock Setup: 'Cp'
+  6. tsu
+  7. tco
+  8. tpd
+  9. th
+ 10. Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2008 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Timing Analyzer Summary                                                                                                                                                       ;
++------------------------------+-------+---------------+----------------------------------+--------------------+-------------------------+------------+----------+--------------+
+; Type                         ; Slack ; Required Time ; Actual Time                      ; From               ; To                      ; From Clock ; To Clock ; Failed Paths ;
++------------------------------+-------+---------------+----------------------------------+--------------------+-------------------------+------------+----------+--------------+
+; Worst-case tsu               ; N/A   ; None          ; 13.893 ns                        ; Mic_Instru[1]      ; register8:MAR|inst15    ; --         ; Cp       ; 0            ;
+; Worst-case tco               ; N/A   ; None          ; 17.382 ns                        ; register8:A|inst13 ; duoyu                   ; Cp         ; --       ; 0            ;
+; Worst-case tpd               ; N/A   ; None          ; 22.522 ns                        ; Mic_Instru[9]      ; duoyu                   ; --         ; --       ; 0            ;
+; Worst-case th                ; N/A   ; None          ; -4.647 ns                        ; Mic_Instru[20]     ; Register_test:mdr|inst9 ; --         ; Cp       ; 0            ;
+; Clock Setup: 'Cp'            ; N/A   ; None          ; 118.81 MHz ( period = 8.417 ns ) ; register8:A|inst13 ; register8:A|inst9       ; Cp         ; Cp       ; 0            ;
+; Total number of failed paths ;       ;               ;                                  ;                    ;                         ;            ;          ; 0            ;
++------------------------------+-------+---------------+----------------------------------+--------------------+-------------------------+------------+----------+--------------+
+
+
++--------------------------------------------------------------------------------------------------------------------+
+; Timing Analyzer Settings                                                                                           ;
++---------------------------------------------------------------------+--------------------+------+----+-------------+
+; Option                                                              ; Setting            ; From ; To ; Entity Name ;
++---------------------------------------------------------------------+--------------------+------+----+-------------+
+; Device Name                                                         ; EP2C8Q208C8        ;      ;    ;             ;
+; Timing Models                                                       ; Final              ;      ;    ;             ;
+; Default hold multicycle                                             ; Same as Multicycle ;      ;    ;             ;
+; Cut paths between unrelated clock domains                           ; On                 ;      ;    ;             ;
+; Cut off read during write signal paths                              ; On                 ;      ;    ;             ;
+; Cut off feedback from I/O pins                                      ; On                 ;      ;    ;             ;
+; Report Combined Fast/Slow Timing                                    ; Off                ;      ;    ;             ;
+; Ignore Clock Settings                                               ; Off                ;      ;    ;             ;
+; Analyze latches as synchronous elements                             ; On                 ;      ;    ;             ;
+; Enable Recovery/Removal analysis                                    ; Off                ;      ;    ;             ;
+; Enable Clock Latency                                                ; Off                ;      ;    ;             ;
+; Use TimeQuest Timing Analyzer                                       ; Off                ;      ;    ;             ;
+; Minimum Core Junction Temperature                                   ; 0                  ;      ;    ;             ;
+; Maximum Core Junction Temperature                                   ; 85                 ;      ;    ;             ;
+; Number of source nodes to report per destination node               ; 10                 ;      ;    ;             ;
+; Number of destination nodes to report                               ; 10                 ;      ;    ;             ;
+; Number of paths to report                                           ; 200                ;      ;    ;             ;
+; Report Minimum Timing Checks                                        ; Off                ;      ;    ;             ;
+; Use Fast Timing Models                                              ; Off                ;      ;    ;             ;
+; Report IO Paths Separately                                          ; Off                ;      ;    ;             ;
+; Perform Multicorner Analysis                                        ; On                 ;      ;    ;             ;
+; Reports the worst-case path for each clock domain and analysis      ; Off                ;      ;    ;             ;
+; Removes common clock path pessimism (CCPP) during slack computation ; Off                ;      ;    ;             ;
+; Output I/O Timing Endpoint                                          ; Near End           ;      ;    ;             ;
++---------------------------------------------------------------------+--------------------+------+----+-------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Settings Summary                                                                                                                                                             ;
++-----------------+--------------------+----------+------------------+---------------+--------------+----------+-----------------------+---------------------+--------+--------------+
+; Clock Node Name ; Clock Setting Name ; Type     ; Fmax Requirement ; Early Latency ; Late Latency ; Based on ; Multiply Base Fmax by ; Divide Base Fmax by ; Offset ; Phase offset ;
++-----------------+--------------------+----------+------------------+---------------+--------------+----------+-----------------------+---------------------+--------+--------------+
+; Cp              ;                    ; User Pin ; None             ; 0.000 ns      ; 0.000 ns     ; --       ; N/A                   ; N/A                 ; N/A    ;              ;
++-----------------+--------------------+----------+------------------+---------------+--------------+----------+-----------------------+---------------------+--------+--------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Setup: 'Cp'                                                                                                                                                                                                                                                                             ;
++-----------------------------------------+-----------------------------------------------------+------------------------------+----------------------------------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+; Slack                                   ; Actual fmax (period)                                ; From                         ; To                                                 ; From Clock ; To Clock ; Required Setup Relationship ; Required Longest P2P Time ; Actual Longest P2P Time ;
++-----------------------------------------+-----------------------------------------------------+------------------------------+----------------------------------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+; N/A                                     ; 118.81 MHz ( period = 8.417 ns )                    ; register8:A|inst13           ; register8:A|inst9                                  ; Cp         ; Cp       ; None                        ; None                      ; 8.133 ns                ;
+; N/A                                     ; 118.82 MHz ( period = 8.416 ns )                    ; register8:A|inst13           ; register8:B|inst9                                  ; Cp         ; Cp       ; None                        ; None                      ; 8.132 ns                ;
+; N/A                                     ; 119.10 MHz ( period = 8.396 ns )                    ; register8:A|inst13           ; Sp_Register:inst98|inst9                           ; Cp         ; Cp       ; None                        ; None                      ; 8.099 ns                ;
+; N/A                                     ; 120.25 MHz ( period = 8.316 ns )                    ; register8:A|inst13           ; register8:MAR|inst9                                ; Cp         ; Cp       ; None                        ; None                      ; 8.034 ns                ;
+; N/A                                     ; 121.23 MHz ( period = 8.249 ns )                    ; register8:B|inst14           ; register8:A|inst9                                  ; Cp         ; Cp       ; None                        ; None                      ; 7.985 ns                ;
+; N/A                                     ; 121.24 MHz ( period = 8.248 ns )                    ; register8:B|inst14           ; register8:B|inst9                                  ; Cp         ; Cp       ; None                        ; None                      ; 7.984 ns                ;
+; N/A                                     ; 121.30 MHz ( period = 8.244 ns )                    ; register8:B|inst13           ; register8:A|inst9                                  ; Cp         ; Cp       ; None                        ; None                      ; 7.960 ns                ;
+; N/A                                     ; 121.32 MHz ( period = 8.243 ns )                    ; register8:B|inst13           ; register8:B|inst9                                  ; Cp         ; Cp       ; None                        ; None                      ; 7.959 ns                ;
+; N/A                                     ; 121.54 MHz ( period = 8.228 ns )                    ; register8:B|inst14           ; Sp_Register:inst98|inst9                           ; Cp         ; Cp       ; None                        ; None                      ; 7.951 ns                ;
+; N/A                                     ; 121.61 MHz ( period = 8.223 ns )                    ; register8:B|inst13           ; Sp_Register:inst98|inst9                           ; Cp         ; Cp       ; None                        ; None                      ; 7.926 ns                ;
+; N/A                                     ; 121.92 MHz ( period = 8.202 ns )                    ; register8:A|inst15           ; register8:A|inst9                                  ; Cp         ; Cp       ; None                        ; None                      ; 7.938 ns                ;
+; N/A                                     ; 121.94 MHz ( period = 8.201 ns )                    ; register8:A|inst15           ; register8:B|inst9                                  ; Cp         ; Cp       ; None                        ; None                      ; 7.937 ns                ;
+; N/A                                     ; 122.20 MHz ( period = 8.183 ns )                    ; register8:B|inst14           ; register8:MAR|inst11                               ; Cp         ; Cp       ; None                        ; None                      ; 7.921 ns                ;
+; N/A                                     ; 122.23 MHz ( period = 8.181 ns )                    ; register8:A|inst15           ; Sp_Register:inst98|inst9                           ; Cp         ; Cp       ; None                        ; None                      ; 7.904 ns                ;
+; N/A                                     ; 122.56 MHz ( period = 8.159 ns )                    ; register8:A|inst13           ; RegisterGroup:RegisterGroup|register8:inst2|inst9  ; Cp         ; Cp       ; None                        ; None                      ; 7.864 ns                ;
+; N/A                                     ; 122.73 MHz ( period = 8.148 ns )                    ; register8:B|inst14           ; register8:MAR|inst9                                ; Cp         ; Cp       ; None                        ; None                      ; 7.886 ns                ;
+; N/A                                     ; 122.80 MHz ( period = 8.143 ns )                    ; register8:B|inst13           ; register8:MAR|inst9                                ; Cp         ; Cp       ; None                        ; None                      ; 7.861 ns                ;
+; N/A                                     ; 122.91 MHz ( period = 8.136 ns )                    ; register8:A|inst15           ; register8:MAR|inst11                               ; Cp         ; Cp       ; None                        ; None                      ; 7.874 ns                ;
+; N/A                                     ; 123.44 MHz ( period = 8.101 ns )                    ; register8:A|inst15           ; register8:MAR|inst9                                ; Cp         ; Cp       ; None                        ; None                      ; 7.839 ns                ;
+; N/A                                     ; 124.12 MHz ( period = 8.057 ns )                    ; register8:A|inst13           ; Register_test:XR|inst7                             ; Cp         ; Cp       ; None                        ; None                      ; 7.769 ns                ;
+; N/A                                     ; 124.15 MHz ( period = 8.055 ns )                    ; register8:A|inst13           ; Sp_Register:inst98|inst7                           ; Cp         ; Cp       ; None                        ; None                      ; 7.772 ns                ;
+; N/A                                     ; 124.22 MHz ( period = 8.050 ns )                    ; register8:A|inst13           ; Register_test:XR|inst9                             ; Cp         ; Cp       ; None                        ; None                      ; 7.762 ns                ;
+; N/A                                     ; 124.52 MHz ( period = 8.031 ns )                    ; register8:A|inst13           ; RegisterGroup:RegisterGroup|register8:inst1|inst9  ; Cp         ; Cp       ; None                        ; None                      ; 7.754 ns                ;
+; N/A                                     ; 124.73 MHz ( period = 8.017 ns )                    ; register8:B|inst14           ; register8:A|inst11                                 ; Cp         ; Cp       ; None                        ; None                      ; 7.753 ns                ;
+; N/A                                     ; 124.75 MHz ( period = 8.016 ns )                    ; register8:B|inst14           ; register8:B|inst11                                 ; Cp         ; Cp       ; None                        ; None                      ; 7.752 ns                ;
+; N/A                                     ; 124.78 MHz ( period = 8.014 ns )                    ; register8:A|inst13           ; register8:IR_Register|inst9                        ; Cp         ; Cp       ; None                        ; None                      ; 7.739 ns                ;
+; N/A                                     ; 124.80 MHz ( period = 8.013 ns )                    ; register8:B|inst14           ; RegisterGroup:RegisterGroup|register8:inst2|inst11 ; Cp         ; Cp       ; None                        ; None                      ; 7.738 ns                ;
+; N/A                                     ; 124.83 MHz ( period = 8.011 ns )                    ; register8:A|inst13           ; register8:IR_Register|inst7                        ; Cp         ; Cp       ; None                        ; None                      ; 7.736 ns                ;
+; N/A                                     ; 124.84 MHz ( period = 8.010 ns )                    ; register8:B|inst15           ; register8:A|inst9                                  ; Cp         ; Cp       ; None                        ; None                      ; 7.746 ns                ;
+; N/A                                     ; 124.86 MHz ( period = 8.009 ns )                    ; register8:B|inst15           ; register8:B|inst9                                  ; Cp         ; Cp       ; None                        ; None                      ; 7.745 ns                ;
+; N/A                                     ; 124.91 MHz ( period = 8.006 ns )                    ; register8:A|inst13           ; RegisterGroup:RegisterGroup|register8:inst1|inst7  ; Cp         ; Cp       ; None                        ; None                      ; 7.730 ns                ;
+; N/A                                     ; 125.03 MHz ( period = 7.998 ns )                    ; register8:A|inst13           ; RegisterGroup:RegisterGroup|register8:inst2|inst7  ; Cp         ; Cp       ; None                        ; None                      ; 7.705 ns                ;
+; N/A                                     ; 125.14 MHz ( period = 7.991 ns )                    ; register8:B|inst14           ; RegisterGroup:RegisterGroup|register8:inst2|inst9  ; Cp         ; Cp       ; None                        ; None                      ; 7.716 ns                ;
+; N/A                                     ; 125.17 MHz ( period = 7.989 ns )                    ; register8:B|inst15           ; Sp_Register:inst98|inst9                           ; Cp         ; Cp       ; None                        ; None                      ; 7.712 ns                ;
+; N/A                                     ; 125.22 MHz ( period = 7.986 ns )                    ; register8:B|inst13           ; RegisterGroup:RegisterGroup|register8:inst2|inst9  ; Cp         ; Cp       ; None                        ; None                      ; 7.691 ns                ;
+; N/A                                     ; 125.23 MHz ( period = 7.985 ns )                    ; register8:B|inst14           ; RegisterGroup:RegisterGroup|register8:inst3|inst11 ; Cp         ; Cp       ; None                        ; None                      ; 7.728 ns                ;
+; N/A                                     ; 125.25 MHz ( period = 7.984 ns )                    ; register8:B|inst14           ; RegisterGroup:RegisterGroup|register8:inst1|inst11 ; Cp         ; Cp       ; None                        ; None                      ; 7.727 ns                ;
+; N/A                                     ; 125.33 MHz ( period = 7.979 ns )                    ; register8:IR_Register|inst15 ; RegisterGroup:RegisterGroup|register8:inst|inst    ; Cp         ; Cp       ; None                        ; None                      ; 7.732 ns                ;
+; N/A                                     ; 125.47 MHz ( period = 7.970 ns )                    ; register8:A|inst15           ; register8:A|inst11                                 ; Cp         ; Cp       ; None                        ; None                      ; 7.706 ns                ;
+; N/A                                     ; 125.49 MHz ( period = 7.969 ns )                    ; register8:A|inst15           ; register8:B|inst11                                 ; Cp         ; Cp       ; None                        ; None                      ; 7.705 ns                ;
+; N/A                                     ; 125.53 MHz ( period = 7.966 ns )                    ; register8:A|inst15           ; RegisterGroup:RegisterGroup|register8:inst2|inst11 ; Cp         ; Cp       ; None                        ; None                      ; 7.691 ns                ;
+; N/A                                     ; 125.88 MHz ( period = 7.944 ns )                    ; register8:A|inst15           ; RegisterGroup:RegisterGroup|register8:inst2|inst9  ; Cp         ; Cp       ; None                        ; None                      ; 7.669 ns                ;
+; N/A                                     ; 125.88 MHz ( period = 7.944 ns )                    ; register8:B|inst15           ; register8:MAR|inst11                               ; Cp         ; Cp       ; None                        ; None                      ; 7.682 ns                ;
+; N/A                                     ; 125.98 MHz ( period = 7.938 ns )                    ; register8:A|inst15           ; RegisterGroup:RegisterGroup|register8:inst3|inst11 ; Cp         ; Cp       ; None                        ; None                      ; 7.681 ns                ;
+; N/A                                     ; 125.99 MHz ( period = 7.937 ns )                    ; register8:A|inst15           ; RegisterGroup:RegisterGroup|register8:inst1|inst11 ; Cp         ; Cp       ; None                        ; None                      ; 7.680 ns                ;
+; N/A                                     ; 126.14 MHz ( period = 7.928 ns )                    ; register8:A|inst14           ; register8:A|inst9                                  ; Cp         ; Cp       ; None                        ; None                      ; 7.666 ns                ;
+; N/A                                     ; 126.15 MHz ( period = 7.927 ns )                    ; register8:A|inst14           ; register8:B|inst9                                  ; Cp         ; Cp       ; None                        ; None                      ; 7.665 ns                ;
+; N/A                                     ; 126.29 MHz ( period = 7.918 ns )                    ; register8:IR_Register|inst15 ; RegisterGroup:RegisterGroup|register8:inst1|inst   ; Cp         ; Cp       ; None                        ; None                      ; 7.673 ns                ;
+; N/A                                     ; 126.44 MHz ( period = 7.909 ns )                    ; register8:B|inst15           ; register8:MAR|inst9                                ; Cp         ; Cp       ; None                        ; None                      ; 7.647 ns                ;
+; N/A                                     ; 126.47 MHz ( period = 7.907 ns )                    ; register8:A|inst14           ; Sp_Register:inst98|inst9                           ; Cp         ; Cp       ; None                        ; None                      ; 7.632 ns                ;
+; N/A                                     ; 126.66 MHz ( period = 7.895 ns )                    ; register8:A|inst13           ; RegisterGroup:RegisterGroup|register8:inst|inst7   ; Cp         ; Cp       ; None                        ; None                      ; 7.607 ns                ;
+; N/A                                     ; 126.73 MHz ( period = 7.891 ns )                    ; register8:B|inst14           ; Register_test:XR|inst7                             ; Cp         ; Cp       ; None                        ; None                      ; 7.623 ns                ;
+; N/A                                     ; 126.76 MHz ( period = 7.889 ns )                    ; register8:B|inst14           ; Sp_Register:inst98|inst7                           ; Cp         ; Cp       ; None                        ; None                      ; 7.626 ns                ;
+; N/A                                     ; 126.79 MHz ( period = 7.887 ns )                    ; register8:A|inst13           ; RegisterGroup:RegisterGroup|register8:inst|inst    ; Cp         ; Cp       ; None                        ; None                      ; 7.609 ns                ;
+; N/A                                     ; 126.84 MHz ( period = 7.884 ns )                    ; register8:B|inst13           ; Register_test:XR|inst7                             ; Cp         ; Cp       ; None                        ; None                      ; 7.596 ns                ;
+; N/A                                     ; 126.87 MHz ( period = 7.882 ns )                    ; register8:B|inst14           ; Register_test:XR|inst9                             ; Cp         ; Cp       ; None                        ; None                      ; 7.614 ns                ;
+; N/A                                     ; 126.87 MHz ( period = 7.882 ns )                    ; register8:B|inst13           ; Sp_Register:inst98|inst7                           ; Cp         ; Cp       ; None                        ; None                      ; 7.599 ns                ;
+; N/A                                     ; 126.95 MHz ( period = 7.877 ns )                    ; register8:B|inst13           ; Register_test:XR|inst9                             ; Cp         ; Cp       ; None                        ; None                      ; 7.589 ns                ;
+; N/A                                     ; 127.18 MHz ( period = 7.863 ns )                    ; register8:B|inst14           ; RegisterGroup:RegisterGroup|register8:inst1|inst9  ; Cp         ; Cp       ; None                        ; None                      ; 7.606 ns                ;
+; N/A                                     ; 127.19 MHz ( period = 7.862 ns )                    ; register8:A|inst14           ; register8:MAR|inst11                               ; Cp         ; Cp       ; None                        ; None                      ; 7.602 ns                ;
+; N/A                                     ; 127.21 MHz ( period = 7.861 ns )                    ; register8:B|inst14           ; Register_test:mdr|inst11                           ; Cp         ; Cp       ; None                        ; None                      ; 7.615 ns                ;
+; N/A                                     ; 127.26 MHz ( period = 7.858 ns )                    ; register8:B|inst13           ; RegisterGroup:RegisterGroup|register8:inst1|inst9  ; Cp         ; Cp       ; None                        ; None                      ; 7.581 ns                ;
+; N/A                                     ; 127.45 MHz ( period = 7.846 ns )                    ; register8:B|inst14           ; register8:IR_Register|inst9                        ; Cp         ; Cp       ; None                        ; None                      ; 7.591 ns                ;
+; N/A                                     ; 127.47 MHz ( period = 7.845 ns )                    ; register8:B|inst14           ; register8:IR_Register|inst7                        ; Cp         ; Cp       ; None                        ; None                      ; 7.590 ns                ;
+; N/A                                     ; 127.49 MHz ( period = 7.844 ns )                    ; register8:A|inst15           ; Register_test:XR|inst7                             ; Cp         ; Cp       ; None                        ; None                      ; 7.576 ns                ;
+; N/A                                     ; 127.52 MHz ( period = 7.842 ns )                    ; register8:A|inst15           ; Sp_Register:inst98|inst7                           ; Cp         ; Cp       ; None                        ; None                      ; 7.579 ns                ;
+; N/A                                     ; 127.53 MHz ( period = 7.841 ns )                    ; register8:B|inst13           ; register8:IR_Register|inst9                        ; Cp         ; Cp       ; None                        ; None                      ; 7.566 ns                ;
+; N/A                                     ; 127.55 MHz ( period = 7.840 ns )                    ; register8:B|inst14           ; RegisterGroup:RegisterGroup|register8:inst1|inst7  ; Cp         ; Cp       ; None                        ; None                      ; 7.584 ns                ;
+; N/A                                     ; 127.58 MHz ( period = 7.838 ns )                    ; register8:B|inst13           ; register8:IR_Register|inst7                        ; Cp         ; Cp       ; None                        ; None                      ; 7.563 ns                ;
+; N/A                                     ; 127.58 MHz ( period = 7.838 ns )                    ; register8:A|inst13           ; RegisterGroup:RegisterGroup|register8:inst3|inst7  ; Cp         ; Cp       ; None                        ; None                      ; 7.562 ns                ;
+; N/A                                     ; 127.63 MHz ( period = 7.835 ns )                    ; register8:A|inst15           ; Register_test:XR|inst9                             ; Cp         ; Cp       ; None                        ; None                      ; 7.567 ns                ;
+; N/A                                     ; 127.65 MHz ( period = 7.834 ns )                    ; register8:A|inst16           ; register8:A|inst9                                  ; Cp         ; Cp       ; None                        ; None                      ; 7.570 ns                ;
+; N/A                                     ; 127.67 MHz ( period = 7.833 ns )                    ; register8:A|inst16           ; register8:B|inst9                                  ; Cp         ; Cp       ; None                        ; None                      ; 7.569 ns                ;
+; N/A                                     ; 127.67 MHz ( period = 7.833 ns )                    ; register8:B|inst13           ; RegisterGroup:RegisterGroup|register8:inst1|inst7  ; Cp         ; Cp       ; None                        ; None                      ; 7.557 ns                ;
+; N/A                                     ; 127.68 MHz ( period = 7.832 ns )                    ; register8:B|inst14           ; RegisterGroup:RegisterGroup|register8:inst2|inst7  ; Cp         ; Cp       ; None                        ; None                      ; 7.559 ns                ;
+; N/A                                     ; 127.73 MHz ( period = 7.829 ns )                    ; register8:IR_Register|inst15 ; Register_test:XR|inst7                             ; Cp         ; Cp       ; None                        ; None                      ; 7.572 ns                ;
+; N/A                                     ; 127.76 MHz ( period = 7.827 ns )                    ; register8:IR_Register|inst15 ; Sp_Register:inst98|inst7                           ; Cp         ; Cp       ; None                        ; None                      ; 7.575 ns                ;
+; N/A                                     ; 127.76 MHz ( period = 7.827 ns )                    ; register8:A|inst14           ; register8:MAR|inst9                                ; Cp         ; Cp       ; None                        ; None                      ; 7.567 ns                ;
+; N/A                                     ; 127.78 MHz ( period = 7.826 ns )                    ; register8:A|inst13           ; RegisterGroup:RegisterGroup|register8:inst1|inst   ; Cp         ; Cp       ; None                        ; None                      ; 7.550 ns                ;
+; N/A                                     ; 127.80 MHz ( period = 7.825 ns )                    ; register8:B|inst13           ; RegisterGroup:RegisterGroup|register8:inst2|inst7  ; Cp         ; Cp       ; None                        ; None                      ; 7.532 ns                ;
+; N/A                                     ; 127.83 MHz ( period = 7.823 ns )                    ; register8:A|inst13           ; register8:MAR|inst7                                ; Cp         ; Cp       ; None                        ; None                      ; 7.541 ns                ;
+; N/A                                     ; 127.94 MHz ( period = 7.816 ns )                    ; register8:A|inst15           ; RegisterGroup:RegisterGroup|register8:inst1|inst9  ; Cp         ; Cp       ; None                        ; None                      ; 7.559 ns                ;
+; N/A                                     ; 127.98 MHz ( period = 7.814 ns )                    ; register8:A|inst15           ; Register_test:mdr|inst11                           ; Cp         ; Cp       ; None                        ; None                      ; 7.568 ns                ;
+; N/A                                     ; 127.99 MHz ( period = 7.813 ns )                    ; register8:A|inst16           ; Sp_Register:inst98|inst9                           ; Cp         ; Cp       ; None                        ; None                      ; 7.536 ns                ;
+; N/A                                     ; 128.22 MHz ( period = 7.799 ns )                    ; register8:A|inst15           ; register8:IR_Register|inst9                        ; Cp         ; Cp       ; None                        ; None                      ; 7.544 ns                ;
+; N/A                                     ; 128.24 MHz ( period = 7.798 ns )                    ; register8:A|inst15           ; register8:IR_Register|inst7                        ; Cp         ; Cp       ; None                        ; None                      ; 7.543 ns                ;
+; N/A                                     ; 128.32 MHz ( period = 7.793 ns )                    ; register8:A|inst15           ; RegisterGroup:RegisterGroup|register8:inst1|inst7  ; Cp         ; Cp       ; None                        ; None                      ; 7.537 ns                ;
+; N/A                                     ; 128.45 MHz ( period = 7.785 ns )                    ; register8:A|inst15           ; RegisterGroup:RegisterGroup|register8:inst2|inst7  ; Cp         ; Cp       ; None                        ; None                      ; 7.512 ns                ;
+; N/A                                     ; 128.49 MHz ( period = 7.783 ns )                    ; register8:IR_Register|inst15 ; register8:IR_Register|inst7                        ; Cp         ; Cp       ; None                        ; None                      ; 7.539 ns                ;
+; N/A                                     ; 128.57 MHz ( period = 7.778 ns )                    ; register8:B|inst15           ; register8:A|inst11                                 ; Cp         ; Cp       ; None                        ; None                      ; 7.514 ns                ;
+; N/A                                     ; 128.57 MHz ( period = 7.778 ns )                    ; register8:IR_Register|inst15 ; RegisterGroup:RegisterGroup|register8:inst1|inst7  ; Cp         ; Cp       ; None                        ; None                      ; 7.533 ns                ;
+; N/A                                     ; 128.58 MHz ( period = 7.777 ns )                    ; register8:B|inst15           ; register8:B|inst11                                 ; Cp         ; Cp       ; None                        ; None                      ; 7.513 ns                ;
+; N/A                                     ; 128.63 MHz ( period = 7.774 ns )                    ; register8:B|inst15           ; RegisterGroup:RegisterGroup|register8:inst2|inst11 ; Cp         ; Cp       ; None                        ; None                      ; 7.499 ns                ;
+; N/A                                     ; 128.70 MHz ( period = 7.770 ns )                    ; register8:IR_Register|inst15 ; RegisterGroup:RegisterGroup|register8:inst2|inst7  ; Cp         ; Cp       ; None                        ; None                      ; 7.508 ns                ;
+; N/A                                     ; 128.73 MHz ( period = 7.768 ns )                    ; register8:A|inst16           ; register8:MAR|inst11                               ; Cp         ; Cp       ; None                        ; None                      ; 7.506 ns                ;
+; N/A                                     ; 128.83 MHz ( period = 7.762 ns )                    ; register8:IR_Register|inst15 ; RegisterGroup:RegisterGroup|register8:inst3|inst   ; Cp         ; Cp       ; None                        ; None                      ; 7.517 ns                ;
+; N/A                                     ; 129.00 MHz ( period = 7.752 ns )                    ; register8:B|inst15           ; RegisterGroup:RegisterGroup|register8:inst2|inst9  ; Cp         ; Cp       ; None                        ; None                      ; 7.477 ns                ;
+; N/A                                     ; 129.10 MHz ( period = 7.746 ns )                    ; register8:B|inst15           ; RegisterGroup:RegisterGroup|register8:inst3|inst11 ; Cp         ; Cp       ; None                        ; None                      ; 7.489 ns                ;
+; N/A                                     ; 129.12 MHz ( period = 7.745 ns )                    ; register8:B|inst15           ; RegisterGroup:RegisterGroup|register8:inst1|inst11 ; Cp         ; Cp       ; None                        ; None                      ; 7.488 ns                ;
+; N/A                                     ; 129.32 MHz ( period = 7.733 ns )                    ; register8:A|inst16           ; register8:MAR|inst9                                ; Cp         ; Cp       ; None                        ; None                      ; 7.471 ns                ;
+; N/A                                     ; 129.33 MHz ( period = 7.732 ns )                    ; register8:IR_Register|inst15 ; Sp_Register:inst98|inst5                           ; Cp         ; Cp       ; None                        ; None                      ; 7.480 ns                ;
+; N/A                                     ; 129.38 MHz ( period = 7.729 ns )                    ; register8:B|inst14           ; RegisterGroup:RegisterGroup|register8:inst|inst7   ; Cp         ; Cp       ; None                        ; None                      ; 7.461 ns                ;
+; N/A                                     ; 129.47 MHz ( period = 7.724 ns )                    ; register8:IR_Register|inst13 ; register8:MAR|inst11                               ; Cp         ; Cp       ; None                        ; None                      ; 7.473 ns                ;
+; N/A                                     ; 129.50 MHz ( period = 7.722 ns )                    ; register8:B|inst13           ; RegisterGroup:RegisterGroup|register8:inst|inst7   ; Cp         ; Cp       ; None                        ; None                      ; 7.434 ns                ;
+; N/A                                     ; 129.52 MHz ( period = 7.721 ns )                    ; register8:B|inst14           ; RegisterGroup:RegisterGroup|register8:inst|inst    ; Cp         ; Cp       ; None                        ; None                      ; 7.463 ns                ;
+; N/A                                     ; 129.63 MHz ( period = 7.714 ns )                    ; register8:B|inst13           ; RegisterGroup:RegisterGroup|register8:inst|inst    ; Cp         ; Cp       ; None                        ; None                      ; 7.436 ns                ;
+; N/A                                     ; 129.80 MHz ( period = 7.704 ns )                    ; register8:A|inst13           ; register8:MAR|inst11                               ; Cp         ; Cp       ; None                        ; None                      ; 7.422 ns                ;
+; N/A                                     ; 129.94 MHz ( period = 7.696 ns )                    ; register8:A|inst14           ; register8:A|inst11                                 ; Cp         ; Cp       ; None                        ; None                      ; 7.434 ns                ;
+; N/A                                     ; 129.95 MHz ( period = 7.695 ns )                    ; register8:A|inst14           ; register8:B|inst11                                 ; Cp         ; Cp       ; None                        ; None                      ; 7.433 ns                ;
+; N/A                                     ; 130.01 MHz ( period = 7.692 ns )                    ; register8:A|inst14           ; RegisterGroup:RegisterGroup|register8:inst2|inst11 ; Cp         ; Cp       ; None                        ; None                      ; 7.419 ns                ;
+; N/A                                     ; 130.17 MHz ( period = 7.682 ns )                    ; register8:A|inst15           ; RegisterGroup:RegisterGroup|register8:inst|inst7   ; Cp         ; Cp       ; None                        ; None                      ; 7.414 ns                ;
+; N/A                                     ; 130.31 MHz ( period = 7.674 ns )                    ; register8:A|inst15           ; RegisterGroup:RegisterGroup|register8:inst|inst    ; Cp         ; Cp       ; None                        ; None                      ; 7.416 ns                ;
+; N/A                                     ; 130.34 MHz ( period = 7.672 ns )                    ; register8:B|inst14           ; RegisterGroup:RegisterGroup|register8:inst3|inst7  ; Cp         ; Cp       ; None                        ; None                      ; 7.416 ns                ;
+; N/A                                     ; 130.38 MHz ( period = 7.670 ns )                    ; register8:A|inst14           ; RegisterGroup:RegisterGroup|register8:inst2|inst9  ; Cp         ; Cp       ; None                        ; None                      ; 7.397 ns                ;
+; N/A                                     ; 130.38 MHz ( period = 7.670 ns )                    ; register8:A|inst13           ; RegisterGroup:RegisterGroup|register8:inst3|inst   ; Cp         ; Cp       ; None                        ; None                      ; 7.394 ns                ;
+; N/A                                     ; 130.43 MHz ( period = 7.667 ns )                    ; register8:IR_Register|inst15 ; RegisterGroup:RegisterGroup|register8:inst|inst7   ; Cp         ; Cp       ; None                        ; None                      ; 7.410 ns                ;
+; N/A                                     ; 130.43 MHz ( period = 7.667 ns )                    ; register8:A|inst14           ; Register_test:XR|inst14                            ; Cp         ; Cp       ; None                        ; None                      ; 7.401 ns                ;
+; N/A                                     ; 130.46 MHz ( period = 7.665 ns )                    ; register8:B|inst13           ; RegisterGroup:RegisterGroup|register8:inst3|inst7  ; Cp         ; Cp       ; None                        ; None                      ; 7.389 ns                ;
+; N/A                                     ; 130.48 MHz ( period = 7.664 ns )                    ; register8:A|inst14           ; RegisterGroup:RegisterGroup|register8:inst3|inst11 ; Cp         ; Cp       ; None                        ; None                      ; 7.409 ns                ;
+; N/A                                     ; 130.50 MHz ( period = 7.663 ns )                    ; register8:A|inst14           ; RegisterGroup:RegisterGroup|register8:inst1|inst11 ; Cp         ; Cp       ; None                        ; None                      ; 7.408 ns                ;
+; N/A                                     ; 130.51 MHz ( period = 7.662 ns )                    ; register8:A|inst14           ; RegisterGroup:RegisterGroup|register8:inst|inst14  ; Cp         ; Cp       ; None                        ; None                      ; 7.396 ns                ;
+; N/A                                     ; 130.55 MHz ( period = 7.660 ns )                    ; register8:B|inst14           ; RegisterGroup:RegisterGroup|register8:inst1|inst   ; Cp         ; Cp       ; None                        ; None                      ; 7.404 ns                ;
+; N/A                                     ; 130.58 MHz ( period = 7.658 ns )                    ; register8:B|inst14           ; Register_test:XR|inst11                            ; Cp         ; Cp       ; None                        ; None                      ; 7.390 ns                ;
+; N/A                                     ; 130.60 MHz ( period = 7.657 ns )                    ; register8:B|inst14           ; RegisterGroup:RegisterGroup|register8:inst|inst11  ; Cp         ; Cp       ; None                        ; None                      ; 7.389 ns                ;
+; N/A                                     ; 130.60 MHz ( period = 7.657 ns )                    ; register8:B|inst14           ; register8:MAR|inst7                                ; Cp         ; Cp       ; None                        ; None                      ; 7.395 ns                ;
+; N/A                                     ; 130.62 MHz ( period = 7.656 ns )                    ; register8:A|inst16           ; Register_test:XR|inst14                            ; Cp         ; Cp       ; None                        ; None                      ; 7.388 ns                ;
+; N/A                                     ; 130.65 MHz ( period = 7.654 ns )                    ; register8:A|inst14           ; RegisterGroup:RegisterGroup|register8:inst2|inst14 ; Cp         ; Cp       ; None                        ; None                      ; 7.381 ns                ;
+; N/A                                     ; 130.67 MHz ( period = 7.653 ns )                    ; register8:B|inst13           ; RegisterGroup:RegisterGroup|register8:inst1|inst   ; Cp         ; Cp       ; None                        ; None                      ; 7.377 ns                ;
+; N/A                                     ; 130.68 MHz ( period = 7.652 ns )                    ; register8:B|inst16           ; register8:A|inst9                                  ; Cp         ; Cp       ; None                        ; None                      ; 7.388 ns                ;
+; N/A                                     ; 130.68 MHz ( period = 7.652 ns )                    ; register8:B|inst15           ; Register_test:XR|inst7                             ; Cp         ; Cp       ; None                        ; None                      ; 7.384 ns                ;
+; N/A                                     ; 130.70 MHz ( period = 7.651 ns )                    ; register8:B|inst16           ; register8:B|inst9                                  ; Cp         ; Cp       ; None                        ; None                      ; 7.387 ns                ;
+; N/A                                     ; 130.70 MHz ( period = 7.651 ns )                    ; register8:A|inst16           ; RegisterGroup:RegisterGroup|register8:inst|inst14  ; Cp         ; Cp       ; None                        ; None                      ; 7.383 ns                ;
+; N/A                                     ; 130.72 MHz ( period = 7.650 ns )                    ; register8:A|inst14           ; register8:IR_Register|inst14                       ; Cp         ; Cp       ; None                        ; None                      ; 7.397 ns                ;
+; N/A                                     ; 130.72 MHz ( period = 7.650 ns )                    ; register8:B|inst15           ; Sp_Register:inst98|inst7                           ; Cp         ; Cp       ; None                        ; None                      ; 7.387 ns                ;
+; N/A                                     ; 130.72 MHz ( period = 7.650 ns )                    ; register8:B|inst13           ; register8:MAR|inst7                                ; Cp         ; Cp       ; None                        ; None                      ; 7.368 ns                ;
+; N/A                                     ; 130.84 MHz ( period = 7.643 ns )                    ; register8:B|inst15           ; Register_test:XR|inst9                             ; Cp         ; Cp       ; None                        ; None                      ; 7.375 ns                ;
+; N/A                                     ; 130.84 MHz ( period = 7.643 ns )                    ; register8:A|inst16           ; RegisterGroup:RegisterGroup|register8:inst2|inst14 ; Cp         ; Cp       ; None                        ; None                      ; 7.368 ns                ;
+; N/A                                     ; 130.89 MHz ( period = 7.640 ns )                    ; register8:A|inst13           ; Sp_Register:inst98|inst5                           ; Cp         ; Cp       ; None                        ; None                      ; 7.357 ns                ;
+; N/A                                     ; 130.91 MHz ( period = 7.639 ns )                    ; register8:A|inst16           ; register8:IR_Register|inst14                       ; Cp         ; Cp       ; None                        ; None                      ; 7.384 ns                ;
+; N/A                                     ; 131.04 MHz ( period = 7.631 ns )                    ; register8:B|inst16           ; Sp_Register:inst98|inst9                           ; Cp         ; Cp       ; None                        ; None                      ; 7.354 ns                ;
+; N/A                                     ; 131.15 MHz ( period = 7.625 ns )                    ; register8:A|inst15           ; RegisterGroup:RegisterGroup|register8:inst3|inst7  ; Cp         ; Cp       ; None                        ; None                      ; 7.369 ns                ;
+; N/A                                     ; 131.15 MHz ( period = 7.625 ns )                    ; register8:A|inst13           ; register8:B|inst7                                  ; Cp         ; Cp       ; None                        ; None                      ; 7.341 ns                ;
+; N/A                                     ; 131.16 MHz ( period = 7.624 ns )                    ; register8:B|inst15           ; RegisterGroup:RegisterGroup|register8:inst1|inst9  ; Cp         ; Cp       ; None                        ; None                      ; 7.367 ns                ;
+; N/A                                     ; 131.18 MHz ( period = 7.623 ns )                    ; register8:A|inst16           ; RegisterGroup:RegisterGroup|register8:inst|inst16  ; Cp         ; Cp       ; None                        ; None                      ; 7.355 ns                ;
+; N/A                                     ; 131.20 MHz ( period = 7.622 ns )                    ; register8:B|inst15           ; Register_test:mdr|inst11                           ; Cp         ; Cp       ; None                        ; None                      ; 7.376 ns                ;
+; N/A                                     ; 131.23 MHz ( period = 7.620 ns )                    ; register8:A|inst16           ; Register_test:XR|inst16                            ; Cp         ; Cp       ; None                        ; None                      ; 7.352 ns                ;
+; N/A                                     ; 131.27 MHz ( period = 7.618 ns )                    ; register8:A|inst16           ; Register_test:mdr|inst16                           ; Cp         ; Cp       ; None                        ; None                      ; 7.372 ns                ;
+; N/A                                     ; 131.35 MHz ( period = 7.613 ns )                    ; register8:A|inst15           ; RegisterGroup:RegisterGroup|register8:inst1|inst   ; Cp         ; Cp       ; None                        ; None                      ; 7.357 ns                ;
+; N/A                                     ; 131.39 MHz ( period = 7.611 ns )                    ; register8:A|inst15           ; Register_test:XR|inst11                            ; Cp         ; Cp       ; None                        ; None                      ; 7.343 ns                ;
+; N/A                                     ; 131.41 MHz ( period = 7.610 ns )                    ; register8:A|inst15           ; RegisterGroup:RegisterGroup|register8:inst|inst11  ; Cp         ; Cp       ; None                        ; None                      ; 7.342 ns                ;
+; N/A                                     ; 131.41 MHz ( period = 7.610 ns )                    ; register8:IR_Register|inst15 ; RegisterGroup:RegisterGroup|register8:inst3|inst7  ; Cp         ; Cp       ; None                        ; None                      ; 7.365 ns                ;
+; N/A                                     ; 131.41 MHz ( period = 7.610 ns )                    ; register8:A|inst15           ; register8:MAR|inst7                                ; Cp         ; Cp       ; None                        ; None                      ; 7.348 ns                ;
+; N/A                                     ; 131.46 MHz ( period = 7.607 ns )                    ; register8:B|inst15           ; register8:IR_Register|inst9                        ; Cp         ; Cp       ; None                        ; None                      ; 7.352 ns                ;
+; N/A                                     ; 131.48 MHz ( period = 7.606 ns )                    ; register8:B|inst15           ; register8:IR_Register|inst7                        ; Cp         ; Cp       ; None                        ; None                      ; 7.351 ns                ;
+; N/A                                     ; 131.51 MHz ( period = 7.604 ns )                    ; register8:A|inst16           ; register8:IR_Register|inst16                       ; Cp         ; Cp       ; None                        ; None                      ; 7.358 ns                ;
+; N/A                                     ; 131.54 MHz ( period = 7.602 ns )                    ; register8:A|inst16           ; register8:A|inst11                                 ; Cp         ; Cp       ; None                        ; None                      ; 7.338 ns                ;
+; N/A                                     ; 131.56 MHz ( period = 7.601 ns )                    ; register8:A|inst16           ; register8:B|inst11                                 ; Cp         ; Cp       ; None                        ; None                      ; 7.337 ns                ;
+; N/A                                     ; 131.56 MHz ( period = 7.601 ns )                    ; register8:B|inst15           ; RegisterGroup:RegisterGroup|register8:inst1|inst7  ; Cp         ; Cp       ; None                        ; None                      ; 7.345 ns                ;
+; N/A                                     ; 131.61 MHz ( period = 7.598 ns )                    ; register8:A|inst16           ; RegisterGroup:RegisterGroup|register8:inst2|inst11 ; Cp         ; Cp       ; None                        ; None                      ; 7.323 ns                ;
+; N/A                                     ; 131.65 MHz ( period = 7.596 ns )                    ; register8:IR_Register|inst13 ; RegisterGroup:RegisterGroup|register8:inst|inst    ; Cp         ; Cp       ; None                        ; None                      ; 7.349 ns                ;
+; N/A                                     ; 131.67 MHz ( period = 7.595 ns )                    ; register8:IR_Register|inst15 ; register8:MAR|inst7                                ; Cp         ; Cp       ; None                        ; None                      ; 7.344 ns                ;
+; N/A                                     ; 131.70 MHz ( period = 7.593 ns )                    ; register8:B|inst15           ; RegisterGroup:RegisterGroup|register8:inst2|inst7  ; Cp         ; Cp       ; None                        ; None                      ; 7.320 ns                ;
+; N/A                                     ; 131.82 MHz ( period = 7.586 ns )                    ; register8:B|inst16           ; register8:MAR|inst11                               ; Cp         ; Cp       ; None                        ; None                      ; 7.324 ns                ;
+; N/A                                     ; 131.91 MHz ( period = 7.581 ns )                    ; register8:IR_Register|inst15 ; RegisterGroup:RegisterGroup|register8:inst2|inst   ; Cp         ; Cp       ; None                        ; None                      ; 7.319 ns                ;
+; N/A                                     ; 132.00 MHz ( period = 7.576 ns )                    ; register8:A|inst16           ; RegisterGroup:RegisterGroup|register8:inst2|inst9  ; Cp         ; Cp       ; None                        ; None                      ; 7.301 ns                ;
+; N/A                                     ; 132.10 MHz ( period = 7.570 ns )                    ; register8:A|inst16           ; RegisterGroup:RegisterGroup|register8:inst3|inst11 ; Cp         ; Cp       ; None                        ; None                      ; 7.313 ns                ;
+; N/A                                     ; 132.10 MHz ( period = 7.570 ns )                    ; register8:A|inst14           ; Register_test:XR|inst7                             ; Cp         ; Cp       ; None                        ; None                      ; 7.304 ns                ;
+; N/A                                     ; 132.12 MHz ( period = 7.569 ns )                    ; register8:A|inst16           ; RegisterGroup:RegisterGroup|register8:inst1|inst11 ; Cp         ; Cp       ; None                        ; None                      ; 7.312 ns                ;
+; N/A                                     ; 132.14 MHz ( period = 7.568 ns )                    ; register8:A|inst14           ; Sp_Register:inst98|inst7                           ; Cp         ; Cp       ; None                        ; None                      ; 7.307 ns                ;
+; N/A                                     ; 132.19 MHz ( period = 7.565 ns )                    ; register8:IR_Register|inst15 ; register8:MAR|inst11                               ; Cp         ; Cp       ; None                        ; None                      ; 7.314 ns                ;
+; N/A                                     ; 132.26 MHz ( period = 7.561 ns )                    ; register8:A|inst14           ; Register_test:XR|inst9                             ; Cp         ; Cp       ; None                        ; None                      ; 7.295 ns                ;
+; N/A                                     ; 132.31 MHz ( period = 7.558 ns )                    ; register8:IR_Register|inst13 ; register8:A|inst11                                 ; Cp         ; Cp       ; None                        ; None                      ; 7.305 ns                ;
+; N/A                                     ; 132.33 MHz ( period = 7.557 ns )                    ; register8:IR_Register|inst13 ; register8:B|inst11                                 ; Cp         ; Cp       ; None                        ; None                      ; 7.304 ns                ;
+; N/A                                     ; 132.38 MHz ( period = 7.554 ns )                    ; register8:IR_Register|inst13 ; RegisterGroup:RegisterGroup|register8:inst2|inst11 ; Cp         ; Cp       ; None                        ; None                      ; 7.290 ns                ;
+; N/A                                     ; 132.43 MHz ( period = 7.551 ns )                    ; register8:B|inst16           ; register8:MAR|inst9                                ; Cp         ; Cp       ; None                        ; None                      ; 7.289 ns                ;
+; N/A                                     ; 132.59 MHz ( period = 7.542 ns )                    ; register8:A|inst14           ; RegisterGroup:RegisterGroup|register8:inst1|inst9  ; Cp         ; Cp       ; None                        ; None                      ; 7.287 ns                ;
+; N/A                                     ; 132.63 MHz ( period = 7.540 ns )                    ; register8:A|inst14           ; Register_test:mdr|inst11                           ; Cp         ; Cp       ; None                        ; None                      ; 7.296 ns                ;
+; N/A                                     ; 132.66 MHz ( period = 7.538 ns )                    ; register8:A|inst13           ; register8:A|inst11                                 ; Cp         ; Cp       ; None                        ; None                      ; 7.254 ns                ;
+; N/A                                     ; 132.68 MHz ( period = 7.537 ns )                    ; register8:A|inst13           ; register8:B|inst11                                 ; Cp         ; Cp       ; None                        ; None                      ; 7.253 ns                ;
+; N/A                                     ; 132.71 MHz ( period = 7.535 ns )                    ; register8:IR_Register|inst13 ; RegisterGroup:RegisterGroup|register8:inst1|inst   ; Cp         ; Cp       ; None                        ; None                      ; 7.290 ns                ;
+; N/A                                     ; 132.73 MHz ( period = 7.534 ns )                    ; register8:A|inst13           ; RegisterGroup:RegisterGroup|register8:inst2|inst11 ; Cp         ; Cp       ; None                        ; None                      ; 7.239 ns                ;
+; N/A                                     ; 132.80 MHz ( period = 7.530 ns )                    ; register8:B|inst13           ; register8:MAR|inst11                               ; Cp         ; Cp       ; None                        ; None                      ; 7.248 ns                ;
+; N/A                                     ; 132.82 MHz ( period = 7.529 ns )                    ; register8:IR_Register|inst15 ; register8:A|inst                                   ; Cp         ; Cp       ; None                        ; None                      ; 7.274 ns                ;
+; N/A                                     ; 132.87 MHz ( period = 7.526 ns )                    ; register8:IR_Register|inst13 ; RegisterGroup:RegisterGroup|register8:inst3|inst11 ; Cp         ; Cp       ; None                        ; None                      ; 7.280 ns                ;
+; N/A                                     ; 132.89 MHz ( period = 7.525 ns )                    ; register8:A|inst14           ; register8:IR_Register|inst9                        ; Cp         ; Cp       ; None                        ; None                      ; 7.272 ns                ;
+; N/A                                     ; 132.89 MHz ( period = 7.525 ns )                    ; register8:IR_Register|inst13 ; RegisterGroup:RegisterGroup|register8:inst1|inst11 ; Cp         ; Cp       ; None                        ; None                      ; 7.279 ns                ;
+; N/A                                     ; 132.91 MHz ( period = 7.524 ns )                    ; register8:A|inst14           ; register8:IR_Register|inst7                        ; Cp         ; Cp       ; None                        ; None                      ; 7.271 ns                ;
+; N/A                                     ; 132.93 MHz ( period = 7.523 ns )                    ; register8:IR_Register|inst15 ; register8:B|inst                                   ; Cp         ; Cp       ; None                        ; None                      ; 7.270 ns                ;
+; N/A                                     ; 133.00 MHz ( period = 7.519 ns )                    ; register8:A|inst14           ; RegisterGroup:RegisterGroup|register8:inst1|inst7  ; Cp         ; Cp       ; None                        ; None                      ; 7.265 ns                ;
+; N/A                                     ; 133.07 MHz ( period = 7.515 ns )                    ; register8:A|inst15           ; Sp_Register:inst98|inst13                          ; Cp         ; Cp       ; None                        ; None                      ; 7.252 ns                ;
+; N/A                                     ; 133.14 MHz ( period = 7.511 ns )                    ; register8:A|inst14           ; RegisterGroup:RegisterGroup|register8:inst2|inst7  ; Cp         ; Cp       ; None                        ; None                      ; 7.240 ns                ;
+; N/A                                     ; 133.23 MHz ( period = 7.506 ns )                    ; register8:A|inst13           ; RegisterGroup:RegisterGroup|register8:inst3|inst9  ; Cp         ; Cp       ; None                        ; None                      ; 7.229 ns                ;
+; N/A                                     ; 133.23 MHz ( period = 7.506 ns )                    ; register8:A|inst13           ; RegisterGroup:RegisterGroup|register8:inst3|inst11 ; Cp         ; Cp       ; None                        ; None                      ; 7.229 ns                ;
+; N/A                                     ; 133.24 MHz ( period = 7.505 ns )                    ; register8:A|inst13           ; RegisterGroup:RegisterGroup|register8:inst1|inst11 ; Cp         ; Cp       ; None                        ; None                      ; 7.228 ns                ;
+; N/A                                     ; 133.26 MHz ( period = 7.504 ns )                    ; register8:B|inst14           ; RegisterGroup:RegisterGroup|register8:inst3|inst   ; Cp         ; Cp       ; None                        ; None                      ; 7.248 ns                ;
+; N/A                                     ; 133.39 MHz ( period = 7.497 ns )                    ; register8:B|inst13           ; RegisterGroup:RegisterGroup|register8:inst3|inst   ; Cp         ; Cp       ; None                        ; None                      ; 7.221 ns                ;
+; N/A                                     ; 133.51 MHz ( period = 7.490 ns )                    ; register8:B|inst15           ; RegisterGroup:RegisterGroup|register8:inst|inst7   ; Cp         ; Cp       ; None                        ; None                      ; 7.222 ns                ;
+; N/A                                     ; 133.53 MHz ( period = 7.489 ns )                    ; register8:A|inst13           ; RegisterGroup:RegisterGroup|register8:inst2|inst   ; Cp         ; Cp       ; None                        ; None                      ; 7.196 ns                ;
+; N/A                                     ; 133.65 MHz ( period = 7.482 ns )                    ; register8:B|inst15           ; RegisterGroup:RegisterGroup|register8:inst|inst    ; Cp         ; Cp       ; None                        ; None                      ; 7.224 ns                ;
+; N/A                                     ; 133.76 MHz ( period = 7.476 ns )                    ; register8:A|inst16           ; Register_test:XR|inst7                             ; Cp         ; Cp       ; None                        ; None                      ; 7.208 ns                ;
+; Timing analysis restricted to 200 rows. ; To change the limit use Settings (Assignments menu) ;                              ;                                                    ;            ;          ;                             ;                           ;                         ;
++-----------------------------------------+-----------------------------------------------------+------------------------------+----------------------------------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; tsu                                                                                                                                                                                         ;
++-----------------------------------------+-----------------------------------------------------+------------+----------------+----------------------------------------------------+----------+
+; Slack                                   ; Required tsu                                        ; Actual tsu ; From           ; To                                                 ; To Clock ;
++-----------------------------------------+-----------------------------------------------------+------------+----------------+----------------------------------------------------+----------+
+; N/A                                     ; None                                                ; 13.893 ns  ; Mic_Instru[1]  ; register8:MAR|inst15                               ; Cp       ;
+; N/A                                     ; None                                                ; 13.833 ns  ; Mic_Instru[2]  ; register8:MAR|inst15                               ; Cp       ;
+; N/A                                     ; None                                                ; 13.717 ns  ; Mic_Instru[1]  ; register8:IR_Register|inst15                       ; Cp       ;
+; N/A                                     ; None                                                ; 13.716 ns  ; Mic_Instru[1]  ; RegisterGroup:RegisterGroup|register8:inst2|inst15 ; Cp       ;
+; N/A                                     ; None                                                ; 13.657 ns  ; Mic_Instru[2]  ; register8:IR_Register|inst15                       ; Cp       ;
+; N/A                                     ; None                                                ; 13.656 ns  ; Mic_Instru[2]  ; RegisterGroup:RegisterGroup|register8:inst2|inst15 ; Cp       ;
+; N/A                                     ; None                                                ; 13.654 ns  ; Mic_Instru[2]  ; register8:MAR|inst11                               ; Cp       ;
+; N/A                                     ; None                                                ; 13.627 ns  ; Mic_Instru[1]  ; register8:A|inst15                                 ; Cp       ;
+; N/A                                     ; None                                                ; 13.626 ns  ; Mic_Instru[1]  ; register8:B|inst15                                 ; Cp       ;
+; N/A                                     ; None                                                ; 13.567 ns  ; Mic_Instru[2]  ; register8:A|inst15                                 ; Cp       ;
+; N/A                                     ; None                                                ; 13.566 ns  ; Mic_Instru[2]  ; register8:B|inst15                                 ; Cp       ;
+; N/A                                     ; None                                                ; 13.557 ns  ; Mic_Instru[9]  ; register8:A|inst9                                  ; Cp       ;
+; N/A                                     ; None                                                ; 13.556 ns  ; Mic_Instru[9]  ; register8:B|inst9                                  ; Cp       ;
+; N/A                                     ; None                                                ; 13.553 ns  ; Mic_Instru[0]  ; register8:MAR|inst15                               ; Cp       ;
+; N/A                                     ; None                                                ; 13.536 ns  ; Mic_Instru[9]  ; Sp_Register:inst98|inst9                           ; Cp       ;
+; N/A                                     ; None                                                ; 13.526 ns  ; Mic_Instru[2]  ; RegisterGroup:RegisterGroup|register8:inst|inst    ; Cp       ;
+; N/A                                     ; None                                                ; 13.513 ns  ; Mic_Instru[1]  ; Register_test:mdr|inst15                           ; Cp       ;
+; N/A                                     ; None                                                ; 13.488 ns  ; Mic_Instru[2]  ; register8:A|inst11                                 ; Cp       ;
+; N/A                                     ; None                                                ; 13.487 ns  ; Mic_Instru[2]  ; register8:B|inst11                                 ; Cp       ;
+; N/A                                     ; None                                                ; 13.484 ns  ; Mic_Instru[2]  ; RegisterGroup:RegisterGroup|register8:inst2|inst11 ; Cp       ;
+; N/A                                     ; None                                                ; 13.465 ns  ; Mic_Instru[2]  ; RegisterGroup:RegisterGroup|register8:inst1|inst   ; Cp       ;
+; N/A                                     ; None                                                ; 13.456 ns  ; Mic_Instru[9]  ; register8:MAR|inst9                                ; Cp       ;
+; N/A                                     ; None                                                ; 13.456 ns  ; Mic_Instru[2]  ; RegisterGroup:RegisterGroup|register8:inst3|inst11 ; Cp       ;
+; N/A                                     ; None                                                ; 13.455 ns  ; Mic_Instru[2]  ; RegisterGroup:RegisterGroup|register8:inst1|inst11 ; Cp       ;
+; N/A                                     ; None                                                ; 13.453 ns  ; Mic_Instru[2]  ; Register_test:mdr|inst15                           ; Cp       ;
+; N/A                                     ; None                                                ; 13.393 ns  ; Mic_Instru[2]  ; Sp_Register:inst98|inst13                          ; Cp       ;
+; N/A                                     ; None                                                ; 13.377 ns  ; Mic_Instru[0]  ; register8:IR_Register|inst15                       ; Cp       ;
+; N/A                                     ; None                                                ; 13.376 ns  ; Mic_Instru[0]  ; RegisterGroup:RegisterGroup|register8:inst2|inst15 ; Cp       ;
+; N/A                                     ; None                                                ; 13.372 ns  ; Mic_Instru[0]  ; register8:MAR|inst11                               ; Cp       ;
+; N/A                                     ; None                                                ; 13.333 ns  ; Mic_Instru[2]  ; Register_test:XR|inst7                             ; Cp       ;
+; N/A                                     ; None                                                ; 13.332 ns  ; Mic_Instru[2]  ; Register_test:mdr|inst11                           ; Cp       ;
+; N/A                                     ; None                                                ; 13.331 ns  ; Mic_Instru[2]  ; Sp_Register:inst98|inst7                           ; Cp       ;
+; N/A                                     ; None                                                ; 13.309 ns  ; Mic_Instru[2]  ; RegisterGroup:RegisterGroup|register8:inst3|inst   ; Cp       ;
+; N/A                                     ; None                                                ; 13.299 ns  ; Mic_Instru[9]  ; RegisterGroup:RegisterGroup|register8:inst2|inst9  ; Cp       ;
+; N/A                                     ; None                                                ; 13.287 ns  ; Mic_Instru[0]  ; register8:A|inst15                                 ; Cp       ;
+; N/A                                     ; None                                                ; 13.287 ns  ; Mic_Instru[2]  ; register8:IR_Register|inst7                        ; Cp       ;
+; N/A                                     ; None                                                ; 13.286 ns  ; Mic_Instru[0]  ; register8:B|inst15                                 ; Cp       ;
+; N/A                                     ; None                                                ; 13.282 ns  ; Mic_Instru[2]  ; RegisterGroup:RegisterGroup|register8:inst1|inst7  ; Cp       ;
+; N/A                                     ; None                                                ; 13.279 ns  ; Mic_Instru[2]  ; Sp_Register:inst98|inst5                           ; Cp       ;
+; N/A                                     ; None                                                ; 13.277 ns  ; Mic_Instru[1]  ; RegisterGroup:RegisterGroup|register8:inst3|inst15 ; Cp       ;
+; N/A                                     ; None                                                ; 13.274 ns  ; Mic_Instru[2]  ; RegisterGroup:RegisterGroup|register8:inst2|inst7  ; Cp       ;
+; N/A                                     ; None                                                ; 13.244 ns  ; Mic_Instru[0]  ; RegisterGroup:RegisterGroup|register8:inst|inst    ; Cp       ;
+; N/A                                     ; None                                                ; 13.237 ns  ; Mic_Instru[2]  ; register8:IR_Register|inst13                       ; Cp       ;
+; N/A                                     ; None                                                ; 13.236 ns  ; Mic_Instru[2]  ; RegisterGroup:RegisterGroup|register8:inst2|inst13 ; Cp       ;
+; N/A                                     ; None                                                ; 13.236 ns  ; Mic_Instru[1]  ; RegisterGroup:RegisterGroup|register8:inst1|inst15 ; Cp       ;
+; N/A                                     ; None                                                ; 13.217 ns  ; Mic_Instru[2]  ; RegisterGroup:RegisterGroup|register8:inst3|inst15 ; Cp       ;
+; N/A                                     ; None                                                ; 13.207 ns  ; Mic_Instru[2]  ; Register_test:mdr|inst13                           ; Cp       ;
+; N/A                                     ; None                                                ; 13.206 ns  ; Mic_Instru[0]  ; register8:A|inst11                                 ; Cp       ;
+; N/A                                     ; None                                                ; 13.205 ns  ; Mic_Instru[0]  ; register8:B|inst11                                 ; Cp       ;
+; N/A                                     ; None                                                ; 13.202 ns  ; Mic_Instru[0]  ; RegisterGroup:RegisterGroup|register8:inst2|inst11 ; Cp       ;
+; N/A                                     ; None                                                ; 13.197 ns  ; Mic_Instru[9]  ; Register_test:XR|inst7                             ; Cp       ;
+; N/A                                     ; None                                                ; 13.195 ns  ; Mic_Instru[9]  ; Sp_Register:inst98|inst7                           ; Cp       ;
+; N/A                                     ; None                                                ; 13.195 ns  ; Mic_Instru[2]  ; RegisterGroup:RegisterGroup|register8:inst1|inst13 ; Cp       ;
+; N/A                                     ; None                                                ; 13.190 ns  ; Mic_Instru[9]  ; Register_test:XR|inst9                             ; Cp       ;
+; N/A                                     ; None                                                ; 13.183 ns  ; Mic_Instru[0]  ; RegisterGroup:RegisterGroup|register8:inst1|inst   ; Cp       ;
+; N/A                                     ; None                                                ; 13.176 ns  ; Mic_Instru[2]  ; RegisterGroup:RegisterGroup|register8:inst1|inst15 ; Cp       ;
+; N/A                                     ; None                                                ; 13.174 ns  ; Mic_Instru[0]  ; RegisterGroup:RegisterGroup|register8:inst3|inst11 ; Cp       ;
+; N/A                                     ; None                                                ; 13.173 ns  ; Mic_Instru[0]  ; RegisterGroup:RegisterGroup|register8:inst1|inst11 ; Cp       ;
+; N/A                                     ; None                                                ; 13.173 ns  ; Mic_Instru[0]  ; Register_test:mdr|inst15                           ; Cp       ;
+; N/A                                     ; None                                                ; 13.171 ns  ; Mic_Instru[9]  ; RegisterGroup:RegisterGroup|register8:inst1|inst9  ; Cp       ;
+; N/A                                     ; None                                                ; 13.171 ns  ; Mic_Instru[2]  ; RegisterGroup:RegisterGroup|register8:inst|inst7   ; Cp       ;
+; N/A                                     ; None                                                ; 13.162 ns  ; Mic_Instru[2]  ; RegisterGroup:RegisterGroup|register8:inst|inst13  ; Cp       ;
+; N/A                                     ; None                                                ; 13.161 ns  ; Mic_Instru[2]  ; Register_test:XR|inst13                            ; Cp       ;
+; N/A                                     ; None                                                ; 13.154 ns  ; Mic_Instru[9]  ; register8:IR_Register|inst9                        ; Cp       ;
+; N/A                                     ; None                                                ; 13.151 ns  ; Mic_Instru[9]  ; register8:IR_Register|inst7                        ; Cp       ;
+; N/A                                     ; None                                                ; 13.146 ns  ; Mic_Instru[9]  ; RegisterGroup:RegisterGroup|register8:inst1|inst7  ; Cp       ;
+; N/A                                     ; None                                                ; 13.140 ns  ; Mic_Instru[1]  ; Sp_Register:inst98|inst15                          ; Cp       ;
+; N/A                                     ; None                                                ; 13.138 ns  ; Mic_Instru[9]  ; RegisterGroup:RegisterGroup|register8:inst2|inst7  ; Cp       ;
+; N/A                                     ; None                                                ; 13.129 ns  ; Mic_Instru[2]  ; Register_test:XR|inst11                            ; Cp       ;
+; N/A                                     ; None                                                ; 13.128 ns  ; Mic_Instru[2]  ; RegisterGroup:RegisterGroup|register8:inst2|inst   ; Cp       ;
+; N/A                                     ; None                                                ; 13.128 ns  ; Mic_Instru[2]  ; RegisterGroup:RegisterGroup|register8:inst|inst11  ; Cp       ;
+; N/A                                     ; None                                                ; 13.114 ns  ; Mic_Instru[2]  ; RegisterGroup:RegisterGroup|register8:inst3|inst7  ; Cp       ;
+; N/A                                     ; None                                                ; 13.111 ns  ; Mic_Instru[0]  ; Sp_Register:inst98|inst13                          ; Cp       ;
+; N/A                                     ; None                                                ; 13.099 ns  ; Mic_Instru[2]  ; register8:MAR|inst7                                ; Cp       ;
+; N/A                                     ; None                                                ; 13.080 ns  ; Mic_Instru[2]  ; Sp_Register:inst98|inst15                          ; Cp       ;
+; N/A                                     ; None                                                ; 13.076 ns  ; Mic_Instru[2]  ; register8:A|inst                                   ; Cp       ;
+; N/A                                     ; None                                                ; 13.070 ns  ; Mic_Instru[2]  ; register8:B|inst                                   ; Cp       ;
+; N/A                                     ; None                                                ; 13.062 ns  ; Mic_Instru[10] ; register8:A|inst9                                  ; Cp       ;
+; N/A                                     ; None                                                ; 13.061 ns  ; Mic_Instru[10] ; register8:B|inst9                                  ; Cp       ;
+; N/A                                     ; None                                                ; 13.051 ns  ; Mic_Instru[0]  ; Register_test:XR|inst7                             ; Cp       ;
+; N/A                                     ; None                                                ; 13.050 ns  ; Mic_Instru[0]  ; Register_test:mdr|inst11                           ; Cp       ;
+; N/A                                     ; None                                                ; 13.049 ns  ; Mic_Instru[0]  ; Sp_Register:inst98|inst7                           ; Cp       ;
+; N/A                                     ; None                                                ; 13.041 ns  ; Mic_Instru[10] ; Sp_Register:inst98|inst9                           ; Cp       ;
+; N/A                                     ; None                                                ; 13.035 ns  ; Mic_Instru[9]  ; RegisterGroup:RegisterGroup|register8:inst|inst7   ; Cp       ;
+; N/A                                     ; None                                                ; 13.027 ns  ; Mic_Instru[9]  ; RegisterGroup:RegisterGroup|register8:inst|inst    ; Cp       ;
+; N/A                                     ; None                                                ; 13.027 ns  ; Mic_Instru[0]  ; RegisterGroup:RegisterGroup|register8:inst3|inst   ; Cp       ;
+; N/A                                     ; None                                                ; 13.020 ns  ; Mic_Instru[2]  ; RegisterGroup:RegisterGroup|register8:inst3|inst13 ; Cp       ;
+; N/A                                     ; None                                                ; 13.005 ns  ; Mic_Instru[0]  ; register8:IR_Register|inst7                        ; Cp       ;
+; N/A                                     ; None                                                ; 13.000 ns  ; Mic_Instru[0]  ; RegisterGroup:RegisterGroup|register8:inst1|inst7  ; Cp       ;
+; N/A                                     ; None                                                ; 12.997 ns  ; Mic_Instru[0]  ; Sp_Register:inst98|inst5                           ; Cp       ;
+; N/A                                     ; None                                                ; 12.996 ns  ; Mic_Instru[10] ; register8:MAR|inst11                               ; Cp       ;
+; N/A                                     ; None                                                ; 12.992 ns  ; Mic_Instru[0]  ; RegisterGroup:RegisterGroup|register8:inst2|inst7  ; Cp       ;
+; N/A                                     ; None                                                ; 12.978 ns  ; Mic_Instru[9]  ; RegisterGroup:RegisterGroup|register8:inst3|inst7  ; Cp       ;
+; N/A                                     ; None                                                ; 12.966 ns  ; Mic_Instru[9]  ; RegisterGroup:RegisterGroup|register8:inst1|inst   ; Cp       ;
+; N/A                                     ; None                                                ; 12.963 ns  ; Mic_Instru[9]  ; register8:MAR|inst7                                ; Cp       ;
+; N/A                                     ; None                                                ; 12.961 ns  ; Mic_Instru[10] ; register8:MAR|inst9                                ; Cp       ;
+; N/A                                     ; None                                                ; 12.959 ns  ; Mic_Instru[9]  ; register8:MAR|inst11                               ; Cp       ;
+; N/A                                     ; None                                                ; 12.957 ns  ; Mic_Instru[1]  ; Sp_Register:inst98|inst13                          ; Cp       ;
+; N/A                                     ; None                                                ; 12.955 ns  ; Mic_Instru[0]  ; register8:IR_Register|inst13                       ; Cp       ;
+; N/A                                     ; None                                                ; 12.954 ns  ; Mic_Instru[0]  ; RegisterGroup:RegisterGroup|register8:inst2|inst13 ; Cp       ;
+; N/A                                     ; None                                                ; 12.945 ns  ; Mic_Instru[2]  ; Register_test:XR|inst                              ; Cp       ;
+; N/A                                     ; None                                                ; 12.944 ns  ; Mic_Instru[2]  ; register8:MAR|inst                                 ; Cp       ;
+; N/A                                     ; None                                                ; 12.937 ns  ; Mic_Instru[0]  ; RegisterGroup:RegisterGroup|register8:inst3|inst15 ; Cp       ;
+; N/A                                     ; None                                                ; 12.925 ns  ; Mic_Instru[0]  ; Register_test:mdr|inst13                           ; Cp       ;
+; N/A                                     ; None                                                ; 12.913 ns  ; Mic_Instru[0]  ; RegisterGroup:RegisterGroup|register8:inst1|inst13 ; Cp       ;
+; N/A                                     ; None                                                ; 12.901 ns  ; Mic_Instru[2]  ; register8:B|inst7                                  ; Cp       ;
+; N/A                                     ; None                                                ; 12.896 ns  ; Mic_Instru[0]  ; RegisterGroup:RegisterGroup|register8:inst1|inst15 ; Cp       ;
+; N/A                                     ; None                                                ; 12.894 ns  ; Mic_Instru[1]  ; RegisterGroup:RegisterGroup|register8:inst|inst15  ; Cp       ;
+; N/A                                     ; None                                                ; 12.889 ns  ; Mic_Instru[0]  ; RegisterGroup:RegisterGroup|register8:inst|inst7   ; Cp       ;
+; N/A                                     ; None                                                ; 12.880 ns  ; Mic_Instru[0]  ; RegisterGroup:RegisterGroup|register8:inst|inst13  ; Cp       ;
+; N/A                                     ; None                                                ; 12.879 ns  ; Mic_Instru[0]  ; Register_test:XR|inst13                            ; Cp       ;
+; N/A                                     ; None                                                ; 12.847 ns  ; Mic_Instru[0]  ; Register_test:XR|inst11                            ; Cp       ;
+; N/A                                     ; None                                                ; 12.846 ns  ; Mic_Instru[0]  ; RegisterGroup:RegisterGroup|register8:inst2|inst   ; Cp       ;
+; N/A                                     ; None                                                ; 12.846 ns  ; Mic_Instru[0]  ; RegisterGroup:RegisterGroup|register8:inst|inst11  ; Cp       ;
+; N/A                                     ; None                                                ; 12.834 ns  ; Mic_Instru[2]  ; RegisterGroup:RegisterGroup|register8:inst|inst15  ; Cp       ;
+; N/A                                     ; None                                                ; 12.832 ns  ; Mic_Instru[0]  ; RegisterGroup:RegisterGroup|register8:inst3|inst7  ; Cp       ;
+; N/A                                     ; None                                                ; 12.830 ns  ; Mic_Instru[10] ; register8:A|inst11                                 ; Cp       ;
+; N/A                                     ; None                                                ; 12.829 ns  ; Mic_Instru[10] ; register8:B|inst11                                 ; Cp       ;
+; N/A                                     ; None                                                ; 12.826 ns  ; Mic_Instru[10] ; RegisterGroup:RegisterGroup|register8:inst2|inst11 ; Cp       ;
+; N/A                                     ; None                                                ; 12.817 ns  ; Mic_Instru[0]  ; register8:MAR|inst7                                ; Cp       ;
+; N/A                                     ; None                                                ; 12.810 ns  ; Mic_Instru[9]  ; RegisterGroup:RegisterGroup|register8:inst3|inst   ; Cp       ;
+; N/A                                     ; None                                                ; 12.804 ns  ; Mic_Instru[10] ; RegisterGroup:RegisterGroup|register8:inst2|inst9  ; Cp       ;
+; N/A                                     ; None                                                ; 12.801 ns  ; Mic_Instru[1]  ; register8:IR_Register|inst13                       ; Cp       ;
+; N/A                                     ; None                                                ; 12.800 ns  ; Mic_Instru[0]  ; Sp_Register:inst98|inst15                          ; Cp       ;
+; N/A                                     ; None                                                ; 12.800 ns  ; Mic_Instru[1]  ; RegisterGroup:RegisterGroup|register8:inst2|inst13 ; Cp       ;
+; N/A                                     ; None                                                ; 12.798 ns  ; Mic_Instru[10] ; RegisterGroup:RegisterGroup|register8:inst3|inst11 ; Cp       ;
+; N/A                                     ; None                                                ; 12.797 ns  ; Mic_Instru[10] ; RegisterGroup:RegisterGroup|register8:inst1|inst11 ; Cp       ;
+; N/A                                     ; None                                                ; 12.794 ns  ; Mic_Instru[0]  ; register8:A|inst                                   ; Cp       ;
+; N/A                                     ; None                                                ; 12.793 ns  ; Mic_Instru[9]  ; register8:A|inst11                                 ; Cp       ;
+; N/A                                     ; None                                                ; 12.792 ns  ; Mic_Instru[9]  ; register8:B|inst11                                 ; Cp       ;
+; N/A                                     ; None                                                ; 12.789 ns  ; Mic_Instru[9]  ; RegisterGroup:RegisterGroup|register8:inst2|inst11 ; Cp       ;
+; N/A                                     ; None                                                ; 12.788 ns  ; Mic_Instru[0]  ; register8:B|inst                                   ; Cp       ;
+; N/A                                     ; None                                                ; 12.780 ns  ; Mic_Instru[9]  ; Sp_Register:inst98|inst5                           ; Cp       ;
+; N/A                                     ; None                                                ; 12.771 ns  ; Mic_Instru[1]  ; Register_test:mdr|inst13                           ; Cp       ;
+; N/A                                     ; None                                                ; 12.765 ns  ; Mic_Instru[9]  ; register8:B|inst7                                  ; Cp       ;
+; N/A                                     ; None                                                ; 12.761 ns  ; Mic_Instru[9]  ; RegisterGroup:RegisterGroup|register8:inst3|inst11 ; Cp       ;
+; N/A                                     ; None                                                ; 12.760 ns  ; Mic_Instru[9]  ; RegisterGroup:RegisterGroup|register8:inst1|inst11 ; Cp       ;
+; N/A                                     ; None                                                ; 12.759 ns  ; Mic_Instru[1]  ; RegisterGroup:RegisterGroup|register8:inst1|inst13 ; Cp       ;
+; N/A                                     ; None                                                ; 12.738 ns  ; Mic_Instru[0]  ; RegisterGroup:RegisterGroup|register8:inst3|inst13 ; Cp       ;
+; N/A                                     ; None                                                ; 12.726 ns  ; Mic_Instru[1]  ; RegisterGroup:RegisterGroup|register8:inst|inst13  ; Cp       ;
+; N/A                                     ; None                                                ; 12.725 ns  ; Mic_Instru[1]  ; Register_test:XR|inst13                            ; Cp       ;
+; N/A                                     ; None                                                ; 12.704 ns  ; Mic_Instru[10] ; Register_test:XR|inst7                             ; Cp       ;
+; N/A                                     ; None                                                ; 12.702 ns  ; Mic_Instru[10] ; Sp_Register:inst98|inst7                           ; Cp       ;
+; N/A                                     ; None                                                ; 12.698 ns  ; Mic_Instru[2]  ; register8:A|inst13                                 ; Cp       ;
+; N/A                                     ; None                                                ; 12.697 ns  ; Mic_Instru[2]  ; register8:B|inst13                                 ; Cp       ;
+; N/A                                     ; None                                                ; 12.695 ns  ; Mic_Instru[10] ; Register_test:XR|inst9                             ; Cp       ;
+; N/A                                     ; None                                                ; 12.694 ns  ; Mic_Instru[1]  ; register8:MAR|inst11                               ; Cp       ;
+; N/A                                     ; None                                                ; 12.684 ns  ; Mic_Instru[1]  ; RegisterGroup:RegisterGroup|register8:inst|inst    ; Cp       ;
+; N/A                                     ; None                                                ; 12.676 ns  ; Mic_Instru[10] ; RegisterGroup:RegisterGroup|register8:inst1|inst9  ; Cp       ;
+; N/A                                     ; None                                                ; 12.674 ns  ; Mic_Instru[10] ; Register_test:mdr|inst11                           ; Cp       ;
+; N/A                                     ; None                                                ; 12.663 ns  ; Mic_Instru[0]  ; Register_test:XR|inst                              ; Cp       ;
+; N/A                                     ; None                                                ; 12.662 ns  ; Mic_Instru[0]  ; register8:MAR|inst                                 ; Cp       ;
+; N/A                                     ; None                                                ; 12.659 ns  ; Mic_Instru[10] ; register8:IR_Register|inst9                        ; Cp       ;
+; N/A                                     ; None                                                ; 12.658 ns  ; Mic_Instru[10] ; register8:IR_Register|inst7                        ; Cp       ;
+; N/A                                     ; None                                                ; 12.653 ns  ; Mic_Instru[10] ; RegisterGroup:RegisterGroup|register8:inst1|inst7  ; Cp       ;
+; N/A                                     ; None                                                ; 12.646 ns  ; Mic_Instru[9]  ; RegisterGroup:RegisterGroup|register8:inst3|inst9  ; Cp       ;
+; N/A                                     ; None                                                ; 12.645 ns  ; Mic_Instru[10] ; RegisterGroup:RegisterGroup|register8:inst2|inst7  ; Cp       ;
+; N/A                                     ; None                                                ; 12.637 ns  ; Mic_Instru[9]  ; Register_test:mdr|inst11                           ; Cp       ;
+; N/A                                     ; None                                                ; 12.629 ns  ; Mic_Instru[9]  ; RegisterGroup:RegisterGroup|register8:inst2|inst   ; Cp       ;
+; N/A                                     ; None                                                ; 12.623 ns  ; Mic_Instru[1]  ; RegisterGroup:RegisterGroup|register8:inst1|inst   ; Cp       ;
+; N/A                                     ; None                                                ; 12.619 ns  ; Mic_Instru[0]  ; register8:B|inst7                                  ; Cp       ;
+; N/A                                     ; None                                                ; 12.584 ns  ; Mic_Instru[1]  ; RegisterGroup:RegisterGroup|register8:inst3|inst13 ; Cp       ;
+; N/A                                     ; None                                                ; 12.577 ns  ; Mic_Instru[9]  ; register8:A|inst                                   ; Cp       ;
+; N/A                                     ; None                                                ; 12.576 ns  ; Mic_Instru[2]  ; register8:A|inst9                                  ; Cp       ;
+; N/A                                     ; None                                                ; 12.575 ns  ; Mic_Instru[2]  ; register8:B|inst9                                  ; Cp       ;
+; N/A                                     ; None                                                ; 12.571 ns  ; Mic_Instru[9]  ; register8:B|inst                                   ; Cp       ;
+; N/A                                     ; None                                                ; 12.555 ns  ; Mic_Instru[2]  ; Sp_Register:inst98|inst9                           ; Cp       ;
+; N/A                                     ; None                                                ; 12.554 ns  ; Mic_Instru[0]  ; RegisterGroup:RegisterGroup|register8:inst|inst15  ; Cp       ;
+; N/A                                     ; None                                                ; 12.542 ns  ; Mic_Instru[10] ; RegisterGroup:RegisterGroup|register8:inst|inst7   ; Cp       ;
+; N/A                                     ; None                                                ; 12.534 ns  ; Mic_Instru[10] ; RegisterGroup:RegisterGroup|register8:inst|inst    ; Cp       ;
+; N/A                                     ; None                                                ; 12.528 ns  ; Mic_Instru[1]  ; register8:A|inst11                                 ; Cp       ;
+; N/A                                     ; None                                                ; 12.527 ns  ; Mic_Instru[1]  ; register8:B|inst11                                 ; Cp       ;
+; N/A                                     ; None                                                ; 12.525 ns  ; Mic_Instru[2]  ; RegisterGroup:RegisterGroup|register8:inst|inst16  ; Cp       ;
+; N/A                                     ; None                                                ; 12.524 ns  ; Mic_Instru[1]  ; RegisterGroup:RegisterGroup|register8:inst2|inst11 ; Cp       ;
+; N/A                                     ; None                                                ; 12.522 ns  ; Mic_Instru[2]  ; Register_test:XR|inst16                            ; Cp       ;
+; N/A                                     ; None                                                ; 12.520 ns  ; Mic_Instru[2]  ; Register_test:mdr|inst16                           ; Cp       ;
+; N/A                                     ; None                                                ; 12.506 ns  ; Mic_Instru[2]  ; register8:IR_Register|inst16                       ; Cp       ;
+; N/A                                     ; None                                                ; 12.496 ns  ; Mic_Instru[1]  ; RegisterGroup:RegisterGroup|register8:inst3|inst11 ; Cp       ;
+; N/A                                     ; None                                                ; 12.495 ns  ; Mic_Instru[1]  ; RegisterGroup:RegisterGroup|register8:inst1|inst11 ; Cp       ;
+; N/A                                     ; None                                                ; 12.485 ns  ; Mic_Instru[10] ; RegisterGroup:RegisterGroup|register8:inst3|inst7  ; Cp       ;
+; N/A                                     ; None                                                ; 12.482 ns  ; Mic_Instru[9]  ; RegisterGroup:RegisterGroup|register8:inst|inst9   ; Cp       ;
+; N/A                                     ; None                                                ; 12.475 ns  ; Mic_Instru[2]  ; register8:MAR|inst9                                ; Cp       ;
+; N/A                                     ; None                                                ; 12.473 ns  ; Mic_Instru[10] ; RegisterGroup:RegisterGroup|register8:inst1|inst   ; Cp       ;
+; N/A                                     ; None                                                ; 12.471 ns  ; Mic_Instru[10] ; Register_test:XR|inst11                            ; Cp       ;
+; N/A                                     ; None                                                ; 12.470 ns  ; Mic_Instru[10] ; RegisterGroup:RegisterGroup|register8:inst|inst11  ; Cp       ;
+; N/A                                     ; None                                                ; 12.470 ns  ; Mic_Instru[10] ; register8:MAR|inst7                                ; Cp       ;
+; N/A                                     ; None                                                ; 12.467 ns  ; Mic_Instru[1]  ; RegisterGroup:RegisterGroup|register8:inst3|inst   ; Cp       ;
+; N/A                                     ; None                                                ; 12.452 ns  ; Mic_Instru[2]  ; Register_test:XR|inst14                            ; Cp       ;
+; N/A                                     ; None                                                ; 12.447 ns  ; Mic_Instru[2]  ; RegisterGroup:RegisterGroup|register8:inst|inst14  ; Cp       ;
+; N/A                                     ; None                                                ; 12.446 ns  ; Mic_Instru[9]  ; Register_test:XR|inst                              ; Cp       ;
+; N/A                                     ; None                                                ; 12.445 ns  ; Mic_Instru[9]  ; register8:MAR|inst                                 ; Cp       ;
+; N/A                                     ; None                                                ; 12.439 ns  ; Mic_Instru[2]  ; RegisterGroup:RegisterGroup|register8:inst2|inst14 ; Cp       ;
+; N/A                                     ; None                                                ; 12.437 ns  ; Mic_Instru[1]  ; Sp_Register:inst98|inst5                           ; Cp       ;
+; N/A                                     ; None                                                ; 12.435 ns  ; Mic_Instru[2]  ; register8:IR_Register|inst14                       ; Cp       ;
+; N/A                                     ; None                                                ; 12.434 ns  ; Mic_Instru[9]  ; Register_test:XR|inst11                            ; Cp       ;
+; N/A                                     ; None                                                ; 12.433 ns  ; Mic_Instru[9]  ; RegisterGroup:RegisterGroup|register8:inst|inst11  ; Cp       ;
+; N/A                                     ; None                                                ; 12.429 ns  ; Mic_Instru[2]  ; Sp_Register:inst98|inst11                          ; Cp       ;
+; N/A                                     ; None                                                ; 12.416 ns  ; Mic_Instru[0]  ; register8:A|inst13                                 ; Cp       ;
+; N/A                                     ; None                                                ; 12.415 ns  ; Mic_Instru[0]  ; register8:B|inst13                                 ; Cp       ;
+; N/A                                     ; None                                                ; 12.413 ns  ; Mic_Instru[2]  ; register8:IR_Register|inst11                       ; Cp       ;
+; Timing analysis restricted to 200 rows. ; To change the limit use Settings (Assignments menu) ;            ;                ;                                                    ;          ;
++-----------------------------------------+-----------------------------------------------------+------------+----------------+----------------------------------------------------+----------+
+
+
++----------------------------------------------------------------------------------------------+
+; tco                                                                                          ;
++-------+--------------+------------+------------------------------+--------------+------------+
+; Slack ; Required tco ; Actual tco ; From                         ; To           ; From Clock ;
++-------+--------------+------------+------------------------------+--------------+------------+
+; N/A   ; None         ; 17.382 ns  ; register8:A|inst13           ; duoyu        ; Cp         ;
+; N/A   ; None         ; 17.216 ns  ; register8:B|inst14           ; duoyu        ; Cp         ;
+; N/A   ; None         ; 17.209 ns  ; register8:B|inst13           ; duoyu        ; Cp         ;
+; N/A   ; None         ; 17.169 ns  ; register8:A|inst15           ; duoyu        ; Cp         ;
+; N/A   ; None         ; 16.977 ns  ; register8:B|inst15           ; duoyu        ; Cp         ;
+; N/A   ; None         ; 16.895 ns  ; register8:A|inst14           ; duoyu        ; Cp         ;
+; N/A   ; None         ; 16.801 ns  ; register8:A|inst16           ; duoyu        ; Cp         ;
+; N/A   ; None         ; 16.619 ns  ; register8:B|inst16           ; duoyu        ; Cp         ;
+; N/A   ; None         ; 16.378 ns  ; register8:B|inst11           ; duoyu        ; Cp         ;
+; N/A   ; None         ; 15.975 ns  ; register8:A|inst11           ; duoyu        ; Cp         ;
+; N/A   ; None         ; 15.898 ns  ; register8:A|inst9            ; duoyu        ; Cp         ;
+; N/A   ; None         ; 15.736 ns  ; register8:B|inst9            ; duoyu        ; Cp         ;
+; N/A   ; None         ; 15.364 ns  ; register8:A|inst7            ; duoyu        ; Cp         ;
+; N/A   ; None         ; 14.829 ns  ; register8:B|inst7            ; duoyu        ; Cp         ;
+; N/A   ; None         ; 14.452 ns  ; register8:A|inst             ; duoyu        ; Cp         ;
+; N/A   ; None         ; 14.117 ns  ; register8:B|inst             ; duoyu        ; Cp         ;
+; N/A   ; None         ; 12.898 ns  ; register8:IR_Register|inst   ; test_Decode3 ; Cp         ;
+; N/A   ; None         ; 12.654 ns  ; register8:IR_Register|inst11 ; test_Decode3 ; Cp         ;
+; N/A   ; None         ; 10.665 ns  ; register8:IR_Register|inst9  ; test_Decode3 ; Cp         ;
+; N/A   ; None         ; 10.304 ns  ; register8:IR_Register|inst13 ; monitor22[3] ; Cp         ;
+; N/A   ; None         ; 10.292 ns  ; inst32                       ; monitor[4]   ; Cp         ;
+; N/A   ; None         ; 9.982 ns   ; register8:IR_Register|inst9  ; monitor22[5] ; Cp         ;
+; N/A   ; None         ; 9.949 ns   ; inst33                       ; monitor[3]   ; Cp         ;
+; N/A   ; None         ; 9.940 ns   ; Register_test:mdr|inst9      ; Ram[5]       ; Cp         ;
+; N/A   ; None         ; 9.934 ns   ; Register_test:mdr|inst7      ; Ram[6]       ; Cp         ;
+; N/A   ; None         ; 9.737 ns   ; register8:IR_Register|inst14 ; monitor22[1] ; Cp         ;
+; N/A   ; None         ; 9.731 ns   ; Register_test:mdr|inst16     ; XR_test[0]   ; Cp         ;
+; N/A   ; None         ; 9.695 ns   ; inst31                       ; monitor[5]   ; Cp         ;
+; N/A   ; None         ; 9.656 ns   ; inst30                       ; monitor[6]   ; Cp         ;
+; N/A   ; None         ; 9.572 ns   ; Register_test:mdr|inst15     ; XR_test[2]   ; Cp         ;
+; N/A   ; None         ; 9.568 ns   ; Register_test:mdr|inst13     ; XR_test[3]   ; Cp         ;
+; N/A   ; None         ; 9.486 ns   ; register8:IR_Register|inst   ; monitor22[7] ; Cp         ;
+; N/A   ; None         ; 9.469 ns   ; Register_test:mdr|inst15     ; Ram[2]       ; Cp         ;
+; N/A   ; None         ; 9.446 ns   ; register8:MAR|inst14         ; PC_out[1]    ; Cp         ;
+; N/A   ; None         ; 9.423 ns   ; inst35                       ; monitor[1]   ; Cp         ;
+; N/A   ; None         ; 9.420 ns   ; Register_test:mdr|inst11     ; Ram[4]       ; Cp         ;
+; N/A   ; None         ; 9.412 ns   ; register8:MAR|inst16         ; PC_out[0]    ; Cp         ;
+; N/A   ; None         ; 9.388 ns   ; register8:MAR|inst7          ; PC_out[6]    ; Cp         ;
+; N/A   ; None         ; 9.365 ns   ; inst34                       ; monitor[2]   ; Cp         ;
+; N/A   ; None         ; 9.347 ns   ; register8:MAR|inst13         ; PC_out[3]    ; Cp         ;
+; N/A   ; None         ; 9.324 ns   ; Register_test:mdr|inst13     ; Ram[3]       ; Cp         ;
+; N/A   ; None         ; 9.307 ns   ; Register_test:mdr|inst       ; Ram[7]       ; Cp         ;
+; N/A   ; None         ; 9.267 ns   ; Register_test:mdr|inst14     ; XR_test[1]   ; Cp         ;
+; N/A   ; None         ; 9.209 ns   ; inst29                       ; monitor[7]   ; Cp         ;
+; N/A   ; None         ; 9.208 ns   ; Register_test:mdr|inst9      ; XR_test[5]   ; Cp         ;
+; N/A   ; None         ; 9.207 ns   ; Register_test:mdr|inst7      ; XR_test[6]   ; Cp         ;
+; N/A   ; None         ; 9.163 ns   ; inst36                       ; monitor[0]   ; Cp         ;
+; N/A   ; None         ; 9.123 ns   ; Register_test:mdr|inst11     ; XR_test[4]   ; Cp         ;
+; N/A   ; None         ; 9.092 ns   ; Register_test:mdr|inst16     ; Ram[0]       ; Cp         ;
+; N/A   ; None         ; 9.059 ns   ; register8:MAR|inst11         ; PC_out[4]    ; Cp         ;
+; N/A   ; None         ; 9.053 ns   ; Register_test:mdr|inst       ; XR_test[7]   ; Cp         ;
+; N/A   ; None         ; 9.032 ns   ; register8:MAR|inst9          ; PC_out[5]    ; Cp         ;
+; N/A   ; None         ; 9.016 ns   ; register8:MAR|inst           ; PC_out[7]    ; Cp         ;
+; N/A   ; None         ; 9.008 ns   ; register8:MAR|inst14         ; Ram_Ad[1]    ; Cp         ;
+; N/A   ; None         ; 8.982 ns   ; register8:IR_Register|inst15 ; monitor22[2] ; Cp         ;
+; N/A   ; None         ; 8.980 ns   ; register8:MAR|inst           ; Ram_Ad[7]    ; Cp         ;
+; N/A   ; None         ; 8.887 ns   ; register8:MAR|inst15         ; PC_out[2]    ; Cp         ;
+; N/A   ; None         ; 8.877 ns   ; register8:IR_Register|inst16 ; monitor22[0] ; Cp         ;
+; N/A   ; None         ; 8.875 ns   ; inst35                       ; Rom_Ad[1]    ; Cp         ;
+; N/A   ; None         ; 8.874 ns   ; inst34                       ; Rom_Ad[2]    ; Cp         ;
+; N/A   ; None         ; 8.834 ns   ; Register_test:mdr|inst14     ; Ram[1]       ; Cp         ;
+; N/A   ; None         ; 8.794 ns   ; register8:MAR|inst15         ; Ram_Ad[2]    ; Cp         ;
+; N/A   ; None         ; 8.754 ns   ; register8:IR_Register|inst7  ; monitor22[6] ; Cp         ;
+; N/A   ; None         ; 8.745 ns   ; register8:IR_Register|inst11 ; monitor22[4] ; Cp         ;
+; N/A   ; None         ; 8.737 ns   ; inst36                       ; Rom_Ad[0]    ; Cp         ;
+; N/A   ; None         ; 8.683 ns   ; register8:MAR|inst13         ; Ram_Ad[3]    ; Cp         ;
+; N/A   ; None         ; 8.670 ns   ; register8:MAR|inst16         ; Ram_Ad[0]    ; Cp         ;
+; N/A   ; None         ; 8.664 ns   ; inst30                       ; Rom_Ad[6]    ; Cp         ;
+; N/A   ; None         ; 8.658 ns   ; inst32                       ; Rom_Ad[4]    ; Cp         ;
+; N/A   ; None         ; 8.645 ns   ; inst33                       ; Rom_Ad[3]    ; Cp         ;
+; N/A   ; None         ; 8.640 ns   ; inst31                       ; Rom_Ad[5]    ; Cp         ;
+; N/A   ; None         ; 8.572 ns   ; inst29                       ; Rom_Ad[7]    ; Cp         ;
+; N/A   ; None         ; 8.306 ns   ; register8:MAR|inst11         ; Ram_Ad[4]    ; Cp         ;
+; N/A   ; None         ; 8.286 ns   ; register8:MAR|inst7          ; Ram_Ad[6]    ; Cp         ;
+; N/A   ; None         ; 8.285 ns   ; register8:MAR|inst9          ; Ram_Ad[5]    ; Cp         ;
++-------+--------------+------------+------------------------------+--------------+------------+
+
+
++-------------------------------------------------------------------------+
+; tpd                                                                     ;
++-------+-------------------+-----------------+----------------+----------+
+; Slack ; Required P2P Time ; Actual P2P Time ; From           ; To       ;
++-------+-------------------+-----------------+----------------+----------+
+; N/A   ; None              ; 22.522 ns       ; Mic_Instru[9]  ; duoyu    ;
+; N/A   ; None              ; 22.029 ns       ; Mic_Instru[10] ; duoyu    ;
+; N/A   ; None              ; 15.383 ns       ; Mic_Instru[5]  ; monitor3 ;
+; N/A   ; None              ; 15.378 ns       ; Mic_Instru[2]  ; Ram[7]   ;
+; N/A   ; None              ; 15.179 ns       ; Mic_Instru[1]  ; Ram[7]   ;
+; N/A   ; None              ; 15.134 ns       ; Mic_Instru[0]  ; Ram[7]   ;
+; N/A   ; None              ; 15.038 ns       ; Mic_Instru[2]  ; Ram[6]   ;
+; N/A   ; None              ; 15.038 ns       ; Mic_Instru[2]  ; Ram[5]   ;
+; N/A   ; None              ; 15.027 ns       ; Mic_Instru[2]  ; Ram[4]   ;
+; N/A   ; None              ; 15.017 ns       ; Mic_Instru[2]  ; Ram[3]   ;
+; N/A   ; None              ; 14.839 ns       ; Mic_Instru[1]  ; Ram[6]   ;
+; N/A   ; None              ; 14.839 ns       ; Mic_Instru[1]  ; Ram[5]   ;
+; N/A   ; None              ; 14.828 ns       ; Mic_Instru[1]  ; Ram[4]   ;
+; N/A   ; None              ; 14.828 ns       ; Mic_Instru[4]  ; monitor3 ;
+; N/A   ; None              ; 14.818 ns       ; Mic_Instru[1]  ; Ram[3]   ;
+; N/A   ; None              ; 14.794 ns       ; Mic_Instru[0]  ; Ram[6]   ;
+; N/A   ; None              ; 14.794 ns       ; Mic_Instru[0]  ; Ram[5]   ;
+; N/A   ; None              ; 14.783 ns       ; Mic_Instru[0]  ; Ram[4]   ;
+; N/A   ; None              ; 14.773 ns       ; Mic_Instru[0]  ; Ram[3]   ;
+; N/A   ; None              ; 14.752 ns       ; Mic_Instru[3]  ; monitor3 ;
+; N/A   ; None              ; 14.653 ns       ; Mic_Instru[2]  ; Ram[1]   ;
+; N/A   ; None              ; 14.653 ns       ; Mic_Instru[2]  ; Ram[0]   ;
+; N/A   ; None              ; 14.638 ns       ; Mic_Instru[2]  ; Ram[2]   ;
+; N/A   ; None              ; 14.454 ns       ; Mic_Instru[1]  ; Ram[1]   ;
+; N/A   ; None              ; 14.454 ns       ; Mic_Instru[1]  ; Ram[0]   ;
+; N/A   ; None              ; 14.439 ns       ; Mic_Instru[1]  ; Ram[2]   ;
+; N/A   ; None              ; 14.409 ns       ; Mic_Instru[0]  ; Ram[1]   ;
+; N/A   ; None              ; 14.409 ns       ; Mic_Instru[0]  ; Ram[0]   ;
+; N/A   ; None              ; 14.394 ns       ; Mic_Instru[0]  ; Ram[2]   ;
+; N/A   ; None              ; 14.272 ns       ; Mic_Instru[17] ; RAM_R    ;
+; N/A   ; None              ; 14.129 ns       ; Mic_Instru[17] ; test20   ;
+; N/A   ; None              ; 14.078 ns       ; Mic_Instru[17] ; RAM_W    ;
+; N/A   ; None              ; 13.988 ns       ; Mic_Instru[16] ; RAM_R    ;
+; N/A   ; None              ; 13.943 ns       ; Mic_Instru[15] ; RAM_R    ;
+; N/A   ; None              ; 13.895 ns       ; Mic_Instru[16] ; test20   ;
+; N/A   ; None              ; 13.828 ns       ; Mic_Instru[15] ; test20   ;
+; N/A   ; None              ; 13.715 ns       ; Mic_Instru[16] ; RAM_W    ;
+; N/A   ; None              ; 13.641 ns       ; Mic_Instru[15] ; RAM_W    ;
+; N/A   ; None              ; 6.963 ns        ; Cp             ; CpmiuIR  ;
+; N/A   ; None              ; 6.963 ns        ; Cp             ; ROM_R    ;
++-------+-------------------+-----------------+----------------+----------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; th                                                                                                                                                                                                                              ;
++-----------------------------------------+-----------------------------------------------------+-----------+----------------+-----------------------------------------------------------------------------------------+----------+
+; Minimum Slack                           ; Required th                                         ; Actual th ; From           ; To                                                                                      ; To Clock ;
++-----------------------------------------+-----------------------------------------------------+-----------+----------------+-----------------------------------------------------------------------------------------+----------+
+; N/A                                     ; None                                                ; -4.647 ns ; Mic_Instru[20] ; Register_test:mdr|inst9                                                                 ; Cp       ;
+; N/A                                     ; None                                                ; -4.653 ns ; Mic_Instru[20] ; Register_test:mdr|inst7                                                                 ; Cp       ;
+; N/A                                     ; None                                                ; -4.845 ns ; Mic_Instru[20] ; Register_test:mdr|inst14                                                                ; Cp       ;
+; N/A                                     ; None                                                ; -4.868 ns ; Mic_Instru[18] ; register8:MAR|inst                                                                      ; Cp       ;
+; N/A                                     ; None                                                ; -4.868 ns ; Mic_Instru[18] ; register8:MAR|inst7                                                                     ; Cp       ;
+; N/A                                     ; None                                                ; -4.868 ns ; Mic_Instru[18] ; register8:MAR|inst9                                                                     ; Cp       ;
+; N/A                                     ; None                                                ; -4.868 ns ; Mic_Instru[18] ; register8:MAR|inst11                                                                    ; Cp       ;
+; N/A                                     ; None                                                ; -4.868 ns ; Mic_Instru[18] ; register8:MAR|inst13                                                                    ; Cp       ;
+; N/A                                     ; None                                                ; -4.868 ns ; Mic_Instru[18] ; register8:MAR|inst15                                                                    ; Cp       ;
+; N/A                                     ; None                                                ; -4.868 ns ; Mic_Instru[18] ; register8:MAR|inst14                                                                    ; Cp       ;
+; N/A                                     ; None                                                ; -4.868 ns ; Mic_Instru[18] ; register8:MAR|inst16                                                                    ; Cp       ;
+; N/A                                     ; None                                                ; -4.897 ns ; Mic_Instru[20] ; Register_test:mdr|inst                                                                  ; Cp       ;
+; N/A                                     ; None                                                ; -4.960 ns ; Mic_Instru[19] ; Register_test:mdr|inst11                                                                ; Cp       ;
+; N/A                                     ; None                                                ; -4.960 ns ; Mic_Instru[19] ; Register_test:mdr|inst16                                                                ; Cp       ;
+; N/A                                     ; None                                                ; -4.960 ns ; Mic_Instru[19] ; Register_test:mdr|inst14                                                                ; Cp       ;
+; N/A                                     ; None                                                ; -4.960 ns ; Mic_Instru[19] ; Register_test:mdr|inst13                                                                ; Cp       ;
+; N/A                                     ; None                                                ; -4.960 ns ; Mic_Instru[19] ; Register_test:mdr|inst15                                                                ; Cp       ;
+; N/A                                     ; None                                                ; -5.075 ns ; Mic_Instru[20] ; Register_test:mdr|inst15                                                                ; Cp       ;
+; N/A                                     ; None                                                ; -5.077 ns ; Mic_Instru[20] ; Register_test:mdr|inst11                                                                ; Cp       ;
+; N/A                                     ; None                                                ; -5.096 ns ; Mic_Instru[6]  ; register8:A|inst13                                                                      ; Cp       ;
+; N/A                                     ; None                                                ; -5.106 ns ; Mic_Instru[20] ; Register_test:mdr|inst16                                                                ; Cp       ;
+; N/A                                     ; None                                                ; -5.111 ns ; Mic_Instru[20] ; Register_test:mdr|inst13                                                                ; Cp       ;
+; N/A                                     ; None                                                ; -5.156 ns ; Mic_Instru[5]  ; inst31                                                                                  ; Cp       ;
+; N/A                                     ; None                                                ; -5.191 ns ; Mic_Instru[13] ; register8:IR_Register|inst9                                                             ; Cp       ;
+; N/A                                     ; None                                                ; -5.191 ns ; Mic_Instru[13] ; register8:IR_Register|inst7                                                             ; Cp       ;
+; N/A                                     ; None                                                ; -5.191 ns ; Mic_Instru[13] ; register8:IR_Register|inst14                                                            ; Cp       ;
+; N/A                                     ; None                                                ; -5.314 ns ; Mic_Instru[19] ; Register_test:mdr|inst                                                                  ; Cp       ;
+; N/A                                     ; None                                                ; -5.314 ns ; Mic_Instru[19] ; Register_test:mdr|inst9                                                                 ; Cp       ;
+; N/A                                     ; None                                                ; -5.314 ns ; Mic_Instru[19] ; Register_test:mdr|inst7                                                                 ; Cp       ;
+; N/A                                     ; None                                                ; -5.439 ns ; Ram[2]         ; Register_test:mdr|inst15                                                                ; Cp       ;
+; N/A                                     ; None                                                ; -5.461 ns ; Mic_Instru[14] ; lpm_counter0:inst88|lpm_counter:lpm_counter_component|cntr_j9i:auto_generated|safe_q[7] ; Cp       ;
+; N/A                                     ; None                                                ; -5.461 ns ; Mic_Instru[14] ; lpm_counter0:inst88|lpm_counter:lpm_counter_component|cntr_j9i:auto_generated|safe_q[5] ; Cp       ;
+; N/A                                     ; None                                                ; -5.461 ns ; Mic_Instru[14] ; lpm_counter0:inst88|lpm_counter:lpm_counter_component|cntr_j9i:auto_generated|safe_q[4] ; Cp       ;
+; N/A                                     ; None                                                ; -5.461 ns ; Mic_Instru[14] ; lpm_counter0:inst88|lpm_counter:lpm_counter_component|cntr_j9i:auto_generated|safe_q[6] ; Cp       ;
+; N/A                                     ; None                                                ; -5.461 ns ; Mic_Instru[14] ; lpm_counter0:inst88|lpm_counter:lpm_counter_component|cntr_j9i:auto_generated|safe_q[3] ; Cp       ;
+; N/A                                     ; None                                                ; -5.461 ns ; Mic_Instru[14] ; lpm_counter0:inst88|lpm_counter:lpm_counter_component|cntr_j9i:auto_generated|safe_q[0] ; Cp       ;
+; N/A                                     ; None                                                ; -5.461 ns ; Mic_Instru[14] ; lpm_counter0:inst88|lpm_counter:lpm_counter_component|cntr_j9i:auto_generated|safe_q[1] ; Cp       ;
+; N/A                                     ; None                                                ; -5.461 ns ; Mic_Instru[14] ; lpm_counter0:inst88|lpm_counter:lpm_counter_component|cntr_j9i:auto_generated|safe_q[2] ; Cp       ;
+; N/A                                     ; None                                                ; -5.466 ns ; Ram[0]         ; Register_test:mdr|inst16                                                                ; Cp       ;
+; N/A                                     ; None                                                ; -5.521 ns ; Mic_Instru[5]  ; inst33                                                                                  ; Cp       ;
+; N/A                                     ; None                                                ; -5.525 ns ; Mic_Instru[15] ; Sp_Register:inst98|inst14                                                               ; Cp       ;
+; N/A                                     ; None                                                ; -5.530 ns ; Mic_Instru[7]  ; register8:B|inst                                                                        ; Cp       ;
+; N/A                                     ; None                                                ; -5.530 ns ; Mic_Instru[7]  ; register8:B|inst9                                                                       ; Cp       ;
+; N/A                                     ; None                                                ; -5.530 ns ; Mic_Instru[7]  ; register8:B|inst11                                                                      ; Cp       ;
+; N/A                                     ; None                                                ; -5.530 ns ; Mic_Instru[7]  ; register8:B|inst7                                                                       ; Cp       ;
+; N/A                                     ; None                                                ; -5.551 ns ; Mic_Instru[7]  ; register8:B|inst15                                                                      ; Cp       ;
+; N/A                                     ; None                                                ; -5.551 ns ; Mic_Instru[7]  ; register8:B|inst14                                                                      ; Cp       ;
+; N/A                                     ; None                                                ; -5.551 ns ; Mic_Instru[7]  ; register8:B|inst16                                                                      ; Cp       ;
+; N/A                                     ; None                                                ; -5.551 ns ; Mic_Instru[6]  ; register8:A|inst15                                                                      ; Cp       ;
+; N/A                                     ; None                                                ; -5.551 ns ; Mic_Instru[6]  ; register8:A|inst16                                                                      ; Cp       ;
+; N/A                                     ; None                                                ; -5.572 ns ; Mic_Instru[6]  ; register8:A|inst9                                                                       ; Cp       ;
+; N/A                                     ; None                                                ; -5.572 ns ; Mic_Instru[6]  ; register8:A|inst11                                                                      ; Cp       ;
+; N/A                                     ; None                                                ; -5.583 ns ; Mic_Instru[7]  ; register8:B|inst13                                                                      ; Cp       ;
+; N/A                                     ; None                                                ; -5.588 ns ; Mic_Instru[5]  ; inst30                                                                                  ; Cp       ;
+; N/A                                     ; None                                                ; -5.597 ns ; Mic_Instru[16] ; Sp_Register:inst98|inst14                                                               ; Cp       ;
+; N/A                                     ; None                                                ; -5.597 ns ; Mic_Instru[5]  ; inst32                                                                                  ; Cp       ;
+; N/A                                     ; None                                                ; -5.599 ns ; Mic_Instru[5]  ; inst34                                                                                  ; Cp       ;
+; N/A                                     ; None                                                ; -5.601 ns ; Ram[4]         ; Register_test:mdr|inst11                                                                ; Cp       ;
+; N/A                                     ; None                                                ; -5.625 ns ; Mic_Instru[4]  ; inst36                                                                                  ; Cp       ;
+; N/A                                     ; None                                                ; -5.626 ns ; Mic_Instru[4]  ; inst35                                                                                  ; Cp       ;
+; N/A                                     ; None                                                ; -5.740 ns ; Mic_Instru[3]  ; inst33                                                                                  ; Cp       ;
+; N/A                                     ; None                                                ; -5.746 ns ; Mic_Instru[3]  ; inst30                                                                                  ; Cp       ;
+; N/A                                     ; None                                                ; -5.746 ns ; Mic_Instru[3]  ; inst31                                                                                  ; Cp       ;
+; N/A                                     ; None                                                ; -5.746 ns ; Mic_Instru[3]  ; inst32                                                                                  ; Cp       ;
+; N/A                                     ; None                                                ; -5.746 ns ; Mic_Instru[3]  ; inst34                                                                                  ; Cp       ;
+; N/A                                     ; None                                                ; -5.754 ns ; Mic_Instru[15] ; Sp_Register:inst98|inst16                                                               ; Cp       ;
+; N/A                                     ; None                                                ; -5.755 ns ; Ram[1]         ; Register_test:mdr|inst14                                                                ; Cp       ;
+; N/A                                     ; None                                                ; -5.798 ns ; Mic_Instru[15] ; Sp_Register:inst98|inst9                                                                ; Cp       ;
+; N/A                                     ; None                                                ; -5.804 ns ; Mic_Instru[3]  ; inst36                                                                                  ; Cp       ;
+; N/A                                     ; None                                                ; -5.817 ns ; Mic_Instru[16] ; Sp_Register:inst98|inst16                                                               ; Cp       ;
+; N/A                                     ; None                                                ; -5.818 ns ; Mic_Instru[16] ; Sp_Register:inst98|inst9                                                                ; Cp       ;
+; N/A                                     ; None                                                ; -5.911 ns ; Mic_Instru[17] ; Sp_Register:inst98|inst14                                                               ; Cp       ;
+; N/A                                     ; None                                                ; -5.916 ns ; Mic_Instru[4]  ; inst30                                                                                  ; Cp       ;
+; N/A                                     ; None                                                ; -5.916 ns ; Mic_Instru[4]  ; inst31                                                                                  ; Cp       ;
+; N/A                                     ; None                                                ; -5.916 ns ; Mic_Instru[4]  ; inst32                                                                                  ; Cp       ;
+; N/A                                     ; None                                                ; -5.916 ns ; Mic_Instru[4]  ; inst34                                                                                  ; Cp       ;
+; N/A                                     ; None                                                ; -5.917 ns ; Mic_Instru[3]  ; inst35                                                                                  ; Cp       ;
+; N/A                                     ; None                                                ; -6.066 ns ; Mic_Instru[13] ; register8:IR_Register|inst11                                                            ; Cp       ;
+; N/A                                     ; None                                                ; -6.084 ns ; Ram[5]         ; Register_test:mdr|inst9                                                                 ; Cp       ;
+; N/A                                     ; None                                                ; -6.094 ns ; Mic_Instru[13] ; register8:IR_Register|inst13                                                            ; Cp       ;
+; N/A                                     ; None                                                ; -6.094 ns ; Mic_Instru[13] ; register8:IR_Register|inst15                                                            ; Cp       ;
+; N/A                                     ; None                                                ; -6.138 ns ; Mic_Instru[8]  ; register8:IR_Register|inst                                                              ; Cp       ;
+; N/A                                     ; None                                                ; -6.150 ns ; Mic_Instru[8]  ; register8:MAR|inst13                                                                    ; Cp       ;
+; N/A                                     ; None                                                ; -6.177 ns ; Mic_Instru[17] ; Sp_Register:inst98|inst16                                                               ; Cp       ;
+; N/A                                     ; None                                                ; -6.179 ns ; Mic_Instru[17] ; Sp_Register:inst98|inst9                                                                ; Cp       ;
+; N/A                                     ; None                                                ; -6.220 ns ; Mic_Instru[5]  ; inst36                                                                                  ; Cp       ;
+; N/A                                     ; None                                                ; -6.236 ns ; Mic_Instru[15] ; Sp_Register:inst98|inst5                                                                ; Cp       ;
+; N/A                                     ; None                                                ; -6.314 ns ; Mic_Instru[6]  ; register8:A|inst                                                                        ; Cp       ;
+; N/A                                     ; None                                                ; -6.314 ns ; Mic_Instru[6]  ; register8:A|inst7                                                                       ; Cp       ;
+; N/A                                     ; None                                                ; -6.314 ns ; Mic_Instru[6]  ; register8:A|inst14                                                                      ; Cp       ;
+; N/A                                     ; None                                                ; -6.366 ns ; Mic_Instru[4]  ; inst33                                                                                  ; Cp       ;
+; N/A                                     ; None                                                ; -6.387 ns ; Mic_Instru[8]  ; register8:A|inst7                                                                       ; Cp       ;
+; N/A                                     ; None                                                ; -6.422 ns ; Ram[3]         ; Register_test:mdr|inst13                                                                ; Cp       ;
+; N/A                                     ; None                                                ; -6.484 ns ; Mic_Instru[1]  ; Register_test:mdr|inst9                                                                 ; Cp       ;
+; N/A                                     ; None                                                ; -6.487 ns ; Mic_Instru[11] ; RegisterGroup:RegisterGroup|register8:inst1|inst9                                       ; Cp       ;
+; N/A                                     ; None                                                ; -6.487 ns ; Mic_Instru[11] ; RegisterGroup:RegisterGroup|register8:inst1|inst11                                      ; Cp       ;
+; N/A                                     ; None                                                ; -6.487 ns ; Mic_Instru[11] ; RegisterGroup:RegisterGroup|register8:inst1|inst16                                      ; Cp       ;
+; N/A                                     ; None                                                ; -6.487 ns ; Mic_Instru[11] ; RegisterGroup:RegisterGroup|register8:inst1|inst14                                      ; Cp       ;
+; N/A                                     ; None                                                ; -6.487 ns ; Mic_Instru[11] ; RegisterGroup:RegisterGroup|register8:inst1|inst13                                      ; Cp       ;
+; N/A                                     ; None                                                ; -6.495 ns ; Mic_Instru[11] ; RegisterGroup:RegisterGroup|register8:inst3|inst9                                       ; Cp       ;
+; N/A                                     ; None                                                ; -6.495 ns ; Mic_Instru[11] ; RegisterGroup:RegisterGroup|register8:inst3|inst11                                      ; Cp       ;
+; N/A                                     ; None                                                ; -6.495 ns ; Mic_Instru[11] ; RegisterGroup:RegisterGroup|register8:inst3|inst16                                      ; Cp       ;
+; N/A                                     ; None                                                ; -6.495 ns ; Mic_Instru[11] ; RegisterGroup:RegisterGroup|register8:inst3|inst14                                      ; Cp       ;
+; N/A                                     ; None                                                ; -6.495 ns ; Mic_Instru[11] ; RegisterGroup:RegisterGroup|register8:inst3|inst13                                      ; Cp       ;
+; N/A                                     ; None                                                ; -6.495 ns ; Mic_Instru[11] ; RegisterGroup:RegisterGroup|register8:inst3|inst15                                      ; Cp       ;
+; N/A                                     ; None                                                ; -6.500 ns ; Mic_Instru[13] ; register8:IR_Register|inst                                                              ; Cp       ;
+; N/A                                     ; None                                                ; -6.508 ns ; Mic_Instru[13] ; register8:IR_Register|inst16                                                            ; Cp       ;
+; N/A                                     ; None                                                ; -6.592 ns ; Ram[7]         ; Register_test:mdr|inst                                                                  ; Cp       ;
+; N/A                                     ; None                                                ; -6.605 ns ; Mic_Instru[15] ; Sp_Register:inst98|inst15                                                               ; Cp       ;
+; N/A                                     ; None                                                ; -6.605 ns ; Mic_Instru[0]  ; Register_test:mdr|inst9                                                                 ; Cp       ;
+; N/A                                     ; None                                                ; -6.606 ns ; Mic_Instru[15] ; Sp_Register:inst98|inst13                                                               ; Cp       ;
+; N/A                                     ; None                                                ; -6.628 ns ; Mic_Instru[15] ; Sp_Register:inst98|inst7                                                                ; Cp       ;
+; N/A                                     ; None                                                ; -6.636 ns ; Mic_Instru[17] ; Sp_Register:inst98|inst5                                                                ; Cp       ;
+; N/A                                     ; None                                                ; -6.639 ns ; Mic_Instru[15] ; Sp_Register:inst98|inst11                                                               ; Cp       ;
+; N/A                                     ; None                                                ; -6.677 ns ; Mic_Instru[16] ; Sp_Register:inst98|inst15                                                               ; Cp       ;
+; N/A                                     ; None                                                ; -6.678 ns ; Mic_Instru[16] ; Sp_Register:inst98|inst13                                                               ; Cp       ;
+; N/A                                     ; None                                                ; -6.679 ns ; Mic_Instru[16] ; Sp_Register:inst98|inst5                                                                ; Cp       ;
+; N/A                                     ; None                                                ; -6.700 ns ; Mic_Instru[16] ; Sp_Register:inst98|inst7                                                                ; Cp       ;
+; N/A                                     ; None                                                ; -6.711 ns ; Mic_Instru[16] ; Sp_Register:inst98|inst11                                                               ; Cp       ;
+; N/A                                     ; None                                                ; -6.726 ns ; Ram[6]         ; Register_test:mdr|inst7                                                                 ; Cp       ;
+; N/A                                     ; None                                                ; -6.782 ns ; Mic_Instru[8]  ; register8:IR_Register|inst11                                                            ; Cp       ;
+; N/A                                     ; None                                                ; -6.794 ns ; Mic_Instru[11] ; RegisterGroup:RegisterGroup|register8:inst3|inst                                        ; Cp       ;
+; N/A                                     ; None                                                ; -6.794 ns ; Mic_Instru[11] ; RegisterGroup:RegisterGroup|register8:inst3|inst7                                       ; Cp       ;
+; N/A                                     ; None                                                ; -6.798 ns ; Mic_Instru[8]  ; Sp_Register:inst98|inst11                                                               ; Cp       ;
+; N/A                                     ; None                                                ; -6.848 ns ; Mic_Instru[11] ; RegisterGroup:RegisterGroup|register8:inst|inst                                         ; Cp       ;
+; N/A                                     ; None                                                ; -6.848 ns ; Mic_Instru[11] ; RegisterGroup:RegisterGroup|register8:inst|inst9                                        ; Cp       ;
+; N/A                                     ; None                                                ; -6.855 ns ; Mic_Instru[2]  ; Register_test:mdr|inst9                                                                 ; Cp       ;
+; N/A                                     ; None                                                ; -6.876 ns ; Mic_Instru[15] ; Register_test:XR|inst                                                                   ; Cp       ;
+; N/A                                     ; None                                                ; -6.943 ns ; Mic_Instru[16] ; Register_test:XR|inst                                                                   ; Cp       ;
+; N/A                                     ; None                                                ; -6.991 ns ; Mic_Instru[17] ; Sp_Register:inst98|inst15                                                               ; Cp       ;
+; N/A                                     ; None                                                ; -6.992 ns ; Mic_Instru[17] ; Sp_Register:inst98|inst13                                                               ; Cp       ;
+; N/A                                     ; None                                                ; -7.014 ns ; Mic_Instru[17] ; Sp_Register:inst98|inst7                                                                ; Cp       ;
+; N/A                                     ; None                                                ; -7.025 ns ; Mic_Instru[17] ; Sp_Register:inst98|inst11                                                               ; Cp       ;
+; N/A                                     ; None                                                ; -7.039 ns ; Mic_Instru[1]  ; Register_test:mdr|inst                                                                  ; Cp       ;
+; N/A                                     ; None                                                ; -7.081 ns ; Mic_Instru[8]  ; Register_test:mdr|inst7                                                                 ; Cp       ;
+; N/A                                     ; None                                                ; -7.101 ns ; Mic_Instru[0]  ; register8:A|inst7                                                                       ; Cp       ;
+; N/A                                     ; None                                                ; -7.119 ns ; Mic_Instru[11] ; RegisterGroup:RegisterGroup|register8:inst1|inst                                        ; Cp       ;
+; N/A                                     ; None                                                ; -7.119 ns ; Mic_Instru[11] ; RegisterGroup:RegisterGroup|register8:inst1|inst7                                       ; Cp       ;
+; N/A                                     ; None                                                ; -7.119 ns ; Mic_Instru[11] ; RegisterGroup:RegisterGroup|register8:inst1|inst15                                      ; Cp       ;
+; N/A                                     ; None                                                ; -7.159 ns ; Mic_Instru[1]  ; register8:B|inst14                                                                      ; Cp       ;
+; N/A                                     ; None                                                ; -7.177 ns ; Mic_Instru[17] ; Register_test:XR|inst                                                                   ; Cp       ;
+; N/A                                     ; None                                                ; -7.193 ns ; Mic_Instru[1]  ; RegisterGroup:RegisterGroup|register8:inst|inst9                                        ; Cp       ;
+; N/A                                     ; None                                                ; -7.198 ns ; Mic_Instru[11] ; RegisterGroup:RegisterGroup|register8:inst|inst11                                       ; Cp       ;
+; N/A                                     ; None                                                ; -7.198 ns ; Mic_Instru[11] ; RegisterGroup:RegisterGroup|register8:inst|inst7                                        ; Cp       ;
+; N/A                                     ; None                                                ; -7.198 ns ; Mic_Instru[11] ; RegisterGroup:RegisterGroup|register8:inst|inst16                                       ; Cp       ;
+; N/A                                     ; None                                                ; -7.198 ns ; Mic_Instru[11] ; RegisterGroup:RegisterGroup|register8:inst|inst14                                       ; Cp       ;
+; N/A                                     ; None                                                ; -7.198 ns ; Mic_Instru[11] ; RegisterGroup:RegisterGroup|register8:inst|inst13                                       ; Cp       ;
+; N/A                                     ; None                                                ; -7.198 ns ; Mic_Instru[11] ; RegisterGroup:RegisterGroup|register8:inst|inst15                                       ; Cp       ;
+; N/A                                     ; None                                                ; -7.203 ns ; Mic_Instru[1]  ; register8:B|inst16                                                                      ; Cp       ;
+; N/A                                     ; None                                                ; -7.207 ns ; Mic_Instru[1]  ; Register_test:XR|inst15                                                                 ; Cp       ;
+; N/A                                     ; None                                                ; -7.223 ns ; Mic_Instru[0]  ; Register_test:mdr|inst                                                                  ; Cp       ;
+; N/A                                     ; None                                                ; -7.230 ns ; Mic_Instru[10] ; register8:IR_Register|inst                                                              ; Cp       ;
+; N/A                                     ; None                                                ; -7.267 ns ; Mic_Instru[11] ; RegisterGroup:RegisterGroup|register8:inst2|inst                                        ; Cp       ;
+; N/A                                     ; None                                                ; -7.267 ns ; Mic_Instru[11] ; RegisterGroup:RegisterGroup|register8:inst2|inst7                                       ; Cp       ;
+; N/A                                     ; None                                                ; -7.275 ns ; Mic_Instru[1]  ; register8:MAR|inst13                                                                    ; Cp       ;
+; N/A                                     ; None                                                ; -7.277 ns ; Mic_Instru[15] ; Register_test:XR|inst9                                                                  ; Cp       ;
+; N/A                                     ; None                                                ; -7.277 ns ; Mic_Instru[15] ; Register_test:XR|inst11                                                                 ; Cp       ;
+; N/A                                     ; None                                                ; -7.277 ns ; Mic_Instru[15] ; Register_test:XR|inst7                                                                  ; Cp       ;
+; N/A                                     ; None                                                ; -7.277 ns ; Mic_Instru[15] ; Register_test:XR|inst16                                                                 ; Cp       ;
+; N/A                                     ; None                                                ; -7.277 ns ; Mic_Instru[15] ; Register_test:XR|inst14                                                                 ; Cp       ;
+; N/A                                     ; None                                                ; -7.277 ns ; Mic_Instru[15] ; Register_test:XR|inst13                                                                 ; Cp       ;
+; N/A                                     ; None                                                ; -7.277 ns ; Mic_Instru[15] ; Register_test:XR|inst15                                                                 ; Cp       ;
+; N/A                                     ; None                                                ; -7.290 ns ; Mic_Instru[2]  ; register8:A|inst7                                                                       ; Cp       ;
+; N/A                                     ; None                                                ; -7.302 ns ; Mic_Instru[10] ; register8:MAR|inst13                                                                    ; Cp       ;
+; N/A                                     ; None                                                ; -7.314 ns ; Mic_Instru[0]  ; RegisterGroup:RegisterGroup|register8:inst|inst9                                        ; Cp       ;
+; N/A                                     ; None                                                ; -7.323 ns ; Mic_Instru[0]  ; register8:B|inst14                                                                      ; Cp       ;
+; N/A                                     ; None                                                ; -7.324 ns ; Mic_Instru[0]  ; register8:B|inst16                                                                      ; Cp       ;
+; N/A                                     ; None                                                ; -7.328 ns ; Mic_Instru[0]  ; Register_test:XR|inst15                                                                 ; Cp       ;
+; N/A                                     ; None                                                ; -7.335 ns ; Mic_Instru[1]  ; register8:A|inst7                                                                       ; Cp       ;
+; N/A                                     ; None                                                ; -7.344 ns ; Mic_Instru[16] ; Register_test:XR|inst9                                                                  ; Cp       ;
+; N/A                                     ; None                                                ; -7.344 ns ; Mic_Instru[16] ; Register_test:XR|inst11                                                                 ; Cp       ;
+; N/A                                     ; None                                                ; -7.344 ns ; Mic_Instru[16] ; Register_test:XR|inst7                                                                  ; Cp       ;
+; N/A                                     ; None                                                ; -7.344 ns ; Mic_Instru[16] ; Register_test:XR|inst16                                                                 ; Cp       ;
+; N/A                                     ; None                                                ; -7.344 ns ; Mic_Instru[16] ; Register_test:XR|inst14                                                                 ; Cp       ;
+; N/A                                     ; None                                                ; -7.344 ns ; Mic_Instru[16] ; Register_test:XR|inst13                                                                 ; Cp       ;
+; N/A                                     ; None                                                ; -7.344 ns ; Mic_Instru[16] ; Register_test:XR|inst15                                                                 ; Cp       ;
+; N/A                                     ; None                                                ; -7.353 ns ; Mic_Instru[8]  ; Register_test:mdr|inst                                                                  ; Cp       ;
+; N/A                                     ; None                                                ; -7.357 ns ; Mic_Instru[1]  ; RegisterGroup:RegisterGroup|register8:inst3|inst9                                       ; Cp       ;
+; N/A                                     ; None                                                ; -7.396 ns ; Mic_Instru[0]  ; register8:MAR|inst13                                                                    ; Cp       ;
+; N/A                                     ; None                                                ; -7.413 ns ; Mic_Instru[8]  ; register8:MAR|inst                                                                      ; Cp       ;
+; N/A                                     ; None                                                ; -7.414 ns ; Mic_Instru[8]  ; Register_test:XR|inst                                                                   ; Cp       ;
+; N/A                                     ; None                                                ; -7.430 ns ; Mic_Instru[8]  ; Register_test:mdr|inst9                                                                 ; Cp       ;
+; N/A                                     ; None                                                ; -7.433 ns ; Mic_Instru[1]  ; Register_test:mdr|inst7                                                                 ; Cp       ;
+; N/A                                     ; None                                                ; -7.469 ns ; Mic_Instru[8]  ; register8:B|inst13                                                                      ; Cp       ;
+; N/A                                     ; None                                                ; -7.470 ns ; Mic_Instru[8]  ; register8:A|inst13                                                                      ; Cp       ;
+; N/A                                     ; None                                                ; -7.473 ns ; Mic_Instru[2]  ; Register_test:mdr|inst                                                                  ; Cp       ;
+; N/A                                     ; None                                                ; -7.478 ns ; Mic_Instru[0]  ; RegisterGroup:RegisterGroup|register8:inst3|inst9                                       ; Cp       ;
+; N/A                                     ; None                                                ; -7.497 ns ; Mic_Instru[8]  ; RegisterGroup:RegisterGroup|register8:inst|inst11                                       ; Cp       ;
+; N/A                                     ; None                                                ; -7.498 ns ; Mic_Instru[8]  ; Register_test:XR|inst11                                                                 ; Cp       ;
+; N/A                                     ; None                                                ; -7.526 ns ; Mic_Instru[8]  ; Register_test:XR|inst15                                                                 ; Cp       ;
+; N/A                                     ; None                                                ; -7.539 ns ; Mic_Instru[8]  ; register8:B|inst                                                                        ; Cp       ;
+; N/A                                     ; None                                                ; -7.544 ns ; Mic_Instru[2]  ; Register_test:XR|inst15                                                                 ; Cp       ;
+; N/A                                     ; None                                                ; -7.545 ns ; Mic_Instru[8]  ; register8:A|inst                                                                        ; Cp       ;
+; N/A                                     ; None                                                ; -7.554 ns ; Mic_Instru[3]  ; inst29                                                                                  ; Cp       ;
+; N/A                                     ; None                                                ; -7.564 ns ; Mic_Instru[2]  ; RegisterGroup:RegisterGroup|register8:inst|inst9                                        ; Cp       ;
+; N/A                                     ; None                                                ; -7.573 ns ; Mic_Instru[2]  ; register8:B|inst14                                                                      ; Cp       ;
+; N/A                                     ; None                                                ; -7.574 ns ; Mic_Instru[2]  ; register8:B|inst16                                                                      ; Cp       ;
+; N/A                                     ; None                                                ; -7.578 ns ; Mic_Instru[17] ; Register_test:XR|inst9                                                                  ; Cp       ;
+; N/A                                     ; None                                                ; -7.578 ns ; Mic_Instru[17] ; Register_test:XR|inst11                                                                 ; Cp       ;
+; N/A                                     ; None                                                ; -7.578 ns ; Mic_Instru[17] ; Register_test:XR|inst7                                                                  ; Cp       ;
+; Timing analysis restricted to 200 rows. ; To change the limit use Settings (Assignments menu) ;           ;                ;                                                                                         ;          ;
++-----------------------------------------+-----------------------------------------------------+-----------+----------------+-----------------------------------------------------------------------------------------+----------+
+
+
++--------------------------+
+; Timing Analyzer Messages ;
++--------------------------+
+Info: *******************************************************************
+Info: Running Quartus II Classic Timing Analyzer
+    Info: Version 8.1 Build 163 10/28/2008 SJ Web Edition
+    Info: Processing started: Sun May 24 18:08:48 2026
+Info: Command: quartus_tan --read_settings_files=off --write_settings_files=off TheFinal -c TheFinal --timing_analysis_only
+Warning: Found pins functioning as undefined clocks and/or memory enables
+    Info: Assuming node "Cp" is an undefined clock
+Info: Clock "Cp" has Internal fmax of 118.81 MHz between source register "register8:A|inst13" and destination register "register8:A|inst9" (period= 8.417 ns)
+    Info: + Longest register to register delay is 8.133 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LCFF_X25_Y4_N25; Fanout = 3; REG Node = 'register8:A|inst13'
+        Info: 2: + IC(0.454 ns) + CELL(0.370 ns) = 0.824 ns; Loc. = LCCOMB_X25_Y4_N4; Fanout = 3; COMB Node = 'Alu:inst|8Bit_Adder:inst|4Bit_Adder:inst|1Bit_Adder:inst7|inst1'
+        Info: 3: + IC(2.246 ns) + CELL(0.651 ns) = 3.721 ns; Loc. = LCCOMB_X21_Y7_N28; Fanout = 1; COMB Node = 'Alu:inst|8Bit_Adder:inst|Alu_high:inst1|PositionChain:inst4|inst9~11'
+        Info: 4: + IC(0.359 ns) + CELL(0.206 ns) = 4.286 ns; Loc. = LCCOMB_X21_Y7_N30; Fanout = 1; COMB Node = 'Alu:inst|8Bit_Adder:inst|Alu_high:inst1|1Bit_Adder:inst5|inst5'
+        Info: 5: + IC(0.361 ns) + CELL(0.206 ns) = 4.853 ns; Loc. = LCCOMB_X21_Y7_N16; Fanout = 2; COMB Node = 'OutputController:Alu0|inst8~471'
+        Info: 6: + IC(0.710 ns) + CELL(0.651 ns) = 6.214 ns; Loc. = LCCOMB_X21_Y6_N24; Fanout = 10; COMB Node = 'RegisterGroup:RegisterGroup|register8:inst|inst3~155'
+        Info: 7: + IC(1.459 ns) + CELL(0.460 ns) = 8.133 ns; Loc. = LCFF_X23_Y7_N21; Fanout = 3; REG Node = 'register8:A|inst9'
+        Info: Total cell delay = 2.544 ns ( 31.28 % )
+        Info: Total interconnect delay = 5.589 ns ( 68.72 % )
+    Info: - Smallest clock skew is -0.020 ns
+        Info: + Shortest clock path from clock "Cp" to destination register is 2.850 ns
+            Info: 1: + IC(0.000 ns) + CELL(1.150 ns) = 1.150 ns; Loc. = PIN_131; Fanout = 3; CLK Node = 'Cp'
+            Info: 2: + IC(0.136 ns) + CELL(0.000 ns) = 1.286 ns; Loc. = CLKCTRL_G6; Fanout = 104; COMB Node = 'Cp~clkctrl'
+            Info: 3: + IC(0.898 ns) + CELL(0.666 ns) = 2.850 ns; Loc. = LCFF_X23_Y7_N21; Fanout = 3; REG Node = 'register8:A|inst9'
+            Info: Total cell delay = 1.816 ns ( 63.72 % )
+            Info: Total interconnect delay = 1.034 ns ( 36.28 % )
+        Info: - Longest clock path from clock "Cp" to source register is 2.870 ns
+            Info: 1: + IC(0.000 ns) + CELL(1.150 ns) = 1.150 ns; Loc. = PIN_131; Fanout = 3; CLK Node = 'Cp'
+            Info: 2: + IC(0.136 ns) + CELL(0.000 ns) = 1.286 ns; Loc. = CLKCTRL_G6; Fanout = 104; COMB Node = 'Cp~clkctrl'
+            Info: 3: + IC(0.918 ns) + CELL(0.666 ns) = 2.870 ns; Loc. = LCFF_X25_Y4_N25; Fanout = 3; REG Node = 'register8:A|inst13'
+            Info: Total cell delay = 1.816 ns ( 63.28 % )
+            Info: Total interconnect delay = 1.054 ns ( 36.72 % )
+    Info: + Micro clock to output delay of source is 0.304 ns
+    Info: + Micro setup delay of destination is -0.040 ns
+Info: tsu for register "register8:MAR|inst15" (data pin = "Mic_Instru[1]", clock pin = "Cp") is 13.893 ns
+    Info: + Longest pin to register delay is 16.785 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.984 ns) = 0.984 ns; Loc. = PIN_90; Fanout = 17; PIN Node = 'Mic_Instru[1]'
+        Info: 2: + IC(6.988 ns) + CELL(0.650 ns) = 8.622 ns; Loc. = LCCOMB_X21_Y8_N8; Fanout = 7; COMB Node = '8Bit_Decoder:inst6|inst~98'
+        Info: 3: + IC(2.569 ns) + CELL(0.624 ns) = 11.815 ns; Loc. = LCCOMB_X21_Y8_N6; Fanout = 1; COMB Node = 'RegisterGroup:RegisterGroup|register8:inst|inst6~99'
+        Info: 4: + IC(1.468 ns) + CELL(0.614 ns) = 13.897 ns; Loc. = LCCOMB_X19_Y6_N14; Fanout = 1; COMB Node = 'RegisterGroup:RegisterGroup|register8:inst|inst6~102'
+        Info: 5: + IC(0.362 ns) + CELL(0.366 ns) = 14.625 ns; Loc. = LCCOMB_X19_Y6_N10; Fanout = 11; COMB Node = 'RegisterGroup:RegisterGroup|register8:inst|inst6~104'
+        Info: 6: + IC(1.846 ns) + CELL(0.206 ns) = 16.677 ns; Loc. = LCCOMB_X25_Y7_N18; Fanout = 1; COMB Node = 'register8:MAR|inst15~feeder'
+        Info: 7: + IC(0.000 ns) + CELL(0.108 ns) = 16.785 ns; Loc. = LCFF_X25_Y7_N19; Fanout = 2; REG Node = 'register8:MAR|inst15'
+        Info: Total cell delay = 3.552 ns ( 21.16 % )
+        Info: Total interconnect delay = 13.233 ns ( 78.84 % )
+    Info: + Micro setup delay of destination is -0.040 ns
+    Info: - Shortest clock path from clock "Cp" to destination register is 2.852 ns
+        Info: 1: + IC(0.000 ns) + CELL(1.150 ns) = 1.150 ns; Loc. = PIN_131; Fanout = 3; CLK Node = 'Cp'
+        Info: 2: + IC(0.136 ns) + CELL(0.000 ns) = 1.286 ns; Loc. = CLKCTRL_G6; Fanout = 104; COMB Node = 'Cp~clkctrl'
+        Info: 3: + IC(0.900 ns) + CELL(0.666 ns) = 2.852 ns; Loc. = LCFF_X25_Y7_N19; Fanout = 2; REG Node = 'register8:MAR|inst15'
+        Info: Total cell delay = 1.816 ns ( 63.67 % )
+        Info: Total interconnect delay = 1.036 ns ( 36.33 % )
+Info: tco from clock "Cp" to destination pin "duoyu" through register "register8:A|inst13" is 17.382 ns
+    Info: + Longest clock path from clock "Cp" to source register is 2.870 ns
+        Info: 1: + IC(0.000 ns) + CELL(1.150 ns) = 1.150 ns; Loc. = PIN_131; Fanout = 3; CLK Node = 'Cp'
+        Info: 2: + IC(0.136 ns) + CELL(0.000 ns) = 1.286 ns; Loc. = CLKCTRL_G6; Fanout = 104; COMB Node = 'Cp~clkctrl'
+        Info: 3: + IC(0.918 ns) + CELL(0.666 ns) = 2.870 ns; Loc. = LCFF_X25_Y4_N25; Fanout = 3; REG Node = 'register8:A|inst13'
+        Info: Total cell delay = 1.816 ns ( 63.28 % )
+        Info: Total interconnect delay = 1.054 ns ( 36.72 % )
+    Info: + Micro clock to output delay of source is 0.304 ns
+    Info: + Longest register to pin delay is 14.208 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LCFF_X25_Y4_N25; Fanout = 3; REG Node = 'register8:A|inst13'
+        Info: 2: + IC(0.454 ns) + CELL(0.370 ns) = 0.824 ns; Loc. = LCCOMB_X25_Y4_N4; Fanout = 3; COMB Node = 'Alu:inst|8Bit_Adder:inst|4Bit_Adder:inst|1Bit_Adder:inst7|inst1'
+        Info: 3: + IC(2.248 ns) + CELL(0.650 ns) = 3.722 ns; Loc. = LCCOMB_X21_Y7_N4; Fanout = 3; COMB Node = 'Alu:inst|8Bit_Adder:inst|Alu_high:inst1|PositionChain:inst4|inst12~11'
+        Info: 4: + IC(1.052 ns) + CELL(0.651 ns) = 5.425 ns; Loc. = LCCOMB_X19_Y7_N24; Fanout = 1; COMB Node = 'Alu:inst|8Bit_Adder:inst|Alu_high:inst1|PositionChain:inst4|inst15~2'
+        Info: 5: + IC(1.033 ns) + CELL(0.615 ns) = 7.073 ns; Loc. = LCCOMB_X23_Y7_N6; Fanout = 1; COMB Node = 'Alu:inst|8Bit_Adder:inst|inst2'
+        Info: 6: + IC(4.049 ns) + CELL(3.086 ns) = 14.208 ns; Loc. = PIN_10; Fanout = 0; PIN Node = 'duoyu'
+        Info: Total cell delay = 5.372 ns ( 37.81 % )
+        Info: Total interconnect delay = 8.836 ns ( 62.19 % )
+Info: Longest tpd from source pin "Mic_Instru[9]" to destination pin "duoyu" is 22.522 ns
+    Info: 1: + IC(0.000 ns) + CELL(1.004 ns) = 1.004 ns; Loc. = PIN_102; Fanout = 26; PIN Node = 'Mic_Instru[9]'
+    Info: 2: + IC(7.518 ns) + CELL(0.616 ns) = 9.138 ns; Loc. = LCCOMB_X25_Y4_N4; Fanout = 3; COMB Node = 'Alu:inst|8Bit_Adder:inst|4Bit_Adder:inst|1Bit_Adder:inst7|inst1'
+    Info: 3: + IC(2.248 ns) + CELL(0.650 ns) = 12.036 ns; Loc. = LCCOMB_X21_Y7_N4; Fanout = 3; COMB Node = 'Alu:inst|8Bit_Adder:inst|Alu_high:inst1|PositionChain:inst4|inst12~11'
+    Info: 4: + IC(1.052 ns) + CELL(0.651 ns) = 13.739 ns; Loc. = LCCOMB_X19_Y7_N24; Fanout = 1; COMB Node = 'Alu:inst|8Bit_Adder:inst|Alu_high:inst1|PositionChain:inst4|inst15~2'
+    Info: 5: + IC(1.033 ns) + CELL(0.615 ns) = 15.387 ns; Loc. = LCCOMB_X23_Y7_N6; Fanout = 1; COMB Node = 'Alu:inst|8Bit_Adder:inst|inst2'
+    Info: 6: + IC(4.049 ns) + CELL(3.086 ns) = 22.522 ns; Loc. = PIN_10; Fanout = 0; PIN Node = 'duoyu'
+    Info: Total cell delay = 6.622 ns ( 29.40 % )
+    Info: Total interconnect delay = 15.900 ns ( 70.60 % )
+Info: th for register "Register_test:mdr|inst9" (data pin = "Mic_Instru[20]", clock pin = "Cp") is -4.647 ns
+    Info: + Longest clock path from clock "Cp" to destination register is 2.856 ns
+        Info: 1: + IC(0.000 ns) + CELL(1.150 ns) = 1.150 ns; Loc. = PIN_131; Fanout = 3; CLK Node = 'Cp'
+        Info: 2: + IC(0.136 ns) + CELL(0.000 ns) = 1.286 ns; Loc. = CLKCTRL_G6; Fanout = 104; COMB Node = 'Cp~clkctrl'
+        Info: 3: + IC(0.904 ns) + CELL(0.666 ns) = 2.856 ns; Loc. = LCFF_X21_Y6_N29; Fanout = 3; REG Node = 'Register_test:mdr|inst9'
+        Info: Total cell delay = 1.816 ns ( 63.59 % )
+        Info: Total interconnect delay = 1.040 ns ( 36.41 % )
+    Info: + Micro hold delay of destination is 0.306 ns
+    Info: - Shortest pin to register delay is 7.809 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.995 ns) = 0.995 ns; Loc. = PIN_116; Fanout = 10; PIN Node = 'Mic_Instru[20]'
+        Info: 2: + IC(6.340 ns) + CELL(0.366 ns) = 7.701 ns; Loc. = LCCOMB_X21_Y6_N28; Fanout = 1; COMB Node = 'Register_test:mdr|mux_2:inst18|inst3~28'
+        Info: 3: + IC(0.000 ns) + CELL(0.108 ns) = 7.809 ns; Loc. = LCFF_X21_Y6_N29; Fanout = 3; REG Node = 'Register_test:mdr|inst9'
+        Info: Total cell delay = 1.469 ns ( 18.81 % )
+        Info: Total interconnect delay = 6.340 ns ( 81.19 % )
+Info: Quartus II Classic Timing Analyzer was successful. 0 errors, 1 warning
+    Info: Peak virtual memory: 179 megabytes
+    Info: Processing ended: Sun May 24 18:08:48 2026
+    Info: Elapsed time: 00:00:00
+    Info: Total CPU time (on all processors): 00:00:00
+
+

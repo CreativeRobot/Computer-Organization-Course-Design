@@ -1,0 +1,295 @@
+Analysis & Synthesis report for Counter
+Sun May 24 14:48:31 2026
+Quartus II Version 8.1 Build 163 10/28/2008 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Analysis & Synthesis Source Files Read
+  5. Analysis & Synthesis Resource Usage Summary
+  6. Analysis & Synthesis Resource Utilization by Entity
+  7. General Register Statistics
+  8. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2008 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                 ;
++------------------------------------+-----------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Sun May 24 14:48:31 2026   ;
+; Quartus II Version                 ; 8.1 Build 163 10/28/2008 SJ Web Edition ;
+; Revision Name                      ; Counter                                 ;
+; Top-level Entity Name              ; Counter                                 ;
+; Family                             ; Cyclone II                              ;
+; Total logic elements               ; 16                                      ;
+;     Total combinational functions  ; 16                                      ;
+;     Dedicated logic registers      ; 8                                       ;
+; Total registers                    ; 8                                       ;
+; Total pins                         ; 21                                      ;
+; Total virtual pins                 ; 0                                       ;
+; Total memory bits                  ; 0                                       ;
+; Embedded Multiplier 9-bit elements ; 0                                       ;
+; Total PLLs                         ; 0                                       ;
++------------------------------------+-----------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                            ;
++----------------------------------------------------------------+--------------------+--------------------+
+; Option                                                         ; Setting            ; Default Value      ;
++----------------------------------------------------------------+--------------------+--------------------+
+; Device                                                         ; EP2C8Q208C8        ;                    ;
+; Top-level entity name                                          ; Counter            ; Counter            ;
+; Family name                                                    ; Cyclone II         ; Stratix II         ;
+; Use Generated Physical Constraints File                        ; Off                ;                    ;
+; Use smart compilation                                          ; Off                ; Off                ;
+; Restructure Multiplexers                                       ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                            ; Off                ; Off                ;
+; Preserve fewer node names                                      ; On                 ; On                 ;
+; Disable OpenCore Plus hardware evaluation                      ; Off                ; Off                ;
+; Verilog Version                                                ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                   ; VHDL93             ; VHDL93             ;
+; State Machine Processing                                       ; Auto               ; Auto               ;
+; Safe State Machine                                             ; Off                ; Off                ;
+; Extract Verilog State Machines                                 ; On                 ; On                 ;
+; Extract VHDL State Machines                                    ; On                 ; On                 ;
+; Ignore Verilog initial constructs                              ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                     ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                 ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                        ; On                 ; On                 ;
+; Parallel Synthesis                                             ; Off                ; Off                ;
+; DSP Block Balancing                                            ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                             ; On                 ; On                 ;
+; Power-Up Don't Care                                            ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                   ; Off                ; Off                ;
+; Remove Duplicate Registers                                     ; On                 ; On                 ;
+; Ignore CARRY Buffers                                           ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                         ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                          ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                      ; Off                ; Off                ;
+; Ignore LCELL Buffers                                           ; Off                ; Off                ;
+; Ignore SOFT Buffers                                            ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                 ; Off                ; Off                ;
+; Optimization Technique                                         ; Balanced           ; Balanced           ;
+; Carry Chain Length                                             ; 70                 ; 70                 ;
+; Auto Carry Chains                                              ; On                 ; On                 ;
+; Auto Open-Drain Pins                                           ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                          ; Off                ; Off                ;
+; Perform gate-level register retiming                           ; Off                ; Off                ;
+; Allow register retiming to trade off Tsu/Tco with Fmax         ; On                 ; On                 ;
+; Auto ROM Replacement                                           ; On                 ; On                 ;
+; Auto RAM Replacement                                           ; On                 ; On                 ;
+; Auto Shift Register Replacement                                ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                  ; On                 ; On                 ;
+; Strict RAM Replacement                                         ; Off                ; Off                ;
+; Allow Synchronous Control Signals                              ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                         ; Off                ; Off                ;
+; Auto RAM to Logic Cell Conversion                              ; Off                ; Off                ;
+; Auto Resource Sharing                                          ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                             ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                             ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                  ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing            ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives              ; Off                ; Off                ;
+; Show Parameter Settings Tables in Synthesis Report             ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                             ; Off                ; Off                ;
+; Synchronization Register Chain Length                          ; 2                  ; 2                  ;
+; PowerPlay Power Optimization                                   ; Normal compilation ; Normal compilation ;
+; HDL message level                                              ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report       ; 100                ; 100                ;
+; Number of Inverted Registers Reported in Synthesis Report      ; 100                ; 100                ;
+; Clock MUX Protection                                           ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                    ; Off                ; Off                ;
+; Block Design Naming                                            ; Auto               ; Auto               ;
+; SDC constraint protection                                      ; Off                ; Off                ;
+; Synthesis Effort                                               ; Auto               ; Auto               ;
+; Allows Asynchronous Clear Usage For Shift Register Replacement ; On                 ; On                 ;
+; Analysis & Synthesis Message Level                             ; Medium             ; Medium             ;
++----------------------------------------------------------------+--------------------+--------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                        ;
++----------------------------------+-----------------+------------------------------------------+-------------------------------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                                ; File Name with Absolute Path  ;
++----------------------------------+-----------------+------------------------------------------+-------------------------------+
+; Counter.bdf                      ; yes             ; Auto-Found Block Diagram/Schematic File  ; D:/lgh2/PC/Counter.bdf        ;
+; mux_2.bdf                        ; yes             ; Auto-Found Block Diagram/Schematic File  ; D:/lgh2/PC/mux_2.bdf          ;
+; Alu.bdf                          ; yes             ; Auto-Found Block Diagram/Schematic File  ; D:/lgh2/PC/Alu.bdf            ;
+; 8Bit_Adder.bdf                   ; yes             ; Auto-Found Block Diagram/Schematic File  ; D:/lgh2/PC/8Bit_Adder.bdf     ;
+; Alu_high.bdf                     ; yes             ; Auto-Found Block Diagram/Schematic File  ; D:/lgh2/PC/Alu_high.bdf       ;
+; 1Bit_Adder.bdf                   ; yes             ; Auto-Found Block Diagram/Schematic File  ; D:/lgh2/PC/1Bit_Adder.bdf     ;
+; PositionChain.bdf                ; yes             ; Auto-Found Block Diagram/Schematic File  ; D:/lgh2/PC/PositionChain.bdf  ;
+; 4Bit_Adder.bdf                   ; yes             ; Auto-Found Block Diagram/Schematic File  ; D:/lgh2/PC/4Bit_Adder.bdf     ;
+; Alu_B_Mux.bdf                    ; yes             ; Auto-Found Block Diagram/Schematic File  ; D:/lgh2/PC/Alu_B_Mux.bdf      ;
+; multiplexer2_1.bdf               ; yes             ; Auto-Found Block Diagram/Schematic File  ; D:/lgh2/PC/multiplexer2_1.bdf ;
+; Not_Gate.bdf                     ; yes             ; Auto-Found Block Diagram/Schematic File  ; D:/lgh2/PC/Not_Gate.bdf       ;
+; Alu_Or_Gate.bdf                  ; yes             ; Auto-Found Block Diagram/Schematic File  ; D:/lgh2/PC/Alu_Or_Gate.bdf    ;
+; Alu_And1_Gate.bdf                ; yes             ; Auto-Found Block Diagram/Schematic File  ; D:/lgh2/PC/Alu_And1_Gate.bdf  ;
+; 24Decoder.bdf                    ; yes             ; Auto-Found Block Diagram/Schematic File  ; D:/lgh2/PC/24Decoder.bdf      ;
+; Alu_And_Gate.bdf                 ; yes             ; Auto-Found Block Diagram/Schematic File  ; D:/lgh2/PC/Alu_And_Gate.bdf   ;
+; Alu_Xor_Gate.bdf                 ; yes             ; Auto-Found Block Diagram/Schematic File  ; D:/lgh2/PC/Alu_Xor_Gate.bdf   ;
+; Alu_Not_Gate.bdf                 ; yes             ; Auto-Found Block Diagram/Schematic File  ; D:/lgh2/PC/Alu_Not_Gate.bdf   ;
++----------------------------------+-----------------+------------------------------------------+-------------------------------+
+
+
++-----------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary         ;
++---------------------------------------------+-------+
+; Resource                                    ; Usage ;
++---------------------------------------------+-------+
+; Estimated Total logic elements              ; 16    ;
+;                                             ;       ;
+; Total combinational functions               ; 16    ;
+; Logic element usage by number of LUT inputs ;       ;
+;     -- 4 input functions                    ; 11    ;
+;     -- 3 input functions                    ; 3     ;
+;     -- <=2 input functions                  ; 2     ;
+;                                             ;       ;
+; Logic elements by mode                      ;       ;
+;     -- normal mode                          ; 16    ;
+;     -- arithmetic mode                      ; 0     ;
+;                                             ;       ;
+; Total registers                             ; 8     ;
+;     -- Dedicated logic registers            ; 8     ;
+;     -- I/O registers                        ; 0     ;
+;                                             ;       ;
+; I/O pins                                    ; 21    ;
+; Maximum fan-out node                        ; W     ;
+; Maximum fan-out                             ; 9     ;
+; Total fan-out                               ; 97    ;
+; Average fan-out                             ; 2.16  ;
++---------------------------------------------+-------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                    ;
++-----------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+-------------------------------------------------------------------------+--------------+
+; Compilation Hierarchy Node        ; LC Combinationals ; LC Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                                                     ; Library Name ;
++-----------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+-------------------------------------------------------------------------+--------------+
+; |Counter                          ; 16 (0)            ; 8 (8)        ; 0           ; 0            ; 0       ; 0         ; 21   ; 0            ; |Counter                                                                ; work         ;
+;    |Alu:inst27|                   ; 4 (0)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Counter|Alu:inst27                                                     ; work         ;
+;       |8Bit_Adder:inst|           ; 4 (0)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Counter|Alu:inst27|8Bit_Adder:inst                                     ; work         ;
+;          |4Bit_Adder:inst|        ; 4 (0)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Counter|Alu:inst27|8Bit_Adder:inst|4Bit_Adder:inst                     ; work         ;
+;             |PositionChain:inst4| ; 4 (4)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Counter|Alu:inst27|8Bit_Adder:inst|4Bit_Adder:inst|PositionChain:inst4 ; work         ;
+;    |mux_2:inst17|                 ; 4 (4)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Counter|mux_2:inst17                                                   ; work         ;
+;    |mux_2:inst18|                 ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Counter|mux_2:inst18                                                   ; work         ;
+;    |mux_2:inst19|                 ; 2 (2)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Counter|mux_2:inst19                                                   ; work         ;
+;    |mux_2:inst20|                 ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Counter|mux_2:inst20                                                   ; work         ;
+;    |mux_2:inst21|                 ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Counter|mux_2:inst21                                                   ; work         ;
+;    |mux_2:inst22|                 ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Counter|mux_2:inst22                                                   ; work         ;
+;    |mux_2:inst23|                 ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Counter|mux_2:inst23                                                   ; work         ;
+;    |mux_2:inst24|                 ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Counter|mux_2:inst24                                                   ; work         ;
++-----------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+-------------------------------------------------------------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 8     ;
+; Number of registers using Synchronous Clear  ; 0     ;
+; Number of registers using Synchronous Load   ; 0     ;
+; Number of registers using Asynchronous Clear ; 8     ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 0     ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II Analysis & Synthesis
+    Info: Version 8.1 Build 163 10/28/2008 SJ Web Edition
+    Info: Processing started: Sun May 24 14:48:31 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off Counter -c Counter
+Warning: Using design file Counter.bdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
+    Info: Found entity 1: Counter
+Info: Elaborating entity "Counter" for the top level hierarchy
+Warning: Using design file mux_2.bdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
+    Info: Found entity 1: mux_2
+Info: Elaborating entity "mux_2" for hierarchy "mux_2:inst19"
+Warning: Using design file Alu.bdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
+    Info: Found entity 1: Alu
+Info: Elaborating entity "Alu" for hierarchy "Alu:inst27"
+Warning: Using design file 8Bit_Adder.bdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
+    Info: Found entity 1: 8Bit_Adder
+Info: Elaborating entity "8Bit_Adder" for hierarchy "Alu:inst27|8Bit_Adder:inst"
+Warning: Using design file Alu_high.bdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
+    Info: Found entity 1: Alu_high
+Info: Elaborating entity "Alu_high" for hierarchy "Alu:inst27|8Bit_Adder:inst|Alu_high:inst1"
+Warning: Using design file 1Bit_Adder.bdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
+    Info: Found entity 1: 1Bit_Adder
+Info: Elaborating entity "1Bit_Adder" for hierarchy "Alu:inst27|8Bit_Adder:inst|Alu_high:inst1|1Bit_Adder:inst"
+Warning: Using design file PositionChain.bdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
+    Info: Found entity 1: PositionChain
+Info: Elaborating entity "PositionChain" for hierarchy "Alu:inst27|8Bit_Adder:inst|Alu_high:inst1|PositionChain:inst4"
+Warning: Using design file 4Bit_Adder.bdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
+    Info: Found entity 1: 4Bit_Adder
+Info: Elaborating entity "4Bit_Adder" for hierarchy "Alu:inst27|8Bit_Adder:inst|4Bit_Adder:inst"
+Warning: Using design file Alu_B_Mux.bdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
+    Info: Found entity 1: Alu_B_Mux
+Info: Elaborating entity "Alu_B_Mux" for hierarchy "Alu:inst27|Alu_B_Mux:inst1"
+Warning: Using design file multiplexer2_1.bdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
+    Info: Found entity 1: multiplexer2_1
+Info: Elaborating entity "multiplexer2_1" for hierarchy "Alu:inst27|Alu_B_Mux:inst1|multiplexer2_1:inst"
+Warning: Using design file Not_Gate.bdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
+    Info: Found entity 1: Not_Gate
+Info: Elaborating entity "Not_Gate" for hierarchy "Alu:inst27|Alu_B_Mux:inst1|Not_Gate:inst17"
+Warning: Using design file Alu_Or_Gate.bdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
+    Info: Found entity 1: Alu_Or_Gate
+Info: Elaborating entity "Alu_Or_Gate" for hierarchy "Alu:inst27|Alu_Or_Gate:inst14"
+Warning: Using design file Alu_And1_Gate.bdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
+    Info: Found entity 1: Alu_And1_Gate
+Info: Elaborating entity "Alu_And1_Gate" for hierarchy "Alu:inst27|Alu_And1_Gate:inst7"
+Warning: Using design file 24Decoder.bdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
+    Info: Found entity 1: 24Decoder
+Info: Elaborating entity "24Decoder" for hierarchy "Alu:inst27|24Decoder:inst11"
+Warning: Using design file Alu_And_Gate.bdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
+    Info: Found entity 1: Alu_And_Gate
+Info: Elaborating entity "Alu_And_Gate" for hierarchy "Alu:inst27|Alu_And_Gate:inst3"
+Warning: Using design file Alu_Xor_Gate.bdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
+    Info: Found entity 1: Alu_Xor_Gate
+Info: Elaborating entity "Alu_Xor_Gate" for hierarchy "Alu:inst27|Alu_Xor_Gate:inst5"
+Warning: Using design file Alu_Not_Gate.bdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
+    Info: Found entity 1: Alu_Not_Gate
+Info: Elaborating entity "Alu_Not_Gate" for hierarchy "Alu:inst27|Alu_Not_Gate:inst6"
+Info: Implemented 37 device resources after synthesis - the final resource count might be different
+    Info: Implemented 13 input pins
+    Info: Implemented 8 output pins
+    Info: Implemented 16 logic cells
+Info: Quartus II Analysis & Synthesis was successful. 0 errors, 17 warnings
+    Info: Peak virtual memory: 214 megabytes
+    Info: Processing ended: Sun May 24 14:48:31 2026
+    Info: Elapsed time: 00:00:00
+    Info: Total CPU time (on all processors): 00:00:01
+
+

@@ -1,0 +1,205 @@
+# -------------------------------------------------------------------------- #
+#
+# Copyright (C) 1991-2009 Altera Corporation
+# Your use of Altera Corporation's design tools, logic functions 
+# and other software and tools, and its AMPP partner logic 
+# functions, and any output files from any of the foregoing 
+# (including device programming or simulation files), and any 
+# associated documentation or information are expressly subject 
+# to the terms and conditions of the Altera Program License 
+# Subscription Agreement, Altera MegaCore Function License 
+# Agreement, or other applicable license agreement, including, 
+# without limitation, that your use is for the sole purpose of 
+# programming logic devices manufactured by Altera and sold by 
+# Altera or its authorized distributors.  Please refer to the 
+# applicable agreement for further details.
+#
+# -------------------------------------------------------------------------- #
+#
+# Quartus II
+# Version 9.0 Build 235 06/17/2009 Service Pack 2 SJ Web Edition
+# Date created = 18:15:21  March 07, 2022
+#
+# -------------------------------------------------------------------------- #
+#
+# Notes:
+#
+# 1) The default values for assignments are stored in the file:
+#		jizu_project_assignment_defaults.qdf
+#    If this file doesn't exist, see file:
+#		assignment_defaults.qdf
+#
+# 2) Altera recommends that you do not modify this file. This
+#    file is updated automatically by the Quartus II software
+#    and any changes you make may be lost or overwritten.
+#
+# -------------------------------------------------------------------------- #
+
+
+set_global_assignment -name FAMILY "Cyclone II"
+set_global_assignment -name DEVICE EP2C8Q208C8
+set_global_assignment -name TOP_LEVEL_ENTITY Model
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION "9.0 SP2"
+set_global_assignment -name PROJECT_CREATION_TIME_DATE "18:15:21  MARCH 07, 2022"
+set_global_assignment -name LAST_QUARTUS_VERSION 13.0
+set_global_assignment -name USE_GENERATED_PHYSICAL_CONSTRAINTS OFF -section_id eda_blast_fpga
+set_global_assignment -name BDF_FILE 1wei_jiafaqi.bdf
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
+set_global_assignment -name USE_CONFIGURATION_DEVICE ON
+set_global_assignment -name OPTIMIZE_HOLD_TIMING "IO PATHS AND MINIMUM TPD PATHS"
+set_global_assignment -name FITTER_EFFORT "STANDARD FIT"
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS "AS INPUT TRI-STATED"
+set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "3.3-V LVTTL"
+set_global_assignment -name BDF_FILE 8wei_jiafaqi.bdf
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_NO_OUTPUT_GND "AS INPUT TRI-STATED"
+set_global_assignment -name BDF_FILE 8wei_bumajiafaqi.bdf
+set_global_assignment -name BDF_FILE 8wei_jicunqi.bdf
+set_global_assignment -name BDF_FILE "selector2-1.bdf"
+set_global_assignment -name BDF_FILE 8wei_selector.bdf
+set_global_assignment -name BDF_FILE "3-8yimaqi.bdf"
+set_global_assignment -name BDF_FILE 2wei_counter.bdf
+set_global_assignment -name BDF_FILE 8wei_counter.bdf
+set_global_assignment -name BDF_FILE "selector3-1.bdf"
+set_global_assignment -name BDF_FILE 8wei_yiweiqi.bdf
+set_global_assignment -name BDF_FILE 8wei_yiweijicunqi.bdf
+set_global_assignment -name BDF_FILE 8wei_chaoqianjinweiyunsuanqi.bdf
+set_global_assignment -name BDF_FILE 8wei_ALU.bdf
+set_global_assignment -name BDF_FILE weichengxu_ALU.bdf
+set_location_assignment PIN_132 -to cp
+set_location_assignment PIN_67 -to CLR
+set_location_assignment PIN_61 -to CPuIR
+set_location_assignment PIN_60 -to uRD
+set_location_assignment PIN_180 -to AD0
+set_location_assignment PIN_181 -to AD1
+set_location_assignment PIN_182 -to AD2
+set_location_assignment PIN_185 -to AD3
+set_location_assignment PIN_187 -to AD4
+set_location_assignment PIN_188 -to AD5
+set_location_assignment PIN_189 -to AD6
+set_location_assignment PIN_191 -to AD7
+set_global_assignment -name BDF_FILE lianxv_cp.bdf
+set_global_assignment -name BDF_FILE lianxv_cp2.bdf
+set_global_assignment -name BDF_FILE register_8e.bdf
+set_global_assignment -name BDF_FILE weichengxu_cunchuqi.bdf
+set_location_assignment PIN_131 -to cp_c
+set_location_assignment PIN_89 -to uIR0
+set_location_assignment PIN_90 -to uIR1
+set_location_assignment PIN_127 -to HALT
+set_location_assignment PIN_168 -to A0
+set_location_assignment PIN_169 -to A1
+set_location_assignment PIN_170 -to A2
+set_location_assignment PIN_171 -to A3
+set_location_assignment PIN_173 -to A4
+set_location_assignment PIN_175 -to A5
+set_location_assignment PIN_176 -to A6
+set_location_assignment PIN_179 -to A7
+set_location_assignment PIN_192 -to D0
+set_location_assignment PIN_193 -to D1
+set_location_assignment PIN_195 -to D2
+set_location_assignment PIN_197 -to D3
+set_location_assignment PIN_198 -to D4
+set_location_assignment PIN_199 -to D5
+set_location_assignment PIN_200 -to D6
+set_location_assignment PIN_201 -to D7
+set_location_assignment PIN_63 -to RD
+set_location_assignment PIN_64 -to WR
+set_global_assignment -name BDF_FILE lianxv_cp3.bdf
+set_global_assignment -name BDF_FILE "2-4yimaqi.bdf"
+set_global_assignment -name BDF_FILE "selector4-1.bdf"
+set_global_assignment -name BDF_FILE "8wei_selector4-1.bdf"
+set_global_assignment -name BDF_FILE jicunqi_group.bdf
+set_global_assignment -name BDF_FILE PSW.bdf
+set_global_assignment -name BDF_FILE santaimen.bdf
+set_global_assignment -name BDF_FILE mdr.bdf
+set_global_assignment -name BDF_FILE model_ALU.bdf
+set_global_assignment -name BDF_FILE Model.bdf
+set_global_assignment -name BDF_FILE "8wei_selector3-1.bdf"
+set_location_assignment PIN_92 -to uIR2
+set_location_assignment PIN_94 -to uIR3
+set_location_assignment PIN_95 -to uIR4
+set_location_assignment PIN_96 -to uIR5
+set_location_assignment PIN_101 -to uIR8
+set_location_assignment PIN_102 -to uIR9
+set_location_assignment PIN_103 -to uIR10
+set_location_assignment PIN_104 -to uIR11
+set_location_assignment PIN_105 -to uIR12
+set_location_assignment PIN_106 -to uIR13
+set_location_assignment PIN_110 -to uIR15
+set_location_assignment PIN_112 -to uIR16
+set_location_assignment PIN_68 -to LM
+set_location_assignment PIN_69 -to RM
+set_location_assignment PIN_70 -to DM
+set_location_assignment PIN_97 -to uIR6
+set_location_assignment PIN_113 -to uIR17
+set_location_assignment PIN_114 -to uIR18
+set_location_assignment PIN_115 -to uIR19
+set_location_assignment PIN_116 -to uIR20
+set_location_assignment PIN_34 -to LD0
+set_location_assignment PIN_35 -to LD1
+set_location_assignment PIN_37 -to LD2
+set_location_assignment PIN_39 -to LD3
+set_location_assignment PIN_40 -to LD4
+set_location_assignment PIN_41 -to LD5
+set_location_assignment PIN_43 -to LD6
+set_location_assignment PIN_44 -to LD7
+set_location_assignment PIN_128 -to LD8
+set_location_assignment PIN_133 -to LD9
+set_location_assignment PIN_134 -to LD10
+set_location_assignment PIN_135 -to LD11
+set_location_assignment PIN_137 -to LD12
+set_location_assignment PIN_138 -to LD13
+set_location_assignment PIN_139 -to LD14
+set_location_assignment PIN_141 -to LD15
+set_location_assignment PIN_142 -to LR0
+set_location_assignment PIN_143 -to LR1
+set_location_assignment PIN_144 -to LR2
+set_location_assignment PIN_145 -to LR3
+set_location_assignment PIN_146 -to LR4
+set_location_assignment PIN_147 -to LR5
+set_location_assignment PIN_149 -to LR6
+set_location_assignment PIN_150 -to LR7
+set_location_assignment PIN_151 -to LR8
+set_location_assignment PIN_152 -to LR9
+set_location_assignment PIN_160 -to LR10
+set_location_assignment PIN_161 -to LR11
+set_location_assignment PIN_162 -to LR12
+set_location_assignment PIN_163 -to LR13
+set_location_assignment PIN_164 -to LR14
+set_location_assignment PIN_165 -to LR15
+set_location_assignment PIN_11 -to LA8
+set_location_assignment PIN_12 -to LA9
+set_location_assignment PIN_13 -to LA10
+set_location_assignment PIN_14 -to LA11
+set_location_assignment PIN_15 -to LA12
+set_location_assignment PIN_30 -to LA13
+set_location_assignment PIN_31 -to LA14
+set_location_assignment PIN_33 -to LA15
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_global_assignment -name LL_ROOT_REGION ON -section_id "Root Region"
+set_global_assignment -name LL_MEMBER_STATE LOCKED -section_id "Root Region"
+set_location_assignment PIN_117 -to uIR21
+set_location_assignment PIN_118 -to uIR22
+set_location_assignment PIN_23 -to K16
+set_location_assignment PIN_24 -to K17
+set_location_assignment PIN_27 -to K18
+set_location_assignment PIN_28 -to K19
+set_location_assignment PIN_208 -to K20
+set_location_assignment PIN_129 -to K21
+set_location_assignment PIN_130 -to K22
+set_location_assignment PIN_107 -to K23
+set_location_assignment PIN_5 -to LA4
+set_location_assignment PIN_6 -to LA5
+set_location_assignment PIN_8 -to LA6
+set_location_assignment PIN_10 -to LA7
+set_location_assignment PIN_4 -to LA3
+set_location_assignment PIN_99 -to uIR7
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name BDF_FILE ../../../Users/v76a6/Desktop/???│：|??：|：：/Model.bdf
+set_global_assignment -name BDF_FILE ../../1.bdf
+set_global_assignment -name VERILOG_FILE multiply.v
+set_global_assignment -name VERILOG_FILE jizu_project.v
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
+set_global_assignment -name CYCLONEII_RESERVE_NCEO_AFTER_CONFIGURATION "USE AS REGULAR IO"
+set_global_assignment -name RESERVE_ASDO_AFTER_CONFIGURATION "USE AS REGULAR IO"

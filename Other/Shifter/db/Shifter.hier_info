@@ -1,0 +1,29 @@
+|Shifter
+q3 <= inst18.DB_MAX_OUTPUT_PORT_TYPE
+DM => inst7.IN0
+DM => inst10.IN0
+DM => inst13.IN0
+DM => inst16.IN0
+a3 => inst7.IN1
+a3 => inst9.IN1
+a2 => inst8.IN0
+a2 => inst10.IN1
+a2 => inst12.IN1
+RM => inst8.IN1
+RM => inst11.IN1
+RM => inst14.IN1
+RM => inst17.IN1
+LM => inst.IN0
+LM => inst9.IN0
+LM => inst12.IN0
+LM => inst15.IN0
+q2 <= inst19.DB_MAX_OUTPUT_PORT_TYPE
+a1 => inst11.IN0
+a1 => inst13.IN1
+a1 => inst15.IN1
+q1 <= inst20.DB_MAX_OUTPUT_PORT_TYPE
+a0 => inst14.IN0
+a0 => inst16.IN1
+q0 <= inst21.DB_MAX_OUTPUT_PORT_TYPE
+
+

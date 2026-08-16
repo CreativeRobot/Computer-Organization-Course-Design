@@ -1,0 +1,879 @@
+Version 8.1 Build 163 10/28/2008 SJ Web Edition
+11
+945
+OFF
+OFF
+OFF
+OFF
+ON
+ON
+ON
+FV_OFF
+Level2
+0
+0
+VRSM_ON
+VHSM_ON
+0
+-- Start Partition --
+-- End Partition --
+-- Start Library Paths --
+-- End Library Paths --
+-- Start VHDL Libraries --
+-- End VHDL Libraries --
+# entity
+8bit_counter
+# storage
+db|fuck_exp.(1).cnf
+db|fuck_exp.(1).cnf
+# case_insensitive
+# source_file
+8bit_counter.bdf
+58e42b77eca9379ea6d8fe7edb23e51
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+8bit_counter:uPC
+8bit_counter:PC
+}
+# macro_sequence
+
+# end
+# entity
+38_translator
+# storage
+db|fuck_exp.(6).cnf
+db|fuck_exp.(6).cnf
+# case_insensitive
+# source_file
+38_translator.bdf
+4c646f20d4e37d5ba4f8b6ee24ac961
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+38_translator:inst2
+38_translator:inst21
+}
+# macro_sequence
+
+# end
+# entity
+1_of_4_selector
+# storage
+db|fuck_exp.(11).cnf
+db|fuck_exp.(11).cnf
+# case_insensitive
+# source_file
+1_of_4_selector.bdf
+ccd7981be474e53474aee590fe29e6c7
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+micro_addr_controller:inst7|addr_locator:inst33|1_of_4_selector:inst3
+1_of_4_selector:inst15
+register_group:Register_group|1_of_4_selector:inst1
+register_group:Register_group|1_of_4_selector:inst
+}
+# macro_sequence
+
+# end
+# entity
+selector4-1
+# storage
+db|fuck_exp.(12).cnf
+db|fuck_exp.(12).cnf
+# case_insensitive
+# source_file
+selector4-1.bdf
+1839951f79b917785c79bb851587cfb
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+micro_addr_controller:inst7|addr_locator:inst33|1_of_4_selector:inst3|selector4-1:inst15
+micro_addr_controller:inst7|addr_locator:inst33|1_of_4_selector:inst3|selector4-1:inst14
+micro_addr_controller:inst7|addr_locator:inst33|1_of_4_selector:inst3|selector4-1:inst13
+micro_addr_controller:inst7|addr_locator:inst33|1_of_4_selector:inst3|selector4-1:inst12
+micro_addr_controller:inst7|addr_locator:inst33|1_of_4_selector:inst3|selector4-1:inst11
+micro_addr_controller:inst7|addr_locator:inst33|1_of_4_selector:inst3|selector4-1:inst10
+micro_addr_controller:inst7|addr_locator:inst33|1_of_4_selector:inst3|selector4-1:inst9
+micro_addr_controller:inst7|addr_locator:inst33|1_of_4_selector:inst3|selector4-1:inst8
+1_of_4_selector:inst15|selector4-1:inst15
+1_of_4_selector:inst15|selector4-1:inst14
+1_of_4_selector:inst15|selector4-1:inst13
+1_of_4_selector:inst15|selector4-1:inst12
+1_of_4_selector:inst15|selector4-1:inst11
+1_of_4_selector:inst15|selector4-1:inst10
+1_of_4_selector:inst15|selector4-1:inst9
+1_of_4_selector:inst15|selector4-1:inst8
+register_group:Register_group|1_of_4_selector:inst1|selector4-1:inst15
+register_group:Register_group|1_of_4_selector:inst1|selector4-1:inst14
+register_group:Register_group|1_of_4_selector:inst1|selector4-1:inst13
+register_group:Register_group|1_of_4_selector:inst1|selector4-1:inst12
+register_group:Register_group|1_of_4_selector:inst1|selector4-1:inst11
+register_group:Register_group|1_of_4_selector:inst1|selector4-1:inst10
+register_group:Register_group|1_of_4_selector:inst1|selector4-1:inst9
+register_group:Register_group|1_of_4_selector:inst1|selector4-1:inst8
+register_group:Register_group|1_of_4_selector:inst|selector4-1:inst15
+register_group:Register_group|1_of_4_selector:inst|selector4-1:inst14
+register_group:Register_group|1_of_4_selector:inst|selector4-1:inst13
+register_group:Register_group|1_of_4_selector:inst|selector4-1:inst12
+register_group:Register_group|1_of_4_selector:inst|selector4-1:inst11
+register_group:Register_group|1_of_4_selector:inst|selector4-1:inst10
+register_group:Register_group|1_of_4_selector:inst|selector4-1:inst9
+register_group:Register_group|1_of_4_selector:inst|selector4-1:inst8
+}
+# macro_sequence
+
+# end
+# entity
+1_of_2_selector
+# storage
+db|fuck_exp.(18).cnf
+db|fuck_exp.(18).cnf
+# case_insensitive
+# source_file
+1_of_2_selector.bdf
+9eec4073c5b8737a60344f388097177e
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+micro_addr_controller:inst7|OF_jump_judger:inst56|1_of_2_selector:inst
+1_of_2_selector:inst9
+1_of_2_selector:inst
+mdr:inst10|1_of_2_selector:inst16
+}
+# macro_sequence
+
+# end
+# entity
+1bit_selector
+# storage
+db|fuck_exp.(19).cnf
+db|fuck_exp.(19).cnf
+# case_insensitive
+# source_file
+1bit_selector.bdf
+af599142b6710ed2566ccb9154b55d
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+micro_addr_controller:inst7|OF_jump_judger:inst56|1_of_2_selector:inst|1bit_selector:inst
+micro_addr_controller:inst7|OF_jump_judger:inst56|1_of_2_selector:inst|1bit_selector:inst2
+micro_addr_controller:inst7|OF_jump_judger:inst56|1_of_2_selector:inst|1bit_selector:inst3
+micro_addr_controller:inst7|OF_jump_judger:inst56|1_of_2_selector:inst|1bit_selector:inst4
+micro_addr_controller:inst7|OF_jump_judger:inst56|1_of_2_selector:inst|1bit_selector:inst5
+micro_addr_controller:inst7|OF_jump_judger:inst56|1_of_2_selector:inst|1bit_selector:inst6
+micro_addr_controller:inst7|OF_jump_judger:inst56|1_of_2_selector:inst|1bit_selector:inst7
+micro_addr_controller:inst7|OF_jump_judger:inst56|1_of_2_selector:inst|1bit_selector:inst8
+1_of_2_selector:inst9|1bit_selector:inst
+1_of_2_selector:inst9|1bit_selector:inst2
+1_of_2_selector:inst9|1bit_selector:inst3
+1_of_2_selector:inst9|1bit_selector:inst4
+1_of_2_selector:inst9|1bit_selector:inst5
+1_of_2_selector:inst9|1bit_selector:inst6
+1_of_2_selector:inst9|1bit_selector:inst7
+1_of_2_selector:inst9|1bit_selector:inst8
+1_of_2_selector:inst|1bit_selector:inst
+1_of_2_selector:inst|1bit_selector:inst2
+1_of_2_selector:inst|1bit_selector:inst3
+1_of_2_selector:inst|1bit_selector:inst4
+1_of_2_selector:inst|1bit_selector:inst5
+1_of_2_selector:inst|1bit_selector:inst6
+1_of_2_selector:inst|1bit_selector:inst7
+1_of_2_selector:inst|1bit_selector:inst8
+mdr:inst10|1_of_2_selector:inst16|1bit_selector:inst
+mdr:inst10|1_of_2_selector:inst16|1bit_selector:inst2
+mdr:inst10|1_of_2_selector:inst16|1bit_selector:inst3
+mdr:inst10|1_of_2_selector:inst16|1bit_selector:inst4
+mdr:inst10|1_of_2_selector:inst16|1bit_selector:inst5
+mdr:inst10|1_of_2_selector:inst16|1bit_selector:inst6
+mdr:inst10|1_of_2_selector:inst16|1bit_selector:inst7
+mdr:inst10|1_of_2_selector:inst16|1bit_selector:inst8
+}
+# macro_sequence
+
+# end
+# entity
+1_of_3_selector
+# storage
+db|fuck_exp.(23).cnf
+db|fuck_exp.(23).cnf
+# case_insensitive
+# source_file
+1_of_3_selector.bdf
+3814bd41f9f2763cf7d9c988ea990
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# macro_sequence
+
+# end
+# entity
+3_select_1
+# storage
+db|fuck_exp.(24).cnf
+db|fuck_exp.(24).cnf
+# case_insensitive
+# source_file
+3_select_1.bdf
+9bb9831fec7d1bde72203145992da092
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# macro_sequence
+
+# end
+# entity
+mdr
+# storage
+db|fuck_exp.(29).cnf
+db|fuck_exp.(29).cnf
+# case_insensitive
+# source_file
+mdr.bdf
+b05e6a2e7f88d4bd7af2fd7c3a43dbc9
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+mdr:inst10
+}
+# macro_sequence
+
+# end
+# entity
+addr_instant_number
+# storage
+db|fuck_exp.(13).cnf
+db|fuck_exp.(13).cnf
+# case_insensitive
+# source_file
+addr_instant_number.bdf
+bcb6f6ea2995e71b0b24f42bdf12877
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+micro_addr_controller:inst7|addr_locator:inst33|addr_instant_number:inst1
+}
+# macro_sequence
+
+# end
+# entity
+addr_directly
+# storage
+db|fuck_exp.(14).cnf
+db|fuck_exp.(14).cnf
+# case_insensitive
+# source_file
+addr_directly.bdf
+8837e8e07aa35dc3913a793d117215f
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+micro_addr_controller:inst7|addr_locator:inst33|addr_directly:inst4
+}
+# macro_sequence
+
+# end
+# entity
+addr_ram_undirectly
+# storage
+db|fuck_exp.(15).cnf
+db|fuck_exp.(15).cnf
+# case_insensitive
+# source_file
+addr_ram_undirectly.bdf
+2bcdcf947d6bc7ed4ee2271d961220
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+micro_addr_controller:inst7|addr_locator:inst33|addr_ram_undirectly:inst2
+}
+# macro_sequence
+
+# end
+# entity
+addr_base_addr
+# storage
+db|fuck_exp.(16).cnf
+db|fuck_exp.(16).cnf
+# case_insensitive
+# source_file
+addr_base_addr.bdf
+8d8387ca966b2032cd99f62cc5fa28a2
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+micro_addr_controller:inst7|addr_locator:inst33|addr_base_addr:inst6
+}
+# macro_sequence
+
+# end
+# entity
+addr_fetch_command
+# storage
+db|fuck_exp.(27).cnf
+db|fuck_exp.(27).cnf
+# case_insensitive
+# source_file
+addr_fetch_command.bdf
+936d2d9796dd414ab2ff0f1a7c4981c
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+micro_addr_controller:inst7|OF_jump_judger:inst56|addr_fetch_command:inst2
+}
+# macro_sequence
+
+# end
+# entity
+addr_overflow_pc_jump
+# storage
+db|fuck_exp.(28).cnf
+db|fuck_exp.(28).cnf
+# case_insensitive
+# source_file
+addr_overflow_pc_jump.bdf
+7b57e8bc5ef6cfadacba7dd161cf51
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+micro_addr_controller:inst7|OF_jump_judger:inst56|addr_overflow_pc_jump:inst1
+}
+# macro_sequence
+
+# end
+# entity
+8bit_reg
+# storage
+db|fuck_exp.(17).cnf
+db|fuck_exp.(17).cnf
+# case_insensitive
+# source_file
+8bit_reg.bdf
+ed66a793f1186667b39d98a458e64f
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+8bit_reg:IR
+8bit_reg:inst8
+register_group:Register_group|8bit_reg:inst4
+register_group:Register_group|8bit_reg:inst5
+register_group:Register_group|8bit_reg:inst6
+register_group:Register_group|8bit_reg:inst7
+8bit_reg:BR
+8bit_reg:SP
+8bit_reg:inst1
+8bit_reg:inst25
+}
+# macro_sequence
+
+# end
+# entity
+command_judger
+# storage
+db|fuck_exp.(8).cnf
+db|fuck_exp.(8).cnf
+# case_insensitive
+# source_file
+command_judger.bdf
+f9828e3e01837288dbb154f2f3ab5
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+micro_addr_controller:inst7|command_judger:inst
+}
+# macro_sequence
+
+# end
+# entity
+24_translator
+# storage
+db|fuck_exp.(9).cnf
+db|fuck_exp.(9).cnf
+# case_insensitive
+# source_file
+24_translator.bdf
+ff6790d7f0412afbaa09c45cefdb3ef
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+micro_addr_controller:inst7|command_judger:inst|24_translator:inst
+micro_addr_controller:inst7|addr_locator:inst33|24_translator:inst
+register_group:Register_group|24_translator:inst8
+register_group:Register_group|24_translator:inst2
+register_group:Register_group|24_translator:inst3
+24_translator:inst4
+24_translator:inst6
+}
+# macro_sequence
+
+# end
+# entity
+addr_locator
+# storage
+db|fuck_exp.(10).cnf
+db|fuck_exp.(10).cnf
+# case_insensitive
+# source_file
+addr_locator.bdf
+d64af6526b46ab7d9ea3dd5087ee8fe1
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+micro_addr_controller:inst7|addr_locator:inst33
+}
+# macro_sequence
+
+# end
+# entity
+register_group
+# storage
+db|fuck_exp.(25).cnf
+db|fuck_exp.(25).cnf
+# case_insensitive
+# source_file
+register_group.bdf
+f3f3939d7ac4836cb6cb72662b8dc9
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+register_group:Register_group
+}
+# macro_sequence
+
+# end
+# entity
+8bit_ALU
+# storage
+db|fuck_exp.(20).cnf
+db|fuck_exp.(20).cnf
+# case_insensitive
+# source_file
+8bit_ALU.bdf
+11246ebc56161b39b6635b5555eeaf46
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+8bit_ALU:inst11
+}
+# macro_sequence
+
+# end
+# entity
+OF_judger
+# storage
+db|fuck_exp.(30).cnf
+db|fuck_exp.(30).cnf
+# case_insensitive
+# source_file
+OF_judger.bdf
+b6793e2957cbf76d1653fb43b0ec83ae
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+OF_judger:inst44
+}
+# macro_sequence
+
+# end
+# entity
+START_STOP
+# storage
+db|fuck_exp.(5).cnf
+db|fuck_exp.(5).cnf
+# case_insensitive
+# source_file
+START_STOP.bdf
+6c4fa3fd739c95c0839998d8af1d69
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+START_STOP:inst45
+}
+# macro_sequence
+
+# end
+# entity
+OF_jump_judger
+# storage
+db|fuck_exp.(26).cnf
+db|fuck_exp.(26).cnf
+# case_insensitive
+# source_file
+OF_jump_judger.bdf
+7b49b0d5ffe5171165ae43e070cce4e8
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+micro_addr_controller:inst7|OF_jump_judger:inst56
+}
+# macro_sequence
+
+# end
+# entity
+micro_addr_controller
+# storage
+db|fuck_exp.(7).cnf
+db|fuck_exp.(7).cnf
+# case_insensitive
+# source_file
+micro_addr_controller.bdf
+2d67df1f82b0f9543c34830546df2d8
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+micro_addr_controller:inst7
+}
+# macro_sequence
+
+# end
+# entity
+fuck_exp
+# storage
+db|fuck_exp.(0).cnf
+db|fuck_exp.(0).cnf
+# case_insensitive
+# source_file
+fuck_exp.bdf
+f7e3228f2a39c34f4d2b73828e25647
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+|
+}
+# macro_sequence
+
+# end
+# entity
+IS_ADD
+# storage
+db|fuck_exp.(31).cnf
+db|fuck_exp.(31).cnf
+# case_insensitive
+# source_file
+IS_ADD.bdf
+71f71d4bcf56a7d45468fc15b7ee1e6
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+IS_ADD:inst30
+}
+# macro_sequence
+
+# end
+# entity
+74161
+# storage
+db|fuck_exp.(2).cnf
+db|fuck_exp.(2).cnf
+# case_insensitive
+# source_file
+..|..|..|..|..|..|altera|81|quartus|libraries|others|maxplus2|74161.tdf
+8ae87de328fa01839f5a524a1a9ba
+7
+# user_parameter {
+DEVICE_FAMILY
+Cyclone II
+PARAMETER_UNKNOWN
+USR
+AUTO_CARRY_CHAINS
+ON
+AUTO_CARRY
+USR
+IGNORE_CARRY_BUFFERS
+OFF
+IGNORE_CARRY
+USR
+AUTO_CASCADE_CHAINS
+ON
+AUTO_CASCADE
+USR
+IGNORE_CASCADE_BUFFERS
+OFF
+IGNORE_CASCADE
+USR
+}
+# used_port {
+RCO
+-1
+3
+QD
+-1
+3
+QC
+-1
+3
+QB
+-1
+3
+QA
+-1
+3
+LDN
+-1
+3
+D
+-1
+3
+CLRN
+-1
+3
+CLK
+-1
+3
+C
+-1
+3
+B
+-1
+3
+A
+-1
+3
+ENT
+-1
+2
+ENP
+-1
+2
+}
+# include_file {
+..|..|..|..|..|..|altera|81|quartus|libraries|megafunctions|aglobal.inc
+ba79644cade9dcbd5df4af72a9b02986
+}
+# hierarchies {
+8bit_counter:uPC|74161:inst1
+8bit_counter:PC|74161:inst1
+}
+# macro_sequence
+
+# end
+# entity
+f74161
+# storage
+db|fuck_exp.(3).cnf
+db|fuck_exp.(3).cnf
+# case_insensitive
+# source_file
+..|..|..|..|..|..|altera|81|quartus|libraries|others|maxplus2|f74161.bdf
+408d3815988dee8ef0f04d17774959
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+8bit_counter:uPC|74161:inst1|f74161:sub
+8bit_counter:uPC|74161:inst|f74161:sub
+8bit_counter:PC|74161:inst1|f74161:sub
+8bit_counter:PC|74161:inst|f74161:sub
+}
+# macro_sequence
+
+# end
+# entity
+74161
+# storage
+db|fuck_exp.(4).cnf
+db|fuck_exp.(4).cnf
+# case_insensitive
+# source_file
+..|..|..|..|..|..|altera|81|quartus|libraries|others|maxplus2|74161.tdf
+8ae87de328fa01839f5a524a1a9ba
+7
+# user_parameter {
+DEVICE_FAMILY
+Cyclone II
+PARAMETER_UNKNOWN
+USR
+AUTO_CARRY_CHAINS
+ON
+AUTO_CARRY
+USR
+IGNORE_CARRY_BUFFERS
+OFF
+IGNORE_CARRY
+USR
+AUTO_CASCADE_CHAINS
+ON
+AUTO_CASCADE
+USR
+IGNORE_CASCADE_BUFFERS
+OFF
+IGNORE_CASCADE
+USR
+}
+# used_port {
+QD
+-1
+3
+QC
+-1
+3
+QB
+-1
+3
+QA
+-1
+3
+LDN
+-1
+3
+ENT
+-1
+3
+ENP
+-1
+3
+D
+-1
+3
+CLRN
+-1
+3
+CLK
+-1
+3
+C
+-1
+3
+B
+-1
+3
+A
+-1
+3
+}
+# include_file {
+..|..|..|..|..|..|altera|81|quartus|libraries|megafunctions|aglobal.inc
+ba79644cade9dcbd5df4af72a9b02986
+}
+# hierarchies {
+8bit_counter:uPC|74161:inst
+8bit_counter:PC|74161:inst
+}
+# macro_sequence
+
+# end
+# entity
+74181
+# storage
+db|fuck_exp.(21).cnf
+db|fuck_exp.(21).cnf
+# case_insensitive
+# source_file
+..|..|..|..|..|..|altera|81|quartus|libraries|others|maxplus2|74181.bdf
+5a7a42864d75db2f39a1f2da31e3e53
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+8bit_ALU:inst11|74181:inst
+8bit_ALU:inst11|74181:inst1
+}
+# macro_sequence
+
+# end
+# entity
+74182
+# storage
+db|fuck_exp.(22).cnf
+db|fuck_exp.(22).cnf
+# case_insensitive
+# source_file
+..|..|..|..|..|..|altera|81|quartus|libraries|others|maxplus2|74182.bdf
+7e848f93ad7899d68043667228e561f6
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+8bit_ALU:inst11|74182:inst2
+}
+# macro_sequence
+
+# end
+# complete
+

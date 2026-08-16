@@ -1,0 +1,176 @@
+--------------------------------------------------------------------------------------
+Timing Analyzer Summary
+--------------------------------------------------------------------------------------
+
+Type           : Worst-case tsu
+Slack          : N/A
+Required Time  : None
+Actual Time    : 10.702 ns
+From           : uIR2
+To             : 8bit_counter:uPC|74161:inst1|f74161:sub|110
+From Clock     : --
+To Clock       : CP_CON
+Failed Paths   : 0
+
+Type           : Worst-case tco
+Slack          : N/A
+Required Time  : None
+Actual Time    : 21.029 ns
+From           : 8bit_reg:inst25|inst
+To             : RAM0
+From Clock     : Start
+To Clock       : --
+Failed Paths   : 0
+
+Type           : Worst-case tpd
+Slack          : N/A
+Required Time  : None
+Actual Time    : 14.954 ns
+From           : uIR7
+To             : RAMAD7
+From Clock     : --
+To Clock       : --
+Failed Paths   : 0
+
+Type           : Worst-case th
+Slack          : N/A
+Required Time  : None
+Actual Time    : 6.364 ns
+From           : RAMAD2
+To             : mdr:inst10|inst4
+From Clock     : --
+To Clock       : Start
+Failed Paths   : 0
+
+Type           : Clock Setup: 'uIR10'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 87.44 MHz ( period = 11.437 ns )
+From           : register_group:Register_group|8bit_reg:inst4|inst
+To             : 8bit_reg:inst1|inst
+From Clock     : uIR10
+To Clock       : uIR10
+Failed Paths   : 0
+
+Type           : Clock Setup: 'CP_CON'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 87.44 MHz ( period = 11.437 ns )
+From           : register_group:Register_group|8bit_reg:inst4|inst
+To             : 8bit_reg:inst1|inst
+From Clock     : CP_CON
+To Clock       : CP_CON
+Failed Paths   : 0
+
+Type           : Clock Setup: 'Start'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 87.44 MHz ( period = 11.437 ns )
+From           : register_group:Register_group|8bit_reg:inst4|inst
+To             : 8bit_reg:inst1|inst
+From Clock     : Start
+To Clock       : Start
+Failed Paths   : 0
+
+Type           : Clock Setup: 'uIR18'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 94.55 MHz ( period = 10.576 ns )
+From           : register_group:Register_group|8bit_reg:inst4|inst
+To             : 8bit_reg:inst8|inst8
+From Clock     : uIR18
+To Clock       : uIR18
+Failed Paths   : 0
+
+Type           : Clock Setup: 'uIR19'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 95.16 MHz ( period = 10.509 ns )
+From           : register_group:Register_group|8bit_reg:inst4|inst
+To             : 8bit_reg:inst8|inst8
+From Clock     : uIR19
+To Clock       : uIR19
+Failed Paths   : 0
+
+Type           : Clock Setup: 'uIR17'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 99.59 MHz ( period = 10.041 ns )
+From           : register_group:Register_group|8bit_reg:inst4|inst
+To             : 8bit_reg:inst8|inst8
+From Clock     : uIR17
+To Clock       : uIR17
+Failed Paths   : 0
+
+Type           : Clock Hold: 'uIR17'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : register_group:Register_group|8bit_reg:inst7|inst6
+To             : 8bit_reg:inst8|inst6
+From Clock     : uIR17
+To Clock       : uIR17
+Failed Paths   : 18
+
+Type           : Clock Hold: 'uIR19'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : register_group:Register_group|8bit_reg:inst7|inst6
+To             : 8bit_reg:inst8|inst6
+From Clock     : uIR19
+To Clock       : uIR19
+Failed Paths   : 4
+
+Type           : Clock Hold: 'uIR18'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : register_group:Register_group|8bit_reg:inst7|inst6
+To             : 8bit_reg:inst8|inst6
+From Clock     : uIR18
+To Clock       : uIR18
+Failed Paths   : 4
+
+Type           : Clock Hold: 'Start'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : register_group:Register_group|8bit_reg:inst7|inst6
+To             : 8bit_reg:inst8|inst6
+From Clock     : Start
+To Clock       : Start
+Failed Paths   : 4
+
+Type           : Clock Hold: 'CP_CON'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : register_group:Register_group|8bit_reg:inst7|inst6
+To             : 8bit_reg:inst8|inst6
+From Clock     : CP_CON
+To Clock       : CP_CON
+Failed Paths   : 4
+
+Type           : Clock Hold: 'uIR10'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : register_group:Register_group|8bit_reg:inst7|inst6
+To             : 8bit_reg:inst8|inst6
+From Clock     : uIR10
+To Clock       : uIR10
+Failed Paths   : 4
+
+Type           : Total number of failed paths
+Slack          : 
+Required Time  : 
+Actual Time    : 
+From           : 
+To             : 
+From Clock     : 
+To Clock       : 
+Failed Paths   : 38
+
+--------------------------------------------------------------------------------------
+

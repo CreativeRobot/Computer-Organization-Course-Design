@@ -1,0 +1,529 @@
+Version 8.1 Build 163 10/28/2008 SJ Web Edition
+11
+945
+OFF
+OFF
+OFF
+OFF
+ON
+ON
+ON
+FV_OFF
+Level2
+0
+0
+VRSM_ON
+VHSM_ON
+0
+-- Start Partition --
+-- End Partition --
+-- Start Library Paths --
+-- End Library Paths --
+-- Start VHDL Libraries --
+-- End VHDL Libraries --
+# entity
+Counter
+# storage
+db|IrDecode.(1).cnf
+db|IrDecode.(1).cnf
+# case_insensitive
+# source_file
+Counter.bdf
+6813f5a46d7ba5f1814d5971e5391e3
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# macro_sequence
+
+# end
+# entity
+mux_2
+# storage
+db|IrDecode.(2).cnf
+db|IrDecode.(2).cnf
+# case_insensitive
+# source_file
+mux_2.bdf
+3537ecc531bff628b52e9330989c5678
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+mux_2:inst31
+mux_2:inst32
+mux_2:inst33
+mux_2:inst34
+mux_2:inst36
+mux_2:inst30
+mux_2:inst29
+mux_2:inst35
+}
+# macro_sequence
+
+# end
+# entity
+Alu
+# storage
+db|IrDecode.(3).cnf
+db|IrDecode.(3).cnf
+# case_insensitive
+# source_file
+Alu.bdf
+44b5b6bcfe076ca6bd169a52efbd87
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+Alu:inst39
+}
+# macro_sequence
+
+# end
+# entity
+8Bit_Adder
+# storage
+db|IrDecode.(4).cnf
+db|IrDecode.(4).cnf
+# case_insensitive
+# source_file
+8Bit_Adder.bdf
+e769c5e4fae16e188a333415c63733
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+Alu:inst39|8Bit_Adder:inst
+}
+# macro_sequence
+
+# end
+# entity
+Alu_high
+# storage
+db|IrDecode.(5).cnf
+db|IrDecode.(5).cnf
+# case_insensitive
+# source_file
+Alu_high.bdf
+a5967ce8afbc44cf1196380ddc6e0a5
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+Alu:inst39|8Bit_Adder:inst|Alu_high:inst1
+}
+# macro_sequence
+
+# end
+# entity
+1Bit_Adder
+# storage
+db|IrDecode.(6).cnf
+db|IrDecode.(6).cnf
+# case_insensitive
+# source_file
+1Bit_Adder.bdf
+4ec6792feec7dbe76aeb815caf4998
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+Alu:inst39|8Bit_Adder:inst|Alu_high:inst1|1Bit_Adder:inst
+Alu:inst39|8Bit_Adder:inst|Alu_high:inst1|1Bit_Adder:inst5
+Alu:inst39|8Bit_Adder:inst|Alu_high:inst1|1Bit_Adder:inst6
+Alu:inst39|8Bit_Adder:inst|Alu_high:inst1|1Bit_Adder:inst7
+Alu:inst39|8Bit_Adder:inst|4Bit_Adder:inst|1Bit_Adder:inst
+Alu:inst39|8Bit_Adder:inst|4Bit_Adder:inst|1Bit_Adder:inst5
+Alu:inst39|8Bit_Adder:inst|4Bit_Adder:inst|1Bit_Adder:inst6
+Alu:inst39|8Bit_Adder:inst|4Bit_Adder:inst|1Bit_Adder:inst7
+}
+# macro_sequence
+
+# end
+# entity
+PositionChain
+# storage
+db|IrDecode.(7).cnf
+db|IrDecode.(7).cnf
+# case_insensitive
+# source_file
+PositionChain.bdf
+1a4b4e58a5871670adf6d4fb747aede
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+Alu:inst39|8Bit_Adder:inst|Alu_high:inst1|PositionChain:inst4
+Alu:inst39|8Bit_Adder:inst|4Bit_Adder:inst|PositionChain:inst4
+}
+# macro_sequence
+
+# end
+# entity
+4Bit_Adder
+# storage
+db|IrDecode.(8).cnf
+db|IrDecode.(8).cnf
+# case_insensitive
+# source_file
+4Bit_Adder.bdf
+4422587996e2b5d787ecd331913de6
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+Alu:inst39|8Bit_Adder:inst|4Bit_Adder:inst
+}
+# macro_sequence
+
+# end
+# entity
+Alu_B_Mux
+# storage
+db|IrDecode.(9).cnf
+db|IrDecode.(9).cnf
+# case_insensitive
+# source_file
+Alu_B_Mux.bdf
+b222a608c9fbb8a31b9782cbc4d69ca
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+Alu:inst39|Alu_B_Mux:inst1
+}
+# macro_sequence
+
+# end
+# entity
+multiplexer2_1
+# storage
+db|IrDecode.(10).cnf
+db|IrDecode.(10).cnf
+# case_insensitive
+# source_file
+multiplexer2_1.bdf
+2217a31ff93faf554d7520bb9f6ea42d
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+Alu:inst39|Alu_B_Mux:inst1|multiplexer2_1:inst
+Alu:inst39|multiplexer2_1:inst12
+}
+# macro_sequence
+
+# end
+# entity
+Not_Gate
+# storage
+db|IrDecode.(11).cnf
+db|IrDecode.(11).cnf
+# case_insensitive
+# source_file
+Not_Gate.bdf
+41973db8479d2845adbad9a09e82bdc9
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+Alu:inst39|Alu_B_Mux:inst1|Not_Gate:inst17
+Alu:inst39|Alu_B_Mux:inst1|Not_Gate:inst18
+Alu:inst39|Alu_B_Mux:inst1|Not_Gate:inst19
+Alu:inst39|Alu_B_Mux:inst1|Not_Gate:inst20
+Alu:inst39|Alu_B_Mux:inst1|Not_Gate:inst21
+Alu:inst39|Alu_B_Mux:inst1|Not_Gate:inst22
+Alu:inst39|Alu_B_Mux:inst1|Not_Gate:inst23
+Alu:inst39|Alu_B_Mux:inst1|Not_Gate:inst24
+}
+# macro_sequence
+
+# end
+# entity
+Alu_Or_Gate
+# storage
+db|IrDecode.(12).cnf
+db|IrDecode.(12).cnf
+# case_insensitive
+# source_file
+Alu_Or_Gate.bdf
+cf66b15591a2122f253f462766f42af
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+Alu_Or_Gate:inst9
+Rom_Ad_Decode1:inst6|Alu_Or_Gate:inst140
+Rom_Ad_Decode1:inst6|Alu_Or_Gate:inst139
+Rom_Ad_Decode1:inst6|Alu_Or_Gate:inst137
+Rom_Ad_Decode1:inst6|Alu_Or_Gate:inst136
+Rom_Ad_Decode1:inst6|Alu_Or_Gate:inst138
+Rom_Ad_Decode1:inst6|Alu_Or_Gate:inst135
+Rom_Ad_Decode1:inst6|Alu_Or_Gate:inst134
+Alu_Or_Gate:inst7
+Rom_Ad_Decode2:inst2|Alu_Or_Gate:inst55
+Rom_Ad_Decode2:inst2|Alu_Or_Gate:inst53
+Rom_Ad_Decode3:inst44|Alu_Or_Gate:inst44
+Rom_Ad_Decode3:inst44|Alu_Or_Gate:inst29
+Rom_Ad_Decode3:inst44|Alu_Or_Gate:inst28
+Alu:inst39|Alu_Or_Gate:inst14
+Alu:inst39|Alu_Or_Gate:inst13
+Alu:inst39|Alu_Or_Gate:inst4
+Alu:inst39|Alu_Or_Gate:inst15
+}
+# macro_sequence
+
+# end
+# entity
+Alu_And1_Gate
+# storage
+db|IrDecode.(13).cnf
+db|IrDecode.(13).cnf
+# case_insensitive
+# source_file
+Alu_And1_Gate.bdf
+7c27d8a27cb90d8169f8b4132f37ea9
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+Alu_And1_Gate:inst3
+Alu_And1_Gate:inst4
+Alu_And1_Gate:inst8
+Alu:inst39|Alu_And1_Gate:inst7
+Alu:inst39|Alu_And1_Gate:inst8
+Alu:inst39|Alu_And1_Gate:inst9
+Alu:inst39|Alu_And1_Gate:inst10
+}
+# macro_sequence
+
+# end
+# entity
+24Decoder
+# storage
+db|IrDecode.(14).cnf
+db|IrDecode.(14).cnf
+# case_insensitive
+# source_file
+24Decoder.bdf
+4434b77f83e401b378b8ba211518065
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+Alu:inst39|24Decoder:inst11
+}
+# macro_sequence
+
+# end
+# entity
+Alu_And_Gate
+# storage
+db|IrDecode.(15).cnf
+db|IrDecode.(15).cnf
+# case_insensitive
+# source_file
+Alu_And_Gate.bdf
+56418b63bbc34f6ddaa0956788ab5a
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+Alu:inst39|Alu_And_Gate:inst3
+}
+# macro_sequence
+
+# end
+# entity
+Alu_Xor_Gate
+# storage
+db|IrDecode.(16).cnf
+db|IrDecode.(16).cnf
+# case_insensitive
+# source_file
+Alu_Xor_Gate.bdf
+eb281bd85f674be787e15e1c3b45a17
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+Alu:inst39|Alu_Xor_Gate:inst5
+}
+# macro_sequence
+
+# end
+# entity
+Alu_Not_Gate
+# storage
+db|IrDecode.(17).cnf
+db|IrDecode.(17).cnf
+# case_insensitive
+# source_file
+Alu_Not_Gate.bdf
+10c877b5b35ccc9d29dc7ed3ec1d24
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+Alu:inst39|Alu_Not_Gate:inst6
+}
+# macro_sequence
+
+# end
+# entity
+8Bit_Decoder
+# storage
+db|IrDecode.(18).cnf
+db|IrDecode.(18).cnf
+# case_insensitive
+# source_file
+8Bit_Decoder.bdf
+8c4193a0468db33bdb91b1b1e83fd894
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+8Bit_Decoder:inst
+Rom_Ad_Decode2:inst2|8Bit_Decoder:inst
+}
+# macro_sequence
+
+# end
+# entity
+Rom_Ad_Decode1
+# storage
+db|IrDecode.(19).cnf
+db|IrDecode.(19).cnf
+# case_insensitive
+# source_file
+Rom_Ad_Decode1.bdf
+132481dae4e52b5512f7dfdc752ca85
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+Rom_Ad_Decode1:inst6
+}
+# macro_sequence
+
+# end
+# entity
+Rom_Ad_Decode2
+# storage
+db|IrDecode.(20).cnf
+db|IrDecode.(20).cnf
+# case_insensitive
+# source_file
+Rom_Ad_Decode2.bdf
+d376cdae18b0e6ea971d3d0f2c19d
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+Rom_Ad_Decode2:inst2
+}
+# macro_sequence
+
+# end
+# entity
+8_To_4
+# storage
+db|IrDecode.(21).cnf
+db|IrDecode.(21).cnf
+# case_insensitive
+# source_file
+8_To_4.bdf
+1e53679274a5a181b7734c64382b1da
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+8_To_4:inst16
+}
+# macro_sequence
+
+# end
+# entity
+Rom_Ad_Decode3
+# storage
+db|IrDecode.(22).cnf
+db|IrDecode.(22).cnf
+# case_insensitive
+# source_file
+Rom_Ad_Decode3.bdf
+a9bfe6ed9d6da384529d41c1d09f6123
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+Rom_Ad_Decode3:inst44
+}
+# macro_sequence
+
+# end
+# entity
+IrDecode
+# storage
+db|IrDecode.(0).cnf
+db|IrDecode.(0).cnf
+# case_insensitive
+# source_file
+IrDecode.bdf
+27636fef3bcd52cc8542d9a486a9c7ba
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+|
+}
+# macro_sequence
+
+# end
+# complete
+

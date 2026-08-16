@@ -1,0 +1,146 @@
+--------------------------------------------------------------------------------------
+Timing Analyzer Summary
+--------------------------------------------------------------------------------------
+
+Type           : Worst-case tsu
+Slack          : N/A
+Required Time  : None
+Actual Time    : 10.638 ns
+From           : uIR16
+To             : PSW:inst13|8wei_jicunqi:inst8|inst6
+From Clock     : --
+To Clock       : uIR7
+Failed Paths   : 0
+
+Type           : Worst-case tco
+Slack          : N/A
+Required Time  : None
+Actual Time    : 15.270 ns
+From           : 8wei_jicunqi:inst3|inst9
+To             : LA8
+From Clock     : cp
+To Clock       : --
+Failed Paths   : 0
+
+Type           : Worst-case tpd
+Slack          : N/A
+Required Time  : None
+Actual Time    : 12.638 ns
+From           : uIR5
+To             : LA12
+From Clock     : --
+To Clock       : --
+Failed Paths   : 0
+
+Type           : Worst-case th
+Slack          : N/A
+Required Time  : None
+Actual Time    : 0.824 ns
+From           : uIR6
+To             : 8wei_counter:inst9|2wei_counter:inst3|inst9
+From Clock     : --
+To Clock       : cp
+Failed Paths   : 0
+
+Type           : Clock Setup: 'HALT'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 131.35 MHz ( period = 7.613 ns )
+From           : mdr:inst|register_8e:inst12|inst5
+To             : PSW:inst13|8wei_jicunqi:inst8|inst6
+From Clock     : HALT
+To Clock       : HALT
+Failed Paths   : 0
+
+Type           : Clock Setup: 'cp_c'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 131.35 MHz ( period = 7.613 ns )
+From           : mdr:inst|register_8e:inst12|inst5
+To             : PSW:inst13|8wei_jicunqi:inst8|inst6
+From Clock     : cp_c
+To Clock       : cp_c
+Failed Paths   : 0
+
+Type           : Clock Setup: 'cp'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 131.35 MHz ( period = 7.613 ns )
+From           : mdr:inst|register_8e:inst12|inst5
+To             : PSW:inst13|8wei_jicunqi:inst8|inst6
+From Clock     : cp
+To Clock       : cp
+Failed Paths   : 0
+
+Type           : Clock Setup: 'uIR9'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 143.31 MHz ( period = 6.978 ns )
+From           : jicunqi_group:inst27|8wei_jicunqi:inst22|inst9
+To             : 8wei_jicunqi:inst3|inst
+From Clock     : uIR9
+To Clock       : uIR9
+Failed Paths   : 0
+
+Type           : Clock Setup: 'uIR10'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 145.96 MHz ( period = 6.851 ns )
+From           : jicunqi_group:inst27|8wei_jicunqi:inst22|inst9
+To             : 8wei_jicunqi:inst3|inst
+From Clock     : uIR10
+To Clock       : uIR10
+Failed Paths   : 0
+
+Type           : Clock Setup: 'uIR11'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 149.52 MHz ( period = 6.688 ns )
+From           : jicunqi_group:inst27|8wei_jicunqi:inst22|inst9
+To             : 8wei_jicunqi:inst3|inst
+From Clock     : uIR11
+To Clock       : uIR11
+Failed Paths   : 0
+
+Type           : Clock Hold: 'cp'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : 8wei_jicunqi:inst10|inst3
+To             : 8wei_counter:inst14|2wei_counter:inst3|inst9
+From Clock     : cp
+To Clock       : cp
+Failed Paths   : 3
+
+Type           : Clock Hold: 'cp_c'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : 8wei_jicunqi:inst10|inst3
+To             : 8wei_counter:inst14|2wei_counter:inst3|inst9
+From Clock     : cp_c
+To Clock       : cp_c
+Failed Paths   : 3
+
+Type           : Clock Hold: 'HALT'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : 8wei_jicunqi:inst10|inst3
+To             : 8wei_counter:inst14|2wei_counter:inst3|inst9
+From Clock     : HALT
+To Clock       : HALT
+Failed Paths   : 3
+
+Type           : Total number of failed paths
+Slack          : 
+Required Time  : 
+Actual Time    : 
+From           : 
+To             : 
+From Clock     : 
+To Clock       : 
+Failed Paths   : 9
+
+--------------------------------------------------------------------------------------
+

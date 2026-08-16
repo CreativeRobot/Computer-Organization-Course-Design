@@ -1,0 +1,1371 @@
+TimeQuest Timing Analyzer report for fullplus
+Wed Apr 08 19:46:13 2026
+Quartus II 64-Bit Version 13.0.0 Build 156 04/24/2013 SJ Full Version
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. TimeQuest Timing Analyzer Summary
+  3. Parallel Compilation
+  4. Clocks
+  5. Slow Model Fmax Summary
+  6. Slow Model Setup Summary
+  7. Slow Model Hold Summary
+  8. Slow Model Recovery Summary
+  9. Slow Model Removal Summary
+ 10. Slow Model Minimum Pulse Width Summary
+ 11. Slow Model Setup: 'CLK'
+ 12. Slow Model Hold: 'CLK'
+ 13. Slow Model Minimum Pulse Width: 'CLK'
+ 14. Clock to Output Times
+ 15. Minimum Clock to Output Times
+ 16. Fast Model Setup Summary
+ 17. Fast Model Hold Summary
+ 18. Fast Model Recovery Summary
+ 19. Fast Model Removal Summary
+ 20. Fast Model Minimum Pulse Width Summary
+ 21. Fast Model Setup: 'CLK'
+ 22. Fast Model Hold: 'CLK'
+ 23. Fast Model Minimum Pulse Width: 'CLK'
+ 24. Clock to Output Times
+ 25. Minimum Clock to Output Times
+ 26. Multicorner Timing Analysis Summary
+ 27. Clock to Output Times
+ 28. Minimum Clock to Output Times
+ 29. Setup Transfers
+ 30. Hold Transfers
+ 31. Report TCCS
+ 32. Report RSKM
+ 33. Unconstrained Paths
+ 34. TimeQuest Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++--------------------------------------------------------------------------+
+; TimeQuest Timing Analyzer Summary                                        ;
++--------------------+-----------------------------------------------------+
+; Quartus II Version ; Version 13.0.0 Build 156 04/24/2013 SJ Full Version ;
+; Revision Name      ; fullplus                                            ;
+; Device Family      ; Cyclone II                                          ;
+; Device Name        ; EP2C8Q208C8                                         ;
+; Timing Models      ; Final                                               ;
+; Delay Model        ; Combined                                            ;
+; Rise/Fall Delays   ; Unavailable                                         ;
++--------------------+-----------------------------------------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 28          ;
+; Maximum allowed            ; 16          ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 1           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processors 2-28        ;   0.0%      ;
++----------------------------+-------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clocks                                                                                                                                                                          ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+; Clock Name ; Type ; Period ; Frequency  ; Rise  ; Fall  ; Duty Cycle ; Divide by ; Multiply by ; Phase ; Offset ; Edge List ; Edge Shift ; Inverted ; Master ; Source ; Targets ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+; CLK        ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { CLK } ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+
+
++-------------------------------------------------+
+; Slow Model Fmax Summary                         ;
++-----------+-----------------+------------+------+
+; Fmax      ; Restricted Fmax ; Clock Name ; Note ;
++-----------+-----------------+------------+------+
+; 35.03 MHz ; 35.03 MHz       ; CLK        ;      ;
++-----------+-----------------+------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
++---------------------------------+
+; Slow Model Setup Summary        ;
++-------+---------+---------------+
+; Clock ; Slack   ; End Point TNS ;
++-------+---------+---------------+
+; CLK   ; -13.772 ; -414.380      ;
++-------+---------+---------------+
+
+
++-------------------------------+
+; Slow Model Hold Summary       ;
++-------+-------+---------------+
+; Clock ; Slack ; End Point TNS ;
++-------+-------+---------------+
+; CLK   ; 0.499 ; 0.000         ;
++-------+-------+---------------+
+
+
+-------------------------------
+; Slow Model Recovery Summary ;
+-------------------------------
+No paths to report.
+
+
+------------------------------
+; Slow Model Removal Summary ;
+------------------------------
+No paths to report.
+
+
++----------------------------------------+
+; Slow Model Minimum Pulse Width Summary ;
++-------+--------+-----------------------+
+; Clock ; Slack  ; End Point TNS         ;
++-------+--------+-----------------------+
+; CLK   ; -2.277 ; -134.165              ;
++-------+--------+-----------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Slow Model Setup: 'CLK'                                                                                                                                                                                                                ;
++---------+---------------------------------------------------------------------------------------------------------------+----------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack   ; From Node                                                                                                     ; To Node                                ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++---------+---------------------------------------------------------------------------------------------------------------+----------------------------------------+--------------+-------------+--------------+------------+------------+
+; -13.772 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg0 ; regsiter_en:inst5|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.103     ; 14.209     ;
+; -13.772 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg1 ; regsiter_en:inst5|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.103     ; 14.209     ;
+; -13.772 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg2 ; regsiter_en:inst5|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.103     ; 14.209     ;
+; -13.772 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg3 ; regsiter_en:inst5|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.103     ; 14.209     ;
+; -13.772 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg4 ; regsiter_en:inst5|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.103     ; 14.209     ;
+; -13.772 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg5 ; regsiter_en:inst5|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.103     ; 14.209     ;
+; -13.772 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg6 ; regsiter_en:inst5|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.103     ; 14.209     ;
+; -13.772 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg7 ; regsiter_en:inst5|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.103     ; 14.209     ;
+; -13.602 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg0 ; regsiter_en:inst4|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 14.042     ;
+; -13.602 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg1 ; regsiter_en:inst4|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 14.042     ;
+; -13.602 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg2 ; regsiter_en:inst4|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 14.042     ;
+; -13.602 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg3 ; regsiter_en:inst4|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 14.042     ;
+; -13.602 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg4 ; regsiter_en:inst4|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 14.042     ;
+; -13.602 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg5 ; regsiter_en:inst4|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 14.042     ;
+; -13.602 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg6 ; regsiter_en:inst4|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 14.042     ;
+; -13.602 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg7 ; regsiter_en:inst4|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 14.042     ;
+; -13.600 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg0 ; regsiter_en:inst6|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 14.040     ;
+; -13.600 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg1 ; regsiter_en:inst6|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 14.040     ;
+; -13.600 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg2 ; regsiter_en:inst6|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 14.040     ;
+; -13.600 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg3 ; regsiter_en:inst6|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 14.040     ;
+; -13.600 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg4 ; regsiter_en:inst6|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 14.040     ;
+; -13.600 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg5 ; regsiter_en:inst6|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 14.040     ;
+; -13.600 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg6 ; regsiter_en:inst6|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 14.040     ;
+; -13.600 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg7 ; regsiter_en:inst6|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 14.040     ;
+; -13.303 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg0 ; regsiter_en:inst3|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.099     ; 13.744     ;
+; -13.303 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg0 ; regsiter_en:inst5|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.099     ; 13.744     ;
+; -13.303 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg1 ; regsiter_en:inst3|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.099     ; 13.744     ;
+; -13.303 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg2 ; regsiter_en:inst3|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.099     ; 13.744     ;
+; -13.303 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg3 ; regsiter_en:inst3|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.099     ; 13.744     ;
+; -13.303 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg4 ; regsiter_en:inst3|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.099     ; 13.744     ;
+; -13.303 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg5 ; regsiter_en:inst3|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.099     ; 13.744     ;
+; -13.303 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg6 ; regsiter_en:inst3|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.099     ; 13.744     ;
+; -13.303 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg7 ; regsiter_en:inst3|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.099     ; 13.744     ;
+; -13.303 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg1 ; regsiter_en:inst5|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.099     ; 13.744     ;
+; -13.303 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg2 ; regsiter_en:inst5|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.099     ; 13.744     ;
+; -13.303 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg3 ; regsiter_en:inst5|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.099     ; 13.744     ;
+; -13.303 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg4 ; regsiter_en:inst5|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.099     ; 13.744     ;
+; -13.303 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg5 ; regsiter_en:inst5|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.099     ; 13.744     ;
+; -13.303 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg6 ; regsiter_en:inst5|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.099     ; 13.744     ;
+; -13.303 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg7 ; regsiter_en:inst5|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.099     ; 13.744     ;
+; -13.154 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg0 ; regsiter_en:inst4|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 13.594     ;
+; -13.154 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg1 ; regsiter_en:inst4|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 13.594     ;
+; -13.154 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg2 ; regsiter_en:inst4|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 13.594     ;
+; -13.154 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg3 ; regsiter_en:inst4|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 13.594     ;
+; -13.154 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg4 ; regsiter_en:inst4|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 13.594     ;
+; -13.154 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg5 ; regsiter_en:inst4|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 13.594     ;
+; -13.154 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg6 ; regsiter_en:inst4|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 13.594     ;
+; -13.154 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg7 ; regsiter_en:inst4|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 13.594     ;
+; -12.989 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg0 ; regsiter_en:inst4|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 13.429     ;
+; -12.989 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg1 ; regsiter_en:inst4|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 13.429     ;
+; -12.989 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg2 ; regsiter_en:inst4|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 13.429     ;
+; -12.989 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg3 ; regsiter_en:inst4|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 13.429     ;
+; -12.989 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg4 ; regsiter_en:inst4|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 13.429     ;
+; -12.989 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg5 ; regsiter_en:inst4|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 13.429     ;
+; -12.989 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg6 ; regsiter_en:inst4|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 13.429     ;
+; -12.989 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg7 ; regsiter_en:inst4|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 13.429     ;
+; -12.988 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg0 ; regsiter_en:inst6|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 13.428     ;
+; -12.988 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg1 ; regsiter_en:inst6|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 13.428     ;
+; -12.988 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg2 ; regsiter_en:inst6|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 13.428     ;
+; -12.988 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg3 ; regsiter_en:inst6|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 13.428     ;
+; -12.988 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg4 ; regsiter_en:inst6|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 13.428     ;
+; -12.988 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg5 ; regsiter_en:inst6|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 13.428     ;
+; -12.988 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg6 ; regsiter_en:inst6|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 13.428     ;
+; -12.988 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg7 ; regsiter_en:inst6|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 13.428     ;
+; -12.835 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg0 ; regsiter_en:inst5|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.101     ; 13.274     ;
+; -12.835 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg1 ; regsiter_en:inst5|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.101     ; 13.274     ;
+; -12.835 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg2 ; regsiter_en:inst5|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.101     ; 13.274     ;
+; -12.835 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg3 ; regsiter_en:inst5|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.101     ; 13.274     ;
+; -12.835 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg4 ; regsiter_en:inst5|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.101     ; 13.274     ;
+; -12.835 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg5 ; regsiter_en:inst5|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.101     ; 13.274     ;
+; -12.835 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg6 ; regsiter_en:inst5|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.101     ; 13.274     ;
+; -12.835 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg7 ; regsiter_en:inst5|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.101     ; 13.274     ;
+; -12.649 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg0 ; regsiter_en:inst5|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.103     ; 13.086     ;
+; -12.649 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg1 ; regsiter_en:inst5|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.103     ; 13.086     ;
+; -12.649 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg2 ; regsiter_en:inst5|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.103     ; 13.086     ;
+; -12.649 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg3 ; regsiter_en:inst5|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.103     ; 13.086     ;
+; -12.649 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg4 ; regsiter_en:inst5|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.103     ; 13.086     ;
+; -12.649 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg5 ; regsiter_en:inst5|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.103     ; 13.086     ;
+; -12.649 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg6 ; regsiter_en:inst5|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.103     ; 13.086     ;
+; -12.649 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg7 ; regsiter_en:inst5|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.103     ; 13.086     ;
+; -12.548 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg0 ; regsiter_en:inst3|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.101     ; 12.987     ;
+; -12.548 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg1 ; regsiter_en:inst3|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.101     ; 12.987     ;
+; -12.548 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg2 ; regsiter_en:inst3|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.101     ; 12.987     ;
+; -12.548 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg3 ; regsiter_en:inst3|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.101     ; 12.987     ;
+; -12.548 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg4 ; regsiter_en:inst3|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.101     ; 12.987     ;
+; -12.548 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg5 ; regsiter_en:inst3|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.101     ; 12.987     ;
+; -12.548 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg6 ; regsiter_en:inst3|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.101     ; 12.987     ;
+; -12.548 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg7 ; regsiter_en:inst3|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.101     ; 12.987     ;
+; -12.480 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg0 ; regsiter_en:inst3|lpm_ff:inst4|dffs[3] ; CLK          ; CLK         ; 0.500        ; -0.092     ; 12.928     ;
+; -12.480 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg1 ; regsiter_en:inst3|lpm_ff:inst4|dffs[3] ; CLK          ; CLK         ; 0.500        ; -0.092     ; 12.928     ;
+; -12.480 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg2 ; regsiter_en:inst3|lpm_ff:inst4|dffs[3] ; CLK          ; CLK         ; 0.500        ; -0.092     ; 12.928     ;
+; -12.480 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg3 ; regsiter_en:inst3|lpm_ff:inst4|dffs[3] ; CLK          ; CLK         ; 0.500        ; -0.092     ; 12.928     ;
+; -12.480 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg4 ; regsiter_en:inst3|lpm_ff:inst4|dffs[3] ; CLK          ; CLK         ; 0.500        ; -0.092     ; 12.928     ;
+; -12.480 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg5 ; regsiter_en:inst3|lpm_ff:inst4|dffs[3] ; CLK          ; CLK         ; 0.500        ; -0.092     ; 12.928     ;
+; -12.480 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg6 ; regsiter_en:inst3|lpm_ff:inst4|dffs[3] ; CLK          ; CLK         ; 0.500        ; -0.092     ; 12.928     ;
+; -12.480 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg7 ; regsiter_en:inst3|lpm_ff:inst4|dffs[3] ; CLK          ; CLK         ; 0.500        ; -0.092     ; 12.928     ;
+; -12.479 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg0 ; regsiter_en:inst4|lpm_ff:inst4|dffs[3] ; CLK          ; CLK         ; 0.500        ; -0.092     ; 12.927     ;
+; -12.479 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg0 ; regsiter_en:inst4|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.100     ; 12.919     ;
+; -12.479 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg1 ; regsiter_en:inst4|lpm_ff:inst4|dffs[3] ; CLK          ; CLK         ; 0.500        ; -0.092     ; 12.927     ;
+; -12.479 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg2 ; regsiter_en:inst4|lpm_ff:inst4|dffs[3] ; CLK          ; CLK         ; 0.500        ; -0.092     ; 12.927     ;
++---------+---------------------------------------------------------------------------------------------------------------+----------------------------------------+--------------+-------------+--------------+------------+------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Slow Model Hold: 'CLK'                                                                                                                                                                                                                                           ;
++-------+--------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                                                          ; To Node                                                                                                       ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+--------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; 0.499 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[0] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[0]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.805      ;
+; 0.499 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[1] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[1]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.805      ;
+; 0.499 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[2] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[2]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.805      ;
+; 0.499 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[3] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[3]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.805      ;
+; 0.499 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[4] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[4]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.805      ;
+; 0.499 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[5] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[5]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.805      ;
+; 0.499 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[6] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[6]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.805      ;
+; 0.499 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[7] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[7]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.805      ;
+; 0.781 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[4] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[5]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 1.087      ;
+; 0.785 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[4] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[6]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 1.091      ;
+; 0.787 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[0] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[2]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 1.093      ;
+; 0.792 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[0] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[1]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 1.098      ;
+; 0.792 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[0] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[3]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 1.098      ;
+; 1.184 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[1] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[3]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 1.490      ;
+; 1.189 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[1] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[2]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 1.495      ;
+; 1.231 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[5] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[6]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 1.537      ;
+; 1.364 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[4] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[7]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 1.670      ;
+; 1.377 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[0] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[4]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 1.683      ;
+; 1.513 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[6] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[7]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 1.819      ;
+; 1.516 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[3] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[4]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 1.822      ;
+; 1.517 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[3] ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg3 ; CLK          ; CLK         ; -0.500       ; 0.096      ; 1.380      ;
+; 1.517 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[1] ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg1 ; CLK          ; CLK         ; -0.500       ; 0.096      ; 1.380      ;
+; 1.518 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[5] ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg5 ; CLK          ; CLK         ; -0.500       ; 0.096      ; 1.381      ;
+; 1.525 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[6] ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg6 ; CLK          ; CLK         ; -0.500       ; 0.096      ; 1.388      ;
+; 1.529 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[7] ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg7 ; CLK          ; CLK         ; -0.500       ; 0.096      ; 1.392      ;
+; 1.537 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[4] ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg4 ; CLK          ; CLK         ; -0.500       ; 0.096      ; 1.400      ;
+; 1.538 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[2] ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg2 ; CLK          ; CLK         ; -0.500       ; 0.096      ; 1.401      ;
+; 1.542 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[2] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[3]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 1.848      ;
+; 1.744 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[1] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[4]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 2.050      ;
+; 1.773 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[5] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[7]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 2.079      ;
+; 1.803 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[0] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[5]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 2.109      ;
+; 1.804 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[0] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[6]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 2.110      ;
+; 1.911 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[0] ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg0 ; CLK          ; CLK         ; -0.500       ; 0.096      ; 1.774      ;
+; 1.924 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[4] ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg4 ; CLK          ; CLK         ; -0.500       ; 0.096      ; 1.787      ;
+; 1.924 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[3] ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg3 ; CLK          ; CLK         ; -0.500       ; 0.096      ; 1.787      ;
+; 1.925 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[7] ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg7 ; CLK          ; CLK         ; -0.500       ; 0.096      ; 1.788      ;
+; 1.938 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[2] ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg2 ; CLK          ; CLK         ; -0.500       ; 0.096      ; 1.801      ;
+; 1.941 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[1] ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg1 ; CLK          ; CLK         ; -0.500       ; 0.096      ; 1.804      ;
+; 1.942 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[3] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[5]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 2.248      ;
+; 1.943 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[3] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[6]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 2.249      ;
+; 1.946 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[5] ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg5 ; CLK          ; CLK         ; -0.500       ; 0.096      ; 1.809      ;
+; 2.094 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[2] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[4]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 2.400      ;
+; 2.170 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[1] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[5]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 2.476      ;
+; 2.171 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[1] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[6]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 2.477      ;
+; 2.313 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[0] ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg0 ; CLK          ; CLK         ; -0.500       ; 0.096      ; 2.176      ;
+; 2.348 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[0] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[7]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 2.654      ;
+; 2.400 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[6] ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg6 ; CLK          ; CLK         ; -0.500       ; 0.096      ; 2.263      ;
+; 2.422 ; regsiter_en:inst5|lpm_ff:inst4|dffs[2]                             ; regsiter_en:inst6|lpm_ff:inst4|dffs[2]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.000      ; 2.728      ;
+; 2.487 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[3] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[7]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 2.793      ;
+; 2.520 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[2] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[5]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 2.826      ;
+; 2.521 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[2] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[6]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 2.827      ;
+; 2.715 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[1] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[7]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 3.021      ;
+; 2.729 ; regsiter_en:inst6|lpm_ff:inst4|dffs[3]                             ; regsiter_en:inst5|lpm_ff:inst4|dffs[3]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.000      ; 3.035      ;
+; 3.030 ; regsiter_en:inst4|lpm_ff:inst4|dffs[4]                             ; regsiter_en:inst5|lpm_ff:inst4|dffs[4]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.001      ; 3.337      ;
+; 3.065 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[2] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[7]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 3.371      ;
+; 3.101 ; regsiter_en:inst5|lpm_ff:inst4|dffs[5]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[5]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.000      ; 3.407      ;
+; 3.132 ; regsiter_en:inst4|lpm_ff:inst4|dffs[0]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[0]                                                                        ; CLK          ; CLK         ; 0.000        ; -0.002     ; 3.436      ;
+; 3.151 ; regsiter_en:inst5|lpm_ff:inst4|dffs[2]                             ; regsiter_en:inst5|lpm_ff:inst4|dffs[2]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.000      ; 3.457      ;
+; 3.233 ; regsiter_en:inst5|lpm_ff:inst4|dffs[2]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[2]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.001      ; 3.540      ;
+; 3.234 ; regsiter_en:inst5|lpm_ff:inst4|dffs[2]                             ; regsiter_en:inst4|lpm_ff:inst4|dffs[2]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.001      ; 3.541      ;
+; 3.337 ; regsiter_en:inst6|lpm_ff:inst4|dffs[2]                             ; regsiter_en:inst6|lpm_ff:inst4|dffs[2]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.000      ; 3.643      ;
+; 3.459 ; regsiter_en:inst6|lpm_ff:inst4|dffs[3]                             ; regsiter_en:inst6|lpm_ff:inst4|dffs[3]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.000      ; 3.765      ;
+; 3.461 ; regsiter_en:inst6|lpm_ff:inst4|dffs[0]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[0]                                                                        ; CLK          ; CLK         ; 0.000        ; -0.009     ; 3.758      ;
+; 3.533 ; regsiter_en:inst6|lpm_ff:inst4|dffs[4]                             ; regsiter_en:inst5|lpm_ff:inst4|dffs[4]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.000      ; 3.839      ;
+; 3.544 ; regsiter_en:inst3|lpm_ff:inst4|dffs[2]                             ; regsiter_en:inst6|lpm_ff:inst4|dffs[2]                                                                        ; CLK          ; CLK         ; 0.000        ; -0.001     ; 3.849      ;
+; 3.570 ; regsiter_en:inst5|lpm_ff:inst4|dffs[2]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[1]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.001      ; 3.877      ;
+; 3.604 ; regsiter_en:inst3|lpm_ff:inst4|dffs[4]                             ; regsiter_en:inst5|lpm_ff:inst4|dffs[4]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.001      ; 3.911      ;
+; 3.650 ; regsiter_en:inst3|lpm_ff:inst4|dffs[5]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[5]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.000      ; 3.956      ;
+; 3.676 ; regsiter_en:inst6|lpm_ff:inst4|dffs[4]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[5]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.000      ; 3.982      ;
+; 3.704 ; regsiter_en:inst4|lpm_ff:inst4|dffs[0]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[1]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.008      ; 4.018      ;
+; 3.713 ; regsiter_en:inst4|lpm_ff:inst4|dffs[5]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[5]                                                                        ; CLK          ; CLK         ; 0.000        ; -0.001     ; 4.018      ;
+; 3.759 ; regsiter_en:inst4|lpm_ff:inst4|dffs[4]                             ; regsiter_en:inst6|lpm_ff:inst4|dffs[4]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.001      ; 4.066      ;
+; 3.805 ; regsiter_en:inst5|lpm_ff:inst4|dffs[5]                             ; regsiter_en:inst6|lpm_ff:inst4|dffs[6]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.001      ; 4.112      ;
+; 3.822 ; regsiter_en:inst6|lpm_ff:inst4|dffs[3]                             ; regsiter_en:inst5|lpm_ff:inst4|dffs[4]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.000      ; 4.128      ;
+; 3.835 ; regsiter_en:inst5|lpm_ff:inst4|dffs[5]                             ; regsiter_en:inst5|lpm_ff:inst4|dffs[5]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.000      ; 4.141      ;
+; 3.936 ; regsiter_en:inst5|lpm_ff:inst4|dffs[5]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[7]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.000      ; 4.242      ;
+; 3.938 ; regsiter_en:inst4|lpm_ff:inst4|dffs[2]                             ; regsiter_en:inst6|lpm_ff:inst4|dffs[2]                                                                        ; CLK          ; CLK         ; 0.000        ; -0.001     ; 4.243      ;
+; 3.988 ; regsiter_en:inst5|lpm_ff:inst4|dffs[5]                             ; regsiter_en:inst6|lpm_ff:inst4|dffs[5]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.001      ; 4.295      ;
+; 3.989 ; regsiter_en:inst5|lpm_ff:inst4|dffs[5]                             ; regsiter_en:inst4|lpm_ff:inst4|dffs[5]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.001      ; 4.296      ;
+; 3.992 ; regsiter_en:inst6|lpm_ff:inst4|dffs[4]                             ; regsiter_en:inst6|lpm_ff:inst4|dffs[6]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.001      ; 4.299      ;
+; 4.009 ; regsiter_en:inst4|lpm_ff:inst4|dffs[7]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[7]                                                                        ; CLK          ; CLK         ; 0.000        ; -0.001     ; 4.314      ;
+; 4.024 ; regsiter_en:inst5|lpm_ff:inst4|dffs[0]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[0]                                                                        ; CLK          ; CLK         ; 0.000        ; -0.009     ; 4.321      ;
+; 4.066 ; regsiter_en:inst6|lpm_ff:inst4|dffs[2]                             ; regsiter_en:inst5|lpm_ff:inst4|dffs[2]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.000      ; 4.372      ;
+; 4.071 ; regsiter_en:inst6|lpm_ff:inst4|dffs[7]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[7]                                                                        ; CLK          ; CLK         ; 0.000        ; -0.001     ; 4.376      ;
+; 4.093 ; regsiter_en:inst4|lpm_ff:inst4|dffs[4]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[4]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.000      ; 4.399      ;
+; 4.094 ; regsiter_en:inst4|lpm_ff:inst4|dffs[4]                             ; regsiter_en:inst4|lpm_ff:inst4|dffs[4]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.000      ; 4.400      ;
+; 4.123 ; regsiter_en:inst6|lpm_ff:inst4|dffs[4]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[7]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.000      ; 4.429      ;
+; 4.139 ; regsiter_en:inst5|lpm_ff:inst4|dffs[2]                             ; regsiter_en:inst5|lpm_ff:inst4|dffs[3]                                                                        ; CLK          ; CLK         ; 0.000        ; -0.008     ; 4.437      ;
+; 4.148 ; regsiter_en:inst6|lpm_ff:inst4|dffs[2]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[2]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.001      ; 4.455      ;
+; 4.149 ; regsiter_en:inst6|lpm_ff:inst4|dffs[2]                             ; regsiter_en:inst4|lpm_ff:inst4|dffs[2]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.001      ; 4.456      ;
+; 4.158 ; regsiter_en:inst5|lpm_ff:inst4|dffs[3]                             ; regsiter_en:inst5|lpm_ff:inst4|dffs[3]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.000      ; 4.464      ;
+; 4.262 ; regsiter_en:inst6|lpm_ff:inst4|dffs[4]                             ; regsiter_en:inst6|lpm_ff:inst4|dffs[4]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.000      ; 4.568      ;
+; 4.273 ; regsiter_en:inst3|lpm_ff:inst4|dffs[2]                             ; regsiter_en:inst5|lpm_ff:inst4|dffs[2]                                                                        ; CLK          ; CLK         ; 0.000        ; -0.001     ; 4.578      ;
+; 4.294 ; regsiter_en:inst5|lpm_ff:inst4|dffs[2]                             ; regsiter_en:inst4|lpm_ff:inst4|dffs[1]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.001      ; 4.601      ;
+; 4.304 ; regsiter_en:inst4|lpm_ff:inst4|dffs[4]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[5]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.001      ; 4.611      ;
+; 4.313 ; regsiter_en:inst6|lpm_ff:inst4|dffs[0]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[1]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.001      ; 4.620      ;
+; 4.333 ; regsiter_en:inst3|lpm_ff:inst4|dffs[4]                             ; regsiter_en:inst6|lpm_ff:inst4|dffs[4]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.001      ; 4.640      ;
+; 4.347 ; regsiter_en:inst6|lpm_ff:inst4|dffs[5]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[5]                                                                        ; CLK          ; CLK         ; 0.000        ; -0.001     ; 4.652      ;
+; 4.355 ; regsiter_en:inst3|lpm_ff:inst4|dffs[2]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[2]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.000      ; 4.661      ;
+; 4.356 ; regsiter_en:inst3|lpm_ff:inst4|dffs[2]                             ; regsiter_en:inst4|lpm_ff:inst4|dffs[2]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.000      ; 4.662      ;
++-------+--------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Slow Model Minimum Pulse Width: 'CLK'                                                                                                                                                          ;
++--------+--------------+----------------+------------------+-------+------------+---------------------------------------------------------------------------------------------------------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock ; Clock Edge ; Target                                                                                                        ;
++--------+--------------+----------------+------------------+-------+------------+---------------------------------------------------------------------------------------------------------------+
+; -2.277 ; 0.500        ; 2.777          ; High Pulse Width ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg0 ;
+; -2.277 ; 0.500        ; 2.777          ; Low Pulse Width  ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg0 ;
+; -2.277 ; 0.500        ; 2.777          ; High Pulse Width ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg1 ;
+; -2.277 ; 0.500        ; 2.777          ; Low Pulse Width  ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg1 ;
+; -2.277 ; 0.500        ; 2.777          ; High Pulse Width ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg2 ;
+; -2.277 ; 0.500        ; 2.777          ; Low Pulse Width  ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg2 ;
+; -2.277 ; 0.500        ; 2.777          ; High Pulse Width ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg3 ;
+; -2.277 ; 0.500        ; 2.777          ; Low Pulse Width  ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg3 ;
+; -2.277 ; 0.500        ; 2.777          ; High Pulse Width ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg4 ;
+; -2.277 ; 0.500        ; 2.777          ; Low Pulse Width  ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg4 ;
+; -2.277 ; 0.500        ; 2.777          ; High Pulse Width ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg5 ;
+; -2.277 ; 0.500        ; 2.777          ; Low Pulse Width  ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg5 ;
+; -2.277 ; 0.500        ; 2.777          ; High Pulse Width ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg6 ;
+; -2.277 ; 0.500        ; 2.777          ; Low Pulse Width  ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg6 ;
+; -2.277 ; 0.500        ; 2.777          ; High Pulse Width ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg7 ;
+; -2.277 ; 0.500        ; 2.777          ; Low Pulse Width  ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg7 ;
+; -2.277 ; 0.500        ; 2.777          ; High Pulse Width ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg0 ;
+; -2.277 ; 0.500        ; 2.777          ; Low Pulse Width  ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg0 ;
+; -2.277 ; 0.500        ; 2.777          ; High Pulse Width ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg1 ;
+; -2.277 ; 0.500        ; 2.777          ; Low Pulse Width  ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg1 ;
+; -2.277 ; 0.500        ; 2.777          ; High Pulse Width ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg2 ;
+; -2.277 ; 0.500        ; 2.777          ; Low Pulse Width  ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg2 ;
+; -2.277 ; 0.500        ; 2.777          ; High Pulse Width ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg3 ;
+; -2.277 ; 0.500        ; 2.777          ; Low Pulse Width  ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg3 ;
+; -2.277 ; 0.500        ; 2.777          ; High Pulse Width ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg4 ;
+; -2.277 ; 0.500        ; 2.777          ; Low Pulse Width  ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg4 ;
+; -2.277 ; 0.500        ; 2.777          ; High Pulse Width ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg5 ;
+; -2.277 ; 0.500        ; 2.777          ; Low Pulse Width  ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg5 ;
+; -2.277 ; 0.500        ; 2.777          ; High Pulse Width ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg6 ;
+; -2.277 ; 0.500        ; 2.777          ; Low Pulse Width  ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg6 ;
+; -2.277 ; 0.500        ; 2.777          ; High Pulse Width ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg7 ;
+; -2.277 ; 0.500        ; 2.777          ; Low Pulse Width  ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg7 ;
+; -1.941 ; 1.000        ; 2.941          ; Port Rate        ; CLK   ; Rise       ; CLK                                                                                                           ;
+; -0.742 ; 0.500        ; 1.242          ; High Pulse Width ; CLK   ; Fall       ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[0]                                            ;
+; -0.742 ; 0.500        ; 1.242          ; Low Pulse Width  ; CLK   ; Fall       ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[0]                                            ;
+; -0.742 ; 0.500        ; 1.242          ; High Pulse Width ; CLK   ; Fall       ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[1]                                            ;
+; -0.742 ; 0.500        ; 1.242          ; Low Pulse Width  ; CLK   ; Fall       ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[1]                                            ;
+; -0.742 ; 0.500        ; 1.242          ; High Pulse Width ; CLK   ; Fall       ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[2]                                            ;
+; -0.742 ; 0.500        ; 1.242          ; Low Pulse Width  ; CLK   ; Fall       ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[2]                                            ;
+; -0.742 ; 0.500        ; 1.242          ; High Pulse Width ; CLK   ; Fall       ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[3]                                            ;
+; -0.742 ; 0.500        ; 1.242          ; Low Pulse Width  ; CLK   ; Fall       ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[3]                                            ;
+; -0.742 ; 0.500        ; 1.242          ; High Pulse Width ; CLK   ; Fall       ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[4]                                            ;
+; -0.742 ; 0.500        ; 1.242          ; Low Pulse Width  ; CLK   ; Fall       ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[4]                                            ;
+; -0.742 ; 0.500        ; 1.242          ; High Pulse Width ; CLK   ; Fall       ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[5]                                            ;
+; -0.742 ; 0.500        ; 1.242          ; Low Pulse Width  ; CLK   ; Fall       ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[5]                                            ;
+; -0.742 ; 0.500        ; 1.242          ; High Pulse Width ; CLK   ; Fall       ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[6]                                            ;
+; -0.742 ; 0.500        ; 1.242          ; Low Pulse Width  ; CLK   ; Fall       ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[6]                                            ;
+; -0.742 ; 0.500        ; 1.242          ; High Pulse Width ; CLK   ; Fall       ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[7]                                            ;
+; -0.742 ; 0.500        ; 1.242          ; Low Pulse Width  ; CLK   ; Fall       ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[7]                                            ;
+; -0.742 ; 0.500        ; 1.242          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst3|lpm_ff:inst4|dffs[0]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst3|lpm_ff:inst4|dffs[0]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst3|lpm_ff:inst4|dffs[1]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst3|lpm_ff:inst4|dffs[1]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst3|lpm_ff:inst4|dffs[2]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst3|lpm_ff:inst4|dffs[2]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst3|lpm_ff:inst4|dffs[3]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst3|lpm_ff:inst4|dffs[3]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst3|lpm_ff:inst4|dffs[4]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst3|lpm_ff:inst4|dffs[4]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst3|lpm_ff:inst4|dffs[5]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst3|lpm_ff:inst4|dffs[5]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst3|lpm_ff:inst4|dffs[6]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst3|lpm_ff:inst4|dffs[6]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst3|lpm_ff:inst4|dffs[7]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst3|lpm_ff:inst4|dffs[7]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst4|lpm_ff:inst4|dffs[0]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst4|lpm_ff:inst4|dffs[0]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst4|lpm_ff:inst4|dffs[1]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst4|lpm_ff:inst4|dffs[1]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst4|lpm_ff:inst4|dffs[2]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst4|lpm_ff:inst4|dffs[2]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst4|lpm_ff:inst4|dffs[3]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst4|lpm_ff:inst4|dffs[3]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst4|lpm_ff:inst4|dffs[4]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst4|lpm_ff:inst4|dffs[4]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst4|lpm_ff:inst4|dffs[5]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst4|lpm_ff:inst4|dffs[5]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst4|lpm_ff:inst4|dffs[6]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst4|lpm_ff:inst4|dffs[6]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst4|lpm_ff:inst4|dffs[7]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst4|lpm_ff:inst4|dffs[7]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst5|lpm_ff:inst4|dffs[0]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst5|lpm_ff:inst4|dffs[0]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst5|lpm_ff:inst4|dffs[1]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst5|lpm_ff:inst4|dffs[1]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst5|lpm_ff:inst4|dffs[2]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst5|lpm_ff:inst4|dffs[2]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst5|lpm_ff:inst4|dffs[3]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst5|lpm_ff:inst4|dffs[3]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst5|lpm_ff:inst4|dffs[4]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst5|lpm_ff:inst4|dffs[4]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst5|lpm_ff:inst4|dffs[5]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst5|lpm_ff:inst4|dffs[5]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst5|lpm_ff:inst4|dffs[6]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst5|lpm_ff:inst4|dffs[6]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst5|lpm_ff:inst4|dffs[7]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst5|lpm_ff:inst4|dffs[7]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst6|lpm_ff:inst4|dffs[0]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst6|lpm_ff:inst4|dffs[0]                                                                        ;
+; -0.742 ; 0.500        ; 1.242          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst6|lpm_ff:inst4|dffs[1]                                                                        ;
++--------+--------------+----------------+------------------+-------+------------+---------------------------------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------+
+; Clock to Output Times                                                   ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; uIR[*]    ; CLK        ; 12.275 ; 12.275 ; Rise       ; CLK             ;
+;  uIR[0]   ; CLK        ; 11.996 ; 11.996 ; Rise       ; CLK             ;
+;  uIR[1]   ; CLK        ; 11.524 ; 11.524 ; Rise       ; CLK             ;
+;  uIR[2]   ; CLK        ; 11.534 ; 11.534 ; Rise       ; CLK             ;
+;  uIR[3]   ; CLK        ; 11.501 ; 11.501 ; Rise       ; CLK             ;
+;  uIR[4]   ; CLK        ; 11.525 ; 11.525 ; Rise       ; CLK             ;
+;  uIR[5]   ; CLK        ; 11.532 ; 11.532 ; Rise       ; CLK             ;
+;  uIR[6]   ; CLK        ; 12.275 ; 12.275 ; Rise       ; CLK             ;
+;  uIR[7]   ; CLK        ; 11.893 ; 11.893 ; Rise       ; CLK             ;
+;  uIR[8]   ; CLK        ; 11.908 ; 11.908 ; Rise       ; CLK             ;
+;  uIR[9]   ; CLK        ; 11.927 ; 11.927 ; Rise       ; CLK             ;
+;  uIR[10]  ; CLK        ; 12.269 ; 12.269 ; Rise       ; CLK             ;
+;  uIR[11]  ; CLK        ; 12.236 ; 12.236 ; Rise       ; CLK             ;
+;  uIR[12]  ; CLK        ; 11.936 ; 11.936 ; Rise       ; CLK             ;
+;  uIR[13]  ; CLK        ; 11.800 ; 11.800 ; Rise       ; CLK             ;
+;  uIR[14]  ; CLK        ; 11.738 ; 11.738 ; Rise       ; CLK             ;
+;  uIR[15]  ; CLK        ; 11.376 ; 11.376 ; Rise       ; CLK             ;
+;  uIR[16]  ; CLK        ; 11.348 ; 11.348 ; Rise       ; CLK             ;
+;  uIR[17]  ; CLK        ; 11.399 ; 11.399 ; Rise       ; CLK             ;
+;  uIR[18]  ; CLK        ; 11.817 ; 11.817 ; Rise       ; CLK             ;
+;  uIR[19]  ; CLK        ; 11.754 ; 11.754 ; Rise       ; CLK             ;
+;  uIR[20]  ; CLK        ; 11.751 ; 11.751 ; Rise       ; CLK             ;
+;  uIR[21]  ; CLK        ; 11.799 ; 11.799 ; Rise       ; CLK             ;
+;  uIR[22]  ; CLK        ; 12.252 ; 12.252 ; Rise       ; CLK             ;
+;  uIR[23]  ; CLK        ; 12.221 ; 12.221 ; Rise       ; CLK             ;
+; Q0[*]     ; CLK        ; 9.711  ; 9.711  ; Fall       ; CLK             ;
+;  Q0[0]    ; CLK        ; 9.636  ; 9.636  ; Fall       ; CLK             ;
+;  Q0[1]    ; CLK        ; 8.883  ; 8.883  ; Fall       ; CLK             ;
+;  Q0[2]    ; CLK        ; 8.947  ; 8.947  ; Fall       ; CLK             ;
+;  Q0[3]    ; CLK        ; 9.020  ; 9.020  ; Fall       ; CLK             ;
+;  Q0[4]    ; CLK        ; 9.278  ; 9.278  ; Fall       ; CLK             ;
+;  Q0[5]    ; CLK        ; 9.710  ; 9.710  ; Fall       ; CLK             ;
+;  Q0[6]    ; CLK        ; 9.465  ; 9.465  ; Fall       ; CLK             ;
+;  Q0[7]    ; CLK        ; 9.711  ; 9.711  ; Fall       ; CLK             ;
+; Q1[*]     ; CLK        ; 9.886  ; 9.886  ; Fall       ; CLK             ;
+;  Q1[0]    ; CLK        ; 9.840  ; 9.840  ; Fall       ; CLK             ;
+;  Q1[1]    ; CLK        ; 9.464  ; 9.464  ; Fall       ; CLK             ;
+;  Q1[2]    ; CLK        ; 9.419  ; 9.419  ; Fall       ; CLK             ;
+;  Q1[3]    ; CLK        ; 9.105  ; 9.105  ; Fall       ; CLK             ;
+;  Q1[4]    ; CLK        ; 8.965  ; 8.965  ; Fall       ; CLK             ;
+;  Q1[5]    ; CLK        ; 9.872  ; 9.872  ; Fall       ; CLK             ;
+;  Q1[6]    ; CLK        ; 9.886  ; 9.886  ; Fall       ; CLK             ;
+;  Q1[7]    ; CLK        ; 9.146  ; 9.146  ; Fall       ; CLK             ;
+; Q2[*]     ; CLK        ; 10.460 ; 10.460 ; Fall       ; CLK             ;
+;  Q2[0]    ; CLK        ; 10.348 ; 10.348 ; Fall       ; CLK             ;
+;  Q2[1]    ; CLK        ; 9.208  ; 9.208  ; Fall       ; CLK             ;
+;  Q2[2]    ; CLK        ; 10.460 ; 10.460 ; Fall       ; CLK             ;
+;  Q2[3]    ; CLK        ; 8.496  ; 8.496  ; Fall       ; CLK             ;
+;  Q2[4]    ; CLK        ; 9.107  ; 9.107  ; Fall       ; CLK             ;
+;  Q2[5]    ; CLK        ; 9.535  ; 9.535  ; Fall       ; CLK             ;
+;  Q2[6]    ; CLK        ; 10.081 ; 10.081 ; Fall       ; CLK             ;
+;  Q2[7]    ; CLK        ; 9.137  ; 9.137  ; Fall       ; CLK             ;
+; Q3[*]     ; CLK        ; 8.496  ; 8.496  ; Fall       ; CLK             ;
+;  Q3[0]    ; CLK        ; 8.496  ; 8.496  ; Fall       ; CLK             ;
+;  Q3[1]    ; CLK        ; 8.136  ; 8.136  ; Fall       ; CLK             ;
+;  Q3[2]    ; CLK        ; 7.906  ; 7.906  ; Fall       ; CLK             ;
+;  Q3[3]    ; CLK        ; 7.420  ; 7.420  ; Fall       ; CLK             ;
+;  Q3[4]    ; CLK        ; 7.432  ; 7.432  ; Fall       ; CLK             ;
+;  Q3[5]    ; CLK        ; 7.393  ; 7.393  ; Fall       ; CLK             ;
+;  Q3[6]    ; CLK        ; 7.394  ; 7.394  ; Fall       ; CLK             ;
+;  Q3[7]    ; CLK        ; 7.449  ; 7.449  ; Fall       ; CLK             ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Minimum Clock to Output Times                                           ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; uIR[*]    ; CLK        ; 11.348 ; 11.348 ; Rise       ; CLK             ;
+;  uIR[0]   ; CLK        ; 11.996 ; 11.996 ; Rise       ; CLK             ;
+;  uIR[1]   ; CLK        ; 11.524 ; 11.524 ; Rise       ; CLK             ;
+;  uIR[2]   ; CLK        ; 11.534 ; 11.534 ; Rise       ; CLK             ;
+;  uIR[3]   ; CLK        ; 11.501 ; 11.501 ; Rise       ; CLK             ;
+;  uIR[4]   ; CLK        ; 11.525 ; 11.525 ; Rise       ; CLK             ;
+;  uIR[5]   ; CLK        ; 11.532 ; 11.532 ; Rise       ; CLK             ;
+;  uIR[6]   ; CLK        ; 12.275 ; 12.275 ; Rise       ; CLK             ;
+;  uIR[7]   ; CLK        ; 11.893 ; 11.893 ; Rise       ; CLK             ;
+;  uIR[8]   ; CLK        ; 11.908 ; 11.908 ; Rise       ; CLK             ;
+;  uIR[9]   ; CLK        ; 11.927 ; 11.927 ; Rise       ; CLK             ;
+;  uIR[10]  ; CLK        ; 12.269 ; 12.269 ; Rise       ; CLK             ;
+;  uIR[11]  ; CLK        ; 12.236 ; 12.236 ; Rise       ; CLK             ;
+;  uIR[12]  ; CLK        ; 11.936 ; 11.936 ; Rise       ; CLK             ;
+;  uIR[13]  ; CLK        ; 11.800 ; 11.800 ; Rise       ; CLK             ;
+;  uIR[14]  ; CLK        ; 11.738 ; 11.738 ; Rise       ; CLK             ;
+;  uIR[15]  ; CLK        ; 11.376 ; 11.376 ; Rise       ; CLK             ;
+;  uIR[16]  ; CLK        ; 11.348 ; 11.348 ; Rise       ; CLK             ;
+;  uIR[17]  ; CLK        ; 11.399 ; 11.399 ; Rise       ; CLK             ;
+;  uIR[18]  ; CLK        ; 11.817 ; 11.817 ; Rise       ; CLK             ;
+;  uIR[19]  ; CLK        ; 11.754 ; 11.754 ; Rise       ; CLK             ;
+;  uIR[20]  ; CLK        ; 11.751 ; 11.751 ; Rise       ; CLK             ;
+;  uIR[21]  ; CLK        ; 11.799 ; 11.799 ; Rise       ; CLK             ;
+;  uIR[22]  ; CLK        ; 12.252 ; 12.252 ; Rise       ; CLK             ;
+;  uIR[23]  ; CLK        ; 12.221 ; 12.221 ; Rise       ; CLK             ;
+; Q0[*]     ; CLK        ; 8.883  ; 8.883  ; Fall       ; CLK             ;
+;  Q0[0]    ; CLK        ; 9.636  ; 9.636  ; Fall       ; CLK             ;
+;  Q0[1]    ; CLK        ; 8.883  ; 8.883  ; Fall       ; CLK             ;
+;  Q0[2]    ; CLK        ; 8.947  ; 8.947  ; Fall       ; CLK             ;
+;  Q0[3]    ; CLK        ; 9.020  ; 9.020  ; Fall       ; CLK             ;
+;  Q0[4]    ; CLK        ; 9.278  ; 9.278  ; Fall       ; CLK             ;
+;  Q0[5]    ; CLK        ; 9.710  ; 9.710  ; Fall       ; CLK             ;
+;  Q0[6]    ; CLK        ; 9.465  ; 9.465  ; Fall       ; CLK             ;
+;  Q0[7]    ; CLK        ; 9.711  ; 9.711  ; Fall       ; CLK             ;
+; Q1[*]     ; CLK        ; 8.965  ; 8.965  ; Fall       ; CLK             ;
+;  Q1[0]    ; CLK        ; 9.840  ; 9.840  ; Fall       ; CLK             ;
+;  Q1[1]    ; CLK        ; 9.464  ; 9.464  ; Fall       ; CLK             ;
+;  Q1[2]    ; CLK        ; 9.419  ; 9.419  ; Fall       ; CLK             ;
+;  Q1[3]    ; CLK        ; 9.105  ; 9.105  ; Fall       ; CLK             ;
+;  Q1[4]    ; CLK        ; 8.965  ; 8.965  ; Fall       ; CLK             ;
+;  Q1[5]    ; CLK        ; 9.872  ; 9.872  ; Fall       ; CLK             ;
+;  Q1[6]    ; CLK        ; 9.886  ; 9.886  ; Fall       ; CLK             ;
+;  Q1[7]    ; CLK        ; 9.146  ; 9.146  ; Fall       ; CLK             ;
+; Q2[*]     ; CLK        ; 8.496  ; 8.496  ; Fall       ; CLK             ;
+;  Q2[0]    ; CLK        ; 10.348 ; 10.348 ; Fall       ; CLK             ;
+;  Q2[1]    ; CLK        ; 9.208  ; 9.208  ; Fall       ; CLK             ;
+;  Q2[2]    ; CLK        ; 10.460 ; 10.460 ; Fall       ; CLK             ;
+;  Q2[3]    ; CLK        ; 8.496  ; 8.496  ; Fall       ; CLK             ;
+;  Q2[4]    ; CLK        ; 9.107  ; 9.107  ; Fall       ; CLK             ;
+;  Q2[5]    ; CLK        ; 9.535  ; 9.535  ; Fall       ; CLK             ;
+;  Q2[6]    ; CLK        ; 10.081 ; 10.081 ; Fall       ; CLK             ;
+;  Q2[7]    ; CLK        ; 9.137  ; 9.137  ; Fall       ; CLK             ;
+; Q3[*]     ; CLK        ; 7.393  ; 7.393  ; Fall       ; CLK             ;
+;  Q3[0]    ; CLK        ; 8.496  ; 8.496  ; Fall       ; CLK             ;
+;  Q3[1]    ; CLK        ; 8.136  ; 8.136  ; Fall       ; CLK             ;
+;  Q3[2]    ; CLK        ; 7.906  ; 7.906  ; Fall       ; CLK             ;
+;  Q3[3]    ; CLK        ; 7.420  ; 7.420  ; Fall       ; CLK             ;
+;  Q3[4]    ; CLK        ; 7.432  ; 7.432  ; Fall       ; CLK             ;
+;  Q3[5]    ; CLK        ; 7.393  ; 7.393  ; Fall       ; CLK             ;
+;  Q3[6]    ; CLK        ; 7.394  ; 7.394  ; Fall       ; CLK             ;
+;  Q3[7]    ; CLK        ; 7.449  ; 7.449  ; Fall       ; CLK             ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++--------------------------------+
+; Fast Model Setup Summary       ;
++-------+--------+---------------+
+; Clock ; Slack  ; End Point TNS ;
++-------+--------+---------------+
+; CLK   ; -4.572 ; -132.566      ;
++-------+--------+---------------+
+
+
++-------------------------------+
+; Fast Model Hold Summary       ;
++-------+-------+---------------+
+; Clock ; Slack ; End Point TNS ;
++-------+-------+---------------+
+; CLK   ; 0.215 ; 0.000         ;
++-------+-------+---------------+
+
+
+-------------------------------
+; Fast Model Recovery Summary ;
+-------------------------------
+No paths to report.
+
+
+------------------------------
+; Fast Model Removal Summary ;
+------------------------------
+No paths to report.
+
+
++----------------------------------------+
+; Fast Model Minimum Pulse Width Summary ;
++-------+--------+-----------------------+
+; Clock ; Slack  ; End Point TNS         ;
++-------+--------+-----------------------+
+; CLK   ; -1.423 ; -86.916               ;
++-------+--------+-----------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Fast Model Setup: 'CLK'                                                                                                                                                                                                               ;
++--------+---------------------------------------------------------------------------------------------------------------+----------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node                                                                                                     ; To Node                                ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+---------------------------------------------------------------------------------------------------------------+----------------------------------------+--------------+-------------+--------------+------------+------------+
+; -4.572 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg0 ; regsiter_en:inst5|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.066     ; 5.038      ;
+; -4.572 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg1 ; regsiter_en:inst5|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.066     ; 5.038      ;
+; -4.572 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg2 ; regsiter_en:inst5|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.066     ; 5.038      ;
+; -4.572 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg3 ; regsiter_en:inst5|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.066     ; 5.038      ;
+; -4.572 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg4 ; regsiter_en:inst5|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.066     ; 5.038      ;
+; -4.572 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg5 ; regsiter_en:inst5|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.066     ; 5.038      ;
+; -4.572 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg6 ; regsiter_en:inst5|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.066     ; 5.038      ;
+; -4.572 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg7 ; regsiter_en:inst5|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.066     ; 5.038      ;
+; -4.567 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg0 ; regsiter_en:inst6|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.062     ; 5.037      ;
+; -4.567 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg0 ; regsiter_en:inst4|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.062     ; 5.037      ;
+; -4.567 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg1 ; regsiter_en:inst6|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.062     ; 5.037      ;
+; -4.567 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg2 ; regsiter_en:inst6|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.062     ; 5.037      ;
+; -4.567 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg3 ; regsiter_en:inst6|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.062     ; 5.037      ;
+; -4.567 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg4 ; regsiter_en:inst6|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.062     ; 5.037      ;
+; -4.567 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg5 ; regsiter_en:inst6|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.062     ; 5.037      ;
+; -4.567 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg6 ; regsiter_en:inst6|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.062     ; 5.037      ;
+; -4.567 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg7 ; regsiter_en:inst6|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.062     ; 5.037      ;
+; -4.567 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg1 ; regsiter_en:inst4|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.062     ; 5.037      ;
+; -4.567 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg2 ; regsiter_en:inst4|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.062     ; 5.037      ;
+; -4.567 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg3 ; regsiter_en:inst4|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.062     ; 5.037      ;
+; -4.567 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg4 ; regsiter_en:inst4|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.062     ; 5.037      ;
+; -4.567 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg5 ; regsiter_en:inst4|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.062     ; 5.037      ;
+; -4.567 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg6 ; regsiter_en:inst4|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.062     ; 5.037      ;
+; -4.567 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg7 ; regsiter_en:inst4|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.062     ; 5.037      ;
+; -4.447 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg0 ; regsiter_en:inst4|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.060     ; 4.919      ;
+; -4.447 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg1 ; regsiter_en:inst4|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.060     ; 4.919      ;
+; -4.447 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg2 ; regsiter_en:inst4|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.060     ; 4.919      ;
+; -4.447 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg3 ; regsiter_en:inst4|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.060     ; 4.919      ;
+; -4.447 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg4 ; regsiter_en:inst4|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.060     ; 4.919      ;
+; -4.447 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg5 ; regsiter_en:inst4|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.060     ; 4.919      ;
+; -4.447 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg6 ; regsiter_en:inst4|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.060     ; 4.919      ;
+; -4.447 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg7 ; regsiter_en:inst4|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.060     ; 4.919      ;
+; -4.442 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg0 ; regsiter_en:inst3|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.059     ; 4.915      ;
+; -4.442 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg0 ; regsiter_en:inst5|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.059     ; 4.915      ;
+; -4.442 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg1 ; regsiter_en:inst3|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.059     ; 4.915      ;
+; -4.442 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg2 ; regsiter_en:inst3|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.059     ; 4.915      ;
+; -4.442 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg3 ; regsiter_en:inst3|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.059     ; 4.915      ;
+; -4.442 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg4 ; regsiter_en:inst3|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.059     ; 4.915      ;
+; -4.442 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg5 ; regsiter_en:inst3|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.059     ; 4.915      ;
+; -4.442 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg6 ; regsiter_en:inst3|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.059     ; 4.915      ;
+; -4.442 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg7 ; regsiter_en:inst3|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.059     ; 4.915      ;
+; -4.442 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg1 ; regsiter_en:inst5|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.059     ; 4.915      ;
+; -4.442 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg2 ; regsiter_en:inst5|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.059     ; 4.915      ;
+; -4.442 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg3 ; regsiter_en:inst5|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.059     ; 4.915      ;
+; -4.442 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg4 ; regsiter_en:inst5|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.059     ; 4.915      ;
+; -4.442 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg5 ; regsiter_en:inst5|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.059     ; 4.915      ;
+; -4.442 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg6 ; regsiter_en:inst5|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.059     ; 4.915      ;
+; -4.442 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg7 ; regsiter_en:inst5|lpm_ff:inst4|dffs[6] ; CLK          ; CLK         ; 0.500        ; -0.059     ; 4.915      ;
+; -4.341 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg0 ; regsiter_en:inst5|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.061     ; 4.812      ;
+; -4.341 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg1 ; regsiter_en:inst5|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.061     ; 4.812      ;
+; -4.341 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg2 ; regsiter_en:inst5|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.061     ; 4.812      ;
+; -4.341 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg3 ; regsiter_en:inst5|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.061     ; 4.812      ;
+; -4.341 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg4 ; regsiter_en:inst5|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.061     ; 4.812      ;
+; -4.341 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg5 ; regsiter_en:inst5|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.061     ; 4.812      ;
+; -4.341 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg6 ; regsiter_en:inst5|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.061     ; 4.812      ;
+; -4.341 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg7 ; regsiter_en:inst5|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.061     ; 4.812      ;
+; -4.340 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg0 ; regsiter_en:inst4|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.060     ; 4.812      ;
+; -4.340 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg1 ; regsiter_en:inst4|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.060     ; 4.812      ;
+; -4.340 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg2 ; regsiter_en:inst4|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.060     ; 4.812      ;
+; -4.340 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg3 ; regsiter_en:inst4|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.060     ; 4.812      ;
+; -4.340 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg4 ; regsiter_en:inst4|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.060     ; 4.812      ;
+; -4.340 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg5 ; regsiter_en:inst4|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.060     ; 4.812      ;
+; -4.340 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg6 ; regsiter_en:inst4|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.060     ; 4.812      ;
+; -4.340 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg7 ; regsiter_en:inst4|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.060     ; 4.812      ;
+; -4.339 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg0 ; regsiter_en:inst6|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.060     ; 4.811      ;
+; -4.339 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg1 ; regsiter_en:inst6|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.060     ; 4.811      ;
+; -4.339 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg2 ; regsiter_en:inst6|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.060     ; 4.811      ;
+; -4.339 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg3 ; regsiter_en:inst6|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.060     ; 4.811      ;
+; -4.339 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg4 ; regsiter_en:inst6|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.060     ; 4.811      ;
+; -4.339 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg5 ; regsiter_en:inst6|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.060     ; 4.811      ;
+; -4.339 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg6 ; regsiter_en:inst6|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.060     ; 4.811      ;
+; -4.339 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg7 ; regsiter_en:inst6|lpm_ff:inst4|dffs[5] ; CLK          ; CLK         ; 0.500        ; -0.060     ; 4.811      ;
+; -4.331 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg0 ; regsiter_en:inst5|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.068     ; 4.795      ;
+; -4.331 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg1 ; regsiter_en:inst5|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.068     ; 4.795      ;
+; -4.331 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg2 ; regsiter_en:inst5|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.068     ; 4.795      ;
+; -4.331 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg3 ; regsiter_en:inst5|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.068     ; 4.795      ;
+; -4.331 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg4 ; regsiter_en:inst5|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.068     ; 4.795      ;
+; -4.331 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg5 ; regsiter_en:inst5|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.068     ; 4.795      ;
+; -4.331 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg6 ; regsiter_en:inst5|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.068     ; 4.795      ;
+; -4.331 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg7 ; regsiter_en:inst5|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.068     ; 4.795      ;
+; -4.326 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg0 ; regsiter_en:inst6|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.064     ; 4.794      ;
+; -4.326 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg0 ; regsiter_en:inst4|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.064     ; 4.794      ;
+; -4.326 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg1 ; regsiter_en:inst6|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.064     ; 4.794      ;
+; -4.326 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg2 ; regsiter_en:inst6|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.064     ; 4.794      ;
+; -4.326 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg3 ; regsiter_en:inst6|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.064     ; 4.794      ;
+; -4.326 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg4 ; regsiter_en:inst6|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.064     ; 4.794      ;
+; -4.326 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg5 ; regsiter_en:inst6|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.064     ; 4.794      ;
+; -4.326 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg6 ; regsiter_en:inst6|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.064     ; 4.794      ;
+; -4.326 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg7 ; regsiter_en:inst6|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.064     ; 4.794      ;
+; -4.326 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg1 ; regsiter_en:inst4|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.064     ; 4.794      ;
+; -4.326 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg2 ; regsiter_en:inst4|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.064     ; 4.794      ;
+; -4.326 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg3 ; regsiter_en:inst4|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.064     ; 4.794      ;
+; -4.326 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg4 ; regsiter_en:inst4|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.064     ; 4.794      ;
+; -4.326 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg5 ; regsiter_en:inst4|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.064     ; 4.794      ;
+; -4.326 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg6 ; regsiter_en:inst4|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.064     ; 4.794      ;
+; -4.326 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg7 ; regsiter_en:inst4|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.064     ; 4.794      ;
+; -4.218 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg0 ; regsiter_en:inst3|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.063     ; 4.687      ;
+; -4.218 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg1 ; regsiter_en:inst3|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.063     ; 4.687      ;
+; -4.218 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg2 ; regsiter_en:inst3|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.063     ; 4.687      ;
+; -4.218 ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg3 ; regsiter_en:inst3|lpm_ff:inst4|dffs[7] ; CLK          ; CLK         ; 0.500        ; -0.063     ; 4.687      ;
++--------+---------------------------------------------------------------------------------------------------------------+----------------------------------------+--------------+-------------+--------------+------------+------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Fast Model Hold: 'CLK'                                                                                                                                                                                                                                           ;
++-------+--------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                                                          ; To Node                                                                                                       ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+--------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; 0.215 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[0] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[0]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[1] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[1]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[2] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[2]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[3] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[3]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[4] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[4]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[5] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[5]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[6] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[6]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[7] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[7]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.255 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[4] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[5]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.407      ;
+; 0.259 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[0] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[2]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.411      ;
+; 0.259 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[4] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[6]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.411      ;
+; 0.263 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[0] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[1]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.415      ;
+; 0.263 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[0] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[3]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.415      ;
+; 0.364 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[1] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[3]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.516      ;
+; 0.369 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[1] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[2]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.521      ;
+; 0.374 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[5] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[6]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.526      ;
+; 0.429 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[4] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[7]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.581      ;
+; 0.435 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[0] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[4]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.587      ;
+; 0.464 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[2] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[3]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.616      ;
+; 0.491 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[6] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[7]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.643      ;
+; 0.495 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[3] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[4]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.647      ;
+; 0.550 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[1] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[4]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.702      ;
+; 0.551 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[5] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[7]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.703      ;
+; 0.553 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[0] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[5]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.705      ;
+; 0.553 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[0] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[6]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.705      ;
+; 0.613 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[3] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[5]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.765      ;
+; 0.613 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[3] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[6]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.765      ;
+; 0.645 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[2] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[4]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.797      ;
+; 0.668 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[1] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[5]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.820      ;
+; 0.668 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[1] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[6]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.820      ;
+; 0.729 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[0] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[7]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.881      ;
+; 0.763 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[2] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[5]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.915      ;
+; 0.763 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[2] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[6]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.915      ;
+; 0.778 ; regsiter_en:inst5|lpm_ff:inst4|dffs[2]                             ; regsiter_en:inst6|lpm_ff:inst4|dffs[2]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.930      ;
+; 0.789 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[3] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[7]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.941      ;
+; 0.791 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[1] ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg1 ; CLK          ; CLK         ; -0.500       ; 0.057      ; 0.486      ;
+; 0.792 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[3] ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg3 ; CLK          ; CLK         ; -0.500       ; 0.057      ; 0.487      ;
+; 0.793 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[6] ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg6 ; CLK          ; CLK         ; -0.500       ; 0.057      ; 0.488      ;
+; 0.793 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[5] ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg5 ; CLK          ; CLK         ; -0.500       ; 0.057      ; 0.488      ;
+; 0.798 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[7] ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg7 ; CLK          ; CLK         ; -0.500       ; 0.057      ; 0.493      ;
+; 0.800 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[4] ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg4 ; CLK          ; CLK         ; -0.500       ; 0.057      ; 0.495      ;
+; 0.803 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[2] ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg2 ; CLK          ; CLK         ; -0.500       ; 0.057      ; 0.498      ;
+; 0.844 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[1] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[7]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 0.996      ;
+; 0.868 ; regsiter_en:inst6|lpm_ff:inst4|dffs[3]                             ; regsiter_en:inst5|lpm_ff:inst4|dffs[3]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.000      ; 1.020      ;
+; 0.917 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[0] ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg0 ; CLK          ; CLK         ; -0.500       ; 0.057      ; 0.612      ;
+; 0.920 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[4] ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg4 ; CLK          ; CLK         ; -0.500       ; 0.055      ; 0.613      ;
+; 0.920 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[3] ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg3 ; CLK          ; CLK         ; -0.500       ; 0.055      ; 0.613      ;
+; 0.922 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[7] ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg7 ; CLK          ; CLK         ; -0.500       ; 0.055      ; 0.615      ;
+; 0.929 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[2] ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg2 ; CLK          ; CLK         ; -0.500       ; 0.055      ; 0.622      ;
+; 0.929 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[1] ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg1 ; CLK          ; CLK         ; -0.500       ; 0.055      ; 0.622      ;
+; 0.931 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[5] ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg5 ; CLK          ; CLK         ; -0.500       ; 0.055      ; 0.624      ;
+; 0.938 ; regsiter_en:inst4|lpm_ff:inst4|dffs[4]                             ; regsiter_en:inst5|lpm_ff:inst4|dffs[4]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.001      ; 1.091      ;
+; 0.939 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[2] ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[7]                                            ; CLK          ; CLK         ; 0.000        ; 0.000      ; 1.091      ;
+; 0.967 ; regsiter_en:inst5|lpm_ff:inst4|dffs[5]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[5]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.000      ; 1.119      ;
+; 0.983 ; regsiter_en:inst4|lpm_ff:inst4|dffs[0]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[0]                                                                        ; CLK          ; CLK         ; 0.000        ; -0.003     ; 1.132      ;
+; 1.010 ; regsiter_en:inst6|lpm_ff:inst4|dffs[2]                             ; regsiter_en:inst6|lpm_ff:inst4|dffs[2]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.000      ; 1.162      ;
+; 1.024 ; regsiter_en:inst5|lpm_ff:inst4|dffs[2]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[2]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.001      ; 1.177      ;
+; 1.025 ; regsiter_en:inst5|lpm_ff:inst4|dffs[2]                             ; regsiter_en:inst4|lpm_ff:inst4|dffs[2]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.001      ; 1.178      ;
+; 1.028 ; regsiter_en:inst5|lpm_ff:inst4|dffs[2]                             ; regsiter_en:inst5|lpm_ff:inst4|dffs[2]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.000      ; 1.180      ;
+; 1.044 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[0] ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg0 ; CLK          ; CLK         ; -0.500       ; 0.055      ; 0.737      ;
+; 1.071 ; regsiter_en:inst3|lpm_ff:inst4|dffs[2]                             ; regsiter_en:inst6|lpm_ff:inst4|dffs[2]                                                                        ; CLK          ; CLK         ; 0.000        ; -0.001     ; 1.222      ;
+; 1.076 ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[6] ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg6 ; CLK          ; CLK         ; -0.500       ; 0.055      ; 0.769      ;
+; 1.083 ; regsiter_en:inst3|lpm_ff:inst4|dffs[5]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[5]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.000      ; 1.235      ;
+; 1.091 ; regsiter_en:inst6|lpm_ff:inst4|dffs[0]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[0]                                                                        ; CLK          ; CLK         ; 0.000        ; -0.008     ; 1.235      ;
+; 1.106 ; regsiter_en:inst5|lpm_ff:inst4|dffs[2]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[1]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.001      ; 1.259      ;
+; 1.107 ; regsiter_en:inst3|lpm_ff:inst4|dffs[4]                             ; regsiter_en:inst5|lpm_ff:inst4|dffs[4]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.001      ; 1.260      ;
+; 1.113 ; regsiter_en:inst6|lpm_ff:inst4|dffs[4]                             ; regsiter_en:inst5|lpm_ff:inst4|dffs[4]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.000      ; 1.265      ;
+; 1.119 ; regsiter_en:inst6|lpm_ff:inst4|dffs[3]                             ; regsiter_en:inst6|lpm_ff:inst4|dffs[3]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.000      ; 1.271      ;
+; 1.125 ; regsiter_en:inst4|lpm_ff:inst4|dffs[5]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[5]                                                                        ; CLK          ; CLK         ; 0.000        ; -0.001     ; 1.276      ;
+; 1.133 ; regsiter_en:inst6|lpm_ff:inst4|dffs[4]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[5]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.003      ; 1.288      ;
+; 1.136 ; regsiter_en:inst4|lpm_ff:inst4|dffs[0]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[1]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.006      ; 1.294      ;
+; 1.178 ; regsiter_en:inst4|lpm_ff:inst4|dffs[2]                             ; regsiter_en:inst6|lpm_ff:inst4|dffs[2]                                                                        ; CLK          ; CLK         ; 0.000        ; -0.001     ; 1.329      ;
+; 1.179 ; regsiter_en:inst6|lpm_ff:inst4|dffs[3]                             ; regsiter_en:inst5|lpm_ff:inst4|dffs[4]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.000      ; 1.331      ;
+; 1.183 ; regsiter_en:inst4|lpm_ff:inst4|dffs[7]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[7]                                                                        ; CLK          ; CLK         ; 0.000        ; -0.001     ; 1.334      ;
+; 1.189 ; regsiter_en:inst4|lpm_ff:inst4|dffs[4]                             ; regsiter_en:inst6|lpm_ff:inst4|dffs[4]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.001      ; 1.342      ;
+; 1.190 ; regsiter_en:inst5|lpm_ff:inst4|dffs[5]                             ; regsiter_en:inst6|lpm_ff:inst4|dffs[6]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.001      ; 1.343      ;
+; 1.210 ; regsiter_en:inst6|lpm_ff:inst4|dffs[7]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[7]                                                                        ; CLK          ; CLK         ; 0.000        ; -0.001     ; 1.361      ;
+; 1.217 ; regsiter_en:inst5|lpm_ff:inst4|dffs[5]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[7]                                                                        ; CLK          ; CLK         ; 0.000        ; -0.002     ; 1.367      ;
+; 1.218 ; regsiter_en:inst5|lpm_ff:inst4|dffs[5]                             ; regsiter_en:inst6|lpm_ff:inst4|dffs[5]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.001      ; 1.371      ;
+; 1.219 ; regsiter_en:inst5|lpm_ff:inst4|dffs[5]                             ; regsiter_en:inst4|lpm_ff:inst4|dffs[5]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.001      ; 1.372      ;
+; 1.220 ; regsiter_en:inst5|lpm_ff:inst4|dffs[5]                             ; regsiter_en:inst5|lpm_ff:inst4|dffs[5]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.000      ; 1.372      ;
+; 1.234 ; regsiter_en:inst5|lpm_ff:inst4|dffs[3]                             ; regsiter_en:inst5|lpm_ff:inst4|dffs[3]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.000      ; 1.386      ;
+; 1.236 ; regsiter_en:inst6|lpm_ff:inst4|dffs[4]                             ; regsiter_en:inst6|lpm_ff:inst4|dffs[6]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.004      ; 1.392      ;
+; 1.253 ; regsiter_en:inst5|lpm_ff:inst4|dffs[0]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[0]                                                                        ; CLK          ; CLK         ; 0.000        ; -0.008     ; 1.397      ;
+; 1.256 ; regsiter_en:inst6|lpm_ff:inst4|dffs[2]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[2]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.001      ; 1.409      ;
+; 1.257 ; regsiter_en:inst6|lpm_ff:inst4|dffs[2]                             ; regsiter_en:inst4|lpm_ff:inst4|dffs[2]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.001      ; 1.410      ;
+; 1.260 ; regsiter_en:inst6|lpm_ff:inst4|dffs[2]                             ; regsiter_en:inst5|lpm_ff:inst4|dffs[2]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.000      ; 1.412      ;
+; 1.263 ; regsiter_en:inst6|lpm_ff:inst4|dffs[4]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[7]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.001      ; 1.416      ;
+; 1.267 ; regsiter_en:inst6|lpm_ff:inst4|dffs[5]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[5]                                                                        ; CLK          ; CLK         ; 0.000        ; -0.001     ; 1.418      ;
+; 1.269 ; regsiter_en:inst5|lpm_ff:inst4|dffs[2]                             ; regsiter_en:inst5|lpm_ff:inst4|dffs[3]                                                                        ; CLK          ; CLK         ; 0.000        ; -0.007     ; 1.414      ;
+; 1.287 ; regsiter_en:inst4|lpm_ff:inst4|dffs[4]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[4]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.000      ; 1.439      ;
+; 1.290 ; regsiter_en:inst4|lpm_ff:inst4|dffs[4]                             ; regsiter_en:inst4|lpm_ff:inst4|dffs[4]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.000      ; 1.442      ;
+; 1.313 ; regsiter_en:inst4|lpm_ff:inst4|dffs[4]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[5]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.004      ; 1.469      ;
+; 1.317 ; regsiter_en:inst3|lpm_ff:inst4|dffs[2]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[2]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.000      ; 1.469      ;
+; 1.318 ; regsiter_en:inst3|lpm_ff:inst4|dffs[2]                             ; regsiter_en:inst4|lpm_ff:inst4|dffs[2]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.000      ; 1.470      ;
+; 1.321 ; regsiter_en:inst3|lpm_ff:inst4|dffs[2]                             ; regsiter_en:inst5|lpm_ff:inst4|dffs[2]                                                                        ; CLK          ; CLK         ; 0.000        ; -0.001     ; 1.472      ;
+; 1.322 ; regsiter_en:inst5|lpm_ff:inst4|dffs[6]                             ; regsiter_en:inst6|lpm_ff:inst4|dffs[6]                                                                        ; CLK          ; CLK         ; 0.000        ; -0.001     ; 1.473      ;
+; 1.326 ; regsiter_en:inst4|lpm_ff:inst4|dffs[7]                             ; regsiter_en:inst6|lpm_ff:inst4|dffs[6]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.002      ; 1.480      ;
+; 1.329 ; regsiter_en:inst6|lpm_ff:inst4|dffs[0]                             ; regsiter_en:inst3|lpm_ff:inst4|dffs[1]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.001      ; 1.482      ;
+; 1.334 ; regsiter_en:inst3|lpm_ff:inst4|dffs[5]                             ; regsiter_en:inst6|lpm_ff:inst4|dffs[5]                                                                        ; CLK          ; CLK         ; 0.000        ; 0.001      ; 1.487      ;
++-------+--------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Fast Model Minimum Pulse Width: 'CLK'                                                                                                                                                          ;
++--------+--------------+----------------+------------------+-------+------------+---------------------------------------------------------------------------------------------------------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock ; Clock Edge ; Target                                                                                                        ;
++--------+--------------+----------------+------------------+-------+------------+---------------------------------------------------------------------------------------------------------------+
+; -1.423 ; 0.500        ; 1.923          ; High Pulse Width ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg0 ;
+; -1.423 ; 0.500        ; 1.923          ; Low Pulse Width  ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg0 ;
+; -1.423 ; 0.500        ; 1.923          ; High Pulse Width ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg1 ;
+; -1.423 ; 0.500        ; 1.923          ; Low Pulse Width  ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg1 ;
+; -1.423 ; 0.500        ; 1.923          ; High Pulse Width ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg2 ;
+; -1.423 ; 0.500        ; 1.923          ; Low Pulse Width  ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg2 ;
+; -1.423 ; 0.500        ; 1.923          ; High Pulse Width ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg3 ;
+; -1.423 ; 0.500        ; 1.923          ; Low Pulse Width  ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg3 ;
+; -1.423 ; 0.500        ; 1.923          ; High Pulse Width ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg4 ;
+; -1.423 ; 0.500        ; 1.923          ; Low Pulse Width  ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg4 ;
+; -1.423 ; 0.500        ; 1.923          ; High Pulse Width ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg5 ;
+; -1.423 ; 0.500        ; 1.923          ; Low Pulse Width  ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg5 ;
+; -1.423 ; 0.500        ; 1.923          ; High Pulse Width ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg6 ;
+; -1.423 ; 0.500        ; 1.923          ; Low Pulse Width  ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg6 ;
+; -1.423 ; 0.500        ; 1.923          ; High Pulse Width ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg7 ;
+; -1.423 ; 0.500        ; 1.923          ; Low Pulse Width  ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a0~porta_address_reg7 ;
+; -1.423 ; 0.500        ; 1.923          ; High Pulse Width ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg0 ;
+; -1.423 ; 0.500        ; 1.923          ; Low Pulse Width  ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg0 ;
+; -1.423 ; 0.500        ; 1.923          ; High Pulse Width ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg1 ;
+; -1.423 ; 0.500        ; 1.923          ; Low Pulse Width  ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg1 ;
+; -1.423 ; 0.500        ; 1.923          ; High Pulse Width ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg2 ;
+; -1.423 ; 0.500        ; 1.923          ; Low Pulse Width  ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg2 ;
+; -1.423 ; 0.500        ; 1.923          ; High Pulse Width ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg3 ;
+; -1.423 ; 0.500        ; 1.923          ; Low Pulse Width  ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg3 ;
+; -1.423 ; 0.500        ; 1.923          ; High Pulse Width ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg4 ;
+; -1.423 ; 0.500        ; 1.923          ; Low Pulse Width  ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg4 ;
+; -1.423 ; 0.500        ; 1.923          ; High Pulse Width ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg5 ;
+; -1.423 ; 0.500        ; 1.923          ; Low Pulse Width  ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg5 ;
+; -1.423 ; 0.500        ; 1.923          ; High Pulse Width ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg6 ;
+; -1.423 ; 0.500        ; 1.923          ; Low Pulse Width  ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg6 ;
+; -1.423 ; 0.500        ; 1.923          ; High Pulse Width ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg7 ;
+; -1.423 ; 0.500        ; 1.923          ; Low Pulse Width  ; CLK   ; Rise       ; lpm_rom:inst24|altrom:srom|altsyncram:rom_block|altsyncram_erv:auto_generated|ram_block1a6~porta_address_reg7 ;
+; -1.380 ; 1.000        ; 2.380          ; Port Rate        ; CLK   ; Rise       ; CLK                                                                                                           ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK   ; Fall       ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[0]                                            ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK   ; Fall       ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[0]                                            ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK   ; Fall       ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[1]                                            ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK   ; Fall       ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[1]                                            ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK   ; Fall       ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[2]                                            ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK   ; Fall       ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[2]                                            ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK   ; Fall       ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[3]                                            ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK   ; Fall       ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[3]                                            ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK   ; Fall       ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[4]                                            ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK   ; Fall       ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[4]                                            ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK   ; Fall       ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[5]                                            ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK   ; Fall       ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[5]                                            ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK   ; Fall       ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[6]                                            ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK   ; Fall       ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[6]                                            ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK   ; Fall       ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[7]                                            ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK   ; Fall       ; countdevice_8_final:inst22|register_lib:inst1|lpm_ff:inst4|dffs[7]                                            ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst3|lpm_ff:inst4|dffs[0]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst3|lpm_ff:inst4|dffs[0]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst3|lpm_ff:inst4|dffs[1]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst3|lpm_ff:inst4|dffs[1]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst3|lpm_ff:inst4|dffs[2]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst3|lpm_ff:inst4|dffs[2]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst3|lpm_ff:inst4|dffs[3]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst3|lpm_ff:inst4|dffs[3]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst3|lpm_ff:inst4|dffs[4]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst3|lpm_ff:inst4|dffs[4]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst3|lpm_ff:inst4|dffs[5]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst3|lpm_ff:inst4|dffs[5]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst3|lpm_ff:inst4|dffs[6]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst3|lpm_ff:inst4|dffs[6]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst3|lpm_ff:inst4|dffs[7]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst3|lpm_ff:inst4|dffs[7]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst4|lpm_ff:inst4|dffs[0]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst4|lpm_ff:inst4|dffs[0]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst4|lpm_ff:inst4|dffs[1]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst4|lpm_ff:inst4|dffs[1]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst4|lpm_ff:inst4|dffs[2]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst4|lpm_ff:inst4|dffs[2]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst4|lpm_ff:inst4|dffs[3]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst4|lpm_ff:inst4|dffs[3]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst4|lpm_ff:inst4|dffs[4]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst4|lpm_ff:inst4|dffs[4]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst4|lpm_ff:inst4|dffs[5]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst4|lpm_ff:inst4|dffs[5]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst4|lpm_ff:inst4|dffs[6]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst4|lpm_ff:inst4|dffs[6]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst4|lpm_ff:inst4|dffs[7]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst4|lpm_ff:inst4|dffs[7]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst5|lpm_ff:inst4|dffs[0]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst5|lpm_ff:inst4|dffs[0]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst5|lpm_ff:inst4|dffs[1]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst5|lpm_ff:inst4|dffs[1]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst5|lpm_ff:inst4|dffs[2]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst5|lpm_ff:inst4|dffs[2]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst5|lpm_ff:inst4|dffs[3]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst5|lpm_ff:inst4|dffs[3]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst5|lpm_ff:inst4|dffs[4]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst5|lpm_ff:inst4|dffs[4]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst5|lpm_ff:inst4|dffs[5]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst5|lpm_ff:inst4|dffs[5]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst5|lpm_ff:inst4|dffs[6]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst5|lpm_ff:inst4|dffs[6]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst5|lpm_ff:inst4|dffs[7]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst5|lpm_ff:inst4|dffs[7]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst6|lpm_ff:inst4|dffs[0]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK   ; Fall       ; regsiter_en:inst6|lpm_ff:inst4|dffs[0]                                                                        ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK   ; Fall       ; regsiter_en:inst6|lpm_ff:inst4|dffs[1]                                                                        ;
++--------+--------------+----------------+------------------+-------+------------+---------------------------------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------+
+; Clock to Output Times                                                 ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; uIR[*]    ; CLK        ; 5.861 ; 5.861 ; Rise       ; CLK             ;
+;  uIR[0]   ; CLK        ; 5.790 ; 5.790 ; Rise       ; CLK             ;
+;  uIR[1]   ; CLK        ; 5.623 ; 5.623 ; Rise       ; CLK             ;
+;  uIR[2]   ; CLK        ; 5.620 ; 5.620 ; Rise       ; CLK             ;
+;  uIR[3]   ; CLK        ; 5.601 ; 5.601 ; Rise       ; CLK             ;
+;  uIR[4]   ; CLK        ; 5.625 ; 5.625 ; Rise       ; CLK             ;
+;  uIR[5]   ; CLK        ; 5.629 ; 5.629 ; Rise       ; CLK             ;
+;  uIR[6]   ; CLK        ; 5.859 ; 5.859 ; Rise       ; CLK             ;
+;  uIR[7]   ; CLK        ; 5.731 ; 5.731 ; Rise       ; CLK             ;
+;  uIR[8]   ; CLK        ; 5.744 ; 5.744 ; Rise       ; CLK             ;
+;  uIR[9]   ; CLK        ; 5.763 ; 5.763 ; Rise       ; CLK             ;
+;  uIR[10]  ; CLK        ; 5.861 ; 5.861 ; Rise       ; CLK             ;
+;  uIR[11]  ; CLK        ; 5.835 ; 5.835 ; Rise       ; CLK             ;
+;  uIR[12]  ; CLK        ; 5.722 ; 5.722 ; Rise       ; CLK             ;
+;  uIR[13]  ; CLK        ; 5.652 ; 5.652 ; Rise       ; CLK             ;
+;  uIR[14]  ; CLK        ; 5.611 ; 5.611 ; Rise       ; CLK             ;
+;  uIR[15]  ; CLK        ; 5.498 ; 5.498 ; Rise       ; CLK             ;
+;  uIR[16]  ; CLK        ; 5.475 ; 5.475 ; Rise       ; CLK             ;
+;  uIR[17]  ; CLK        ; 5.508 ; 5.508 ; Rise       ; CLK             ;
+;  uIR[18]  ; CLK        ; 5.647 ; 5.647 ; Rise       ; CLK             ;
+;  uIR[19]  ; CLK        ; 5.614 ; 5.614 ; Rise       ; CLK             ;
+;  uIR[20]  ; CLK        ; 5.616 ; 5.616 ; Rise       ; CLK             ;
+;  uIR[21]  ; CLK        ; 5.640 ; 5.640 ; Rise       ; CLK             ;
+;  uIR[22]  ; CLK        ; 5.805 ; 5.805 ; Rise       ; CLK             ;
+;  uIR[23]  ; CLK        ; 5.778 ; 5.778 ; Rise       ; CLK             ;
+; Q0[*]     ; CLK        ; 4.282 ; 4.282 ; Fall       ; CLK             ;
+;  Q0[0]    ; CLK        ; 4.228 ; 4.228 ; Fall       ; CLK             ;
+;  Q0[1]    ; CLK        ; 4.003 ; 4.003 ; Fall       ; CLK             ;
+;  Q0[2]    ; CLK        ; 4.036 ; 4.036 ; Fall       ; CLK             ;
+;  Q0[3]    ; CLK        ; 4.056 ; 4.056 ; Fall       ; CLK             ;
+;  Q0[4]    ; CLK        ; 4.177 ; 4.177 ; Fall       ; CLK             ;
+;  Q0[5]    ; CLK        ; 4.282 ; 4.282 ; Fall       ; CLK             ;
+;  Q0[6]    ; CLK        ; 4.236 ; 4.236 ; Fall       ; CLK             ;
+;  Q0[7]    ; CLK        ; 4.275 ; 4.275 ; Fall       ; CLK             ;
+; Q1[*]     ; CLK        ; 4.423 ; 4.423 ; Fall       ; CLK             ;
+;  Q1[0]    ; CLK        ; 4.410 ; 4.410 ; Fall       ; CLK             ;
+;  Q1[1]    ; CLK        ; 4.254 ; 4.254 ; Fall       ; CLK             ;
+;  Q1[2]    ; CLK        ; 4.253 ; 4.253 ; Fall       ; CLK             ;
+;  Q1[3]    ; CLK        ; 4.174 ; 4.174 ; Fall       ; CLK             ;
+;  Q1[4]    ; CLK        ; 4.140 ; 4.140 ; Fall       ; CLK             ;
+;  Q1[5]    ; CLK        ; 4.412 ; 4.412 ; Fall       ; CLK             ;
+;  Q1[6]    ; CLK        ; 4.423 ; 4.423 ; Fall       ; CLK             ;
+;  Q1[7]    ; CLK        ; 4.190 ; 4.190 ; Fall       ; CLK             ;
+; Q2[*]     ; CLK        ; 4.484 ; 4.484 ; Fall       ; CLK             ;
+;  Q2[0]    ; CLK        ; 4.447 ; 4.447 ; Fall       ; CLK             ;
+;  Q2[1]    ; CLK        ; 4.160 ; 4.160 ; Fall       ; CLK             ;
+;  Q2[2]    ; CLK        ; 4.484 ; 4.484 ; Fall       ; CLK             ;
+;  Q2[3]    ; CLK        ; 3.923 ; 3.923 ; Fall       ; CLK             ;
+;  Q2[4]    ; CLK        ; 4.090 ; 4.090 ; Fall       ; CLK             ;
+;  Q2[5]    ; CLK        ; 4.169 ; 4.169 ; Fall       ; CLK             ;
+;  Q2[6]    ; CLK        ; 4.375 ; 4.375 ; Fall       ; CLK             ;
+;  Q2[7]    ; CLK        ; 4.037 ; 4.037 ; Fall       ; CLK             ;
+; Q3[*]     ; CLK        ; 3.869 ; 3.869 ; Fall       ; CLK             ;
+;  Q3[0]    ; CLK        ; 3.869 ; 3.869 ; Fall       ; CLK             ;
+;  Q3[1]    ; CLK        ; 3.758 ; 3.758 ; Fall       ; CLK             ;
+;  Q3[2]    ; CLK        ; 3.762 ; 3.762 ; Fall       ; CLK             ;
+;  Q3[3]    ; CLK        ; 3.582 ; 3.582 ; Fall       ; CLK             ;
+;  Q3[4]    ; CLK        ; 3.594 ; 3.594 ; Fall       ; CLK             ;
+;  Q3[5]    ; CLK        ; 3.569 ; 3.569 ; Fall       ; CLK             ;
+;  Q3[6]    ; CLK        ; 3.564 ; 3.564 ; Fall       ; CLK             ;
+;  Q3[7]    ; CLK        ; 3.600 ; 3.600 ; Fall       ; CLK             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Minimum Clock to Output Times                                         ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; uIR[*]    ; CLK        ; 5.475 ; 5.475 ; Rise       ; CLK             ;
+;  uIR[0]   ; CLK        ; 5.790 ; 5.790 ; Rise       ; CLK             ;
+;  uIR[1]   ; CLK        ; 5.623 ; 5.623 ; Rise       ; CLK             ;
+;  uIR[2]   ; CLK        ; 5.620 ; 5.620 ; Rise       ; CLK             ;
+;  uIR[3]   ; CLK        ; 5.601 ; 5.601 ; Rise       ; CLK             ;
+;  uIR[4]   ; CLK        ; 5.625 ; 5.625 ; Rise       ; CLK             ;
+;  uIR[5]   ; CLK        ; 5.629 ; 5.629 ; Rise       ; CLK             ;
+;  uIR[6]   ; CLK        ; 5.859 ; 5.859 ; Rise       ; CLK             ;
+;  uIR[7]   ; CLK        ; 5.731 ; 5.731 ; Rise       ; CLK             ;
+;  uIR[8]   ; CLK        ; 5.744 ; 5.744 ; Rise       ; CLK             ;
+;  uIR[9]   ; CLK        ; 5.763 ; 5.763 ; Rise       ; CLK             ;
+;  uIR[10]  ; CLK        ; 5.861 ; 5.861 ; Rise       ; CLK             ;
+;  uIR[11]  ; CLK        ; 5.835 ; 5.835 ; Rise       ; CLK             ;
+;  uIR[12]  ; CLK        ; 5.722 ; 5.722 ; Rise       ; CLK             ;
+;  uIR[13]  ; CLK        ; 5.652 ; 5.652 ; Rise       ; CLK             ;
+;  uIR[14]  ; CLK        ; 5.611 ; 5.611 ; Rise       ; CLK             ;
+;  uIR[15]  ; CLK        ; 5.498 ; 5.498 ; Rise       ; CLK             ;
+;  uIR[16]  ; CLK        ; 5.475 ; 5.475 ; Rise       ; CLK             ;
+;  uIR[17]  ; CLK        ; 5.508 ; 5.508 ; Rise       ; CLK             ;
+;  uIR[18]  ; CLK        ; 5.647 ; 5.647 ; Rise       ; CLK             ;
+;  uIR[19]  ; CLK        ; 5.614 ; 5.614 ; Rise       ; CLK             ;
+;  uIR[20]  ; CLK        ; 5.616 ; 5.616 ; Rise       ; CLK             ;
+;  uIR[21]  ; CLK        ; 5.640 ; 5.640 ; Rise       ; CLK             ;
+;  uIR[22]  ; CLK        ; 5.805 ; 5.805 ; Rise       ; CLK             ;
+;  uIR[23]  ; CLK        ; 5.778 ; 5.778 ; Rise       ; CLK             ;
+; Q0[*]     ; CLK        ; 4.003 ; 4.003 ; Fall       ; CLK             ;
+;  Q0[0]    ; CLK        ; 4.228 ; 4.228 ; Fall       ; CLK             ;
+;  Q0[1]    ; CLK        ; 4.003 ; 4.003 ; Fall       ; CLK             ;
+;  Q0[2]    ; CLK        ; 4.036 ; 4.036 ; Fall       ; CLK             ;
+;  Q0[3]    ; CLK        ; 4.056 ; 4.056 ; Fall       ; CLK             ;
+;  Q0[4]    ; CLK        ; 4.177 ; 4.177 ; Fall       ; CLK             ;
+;  Q0[5]    ; CLK        ; 4.282 ; 4.282 ; Fall       ; CLK             ;
+;  Q0[6]    ; CLK        ; 4.236 ; 4.236 ; Fall       ; CLK             ;
+;  Q0[7]    ; CLK        ; 4.275 ; 4.275 ; Fall       ; CLK             ;
+; Q1[*]     ; CLK        ; 4.140 ; 4.140 ; Fall       ; CLK             ;
+;  Q1[0]    ; CLK        ; 4.410 ; 4.410 ; Fall       ; CLK             ;
+;  Q1[1]    ; CLK        ; 4.254 ; 4.254 ; Fall       ; CLK             ;
+;  Q1[2]    ; CLK        ; 4.253 ; 4.253 ; Fall       ; CLK             ;
+;  Q1[3]    ; CLK        ; 4.174 ; 4.174 ; Fall       ; CLK             ;
+;  Q1[4]    ; CLK        ; 4.140 ; 4.140 ; Fall       ; CLK             ;
+;  Q1[5]    ; CLK        ; 4.412 ; 4.412 ; Fall       ; CLK             ;
+;  Q1[6]    ; CLK        ; 4.423 ; 4.423 ; Fall       ; CLK             ;
+;  Q1[7]    ; CLK        ; 4.190 ; 4.190 ; Fall       ; CLK             ;
+; Q2[*]     ; CLK        ; 3.923 ; 3.923 ; Fall       ; CLK             ;
+;  Q2[0]    ; CLK        ; 4.447 ; 4.447 ; Fall       ; CLK             ;
+;  Q2[1]    ; CLK        ; 4.160 ; 4.160 ; Fall       ; CLK             ;
+;  Q2[2]    ; CLK        ; 4.484 ; 4.484 ; Fall       ; CLK             ;
+;  Q2[3]    ; CLK        ; 3.923 ; 3.923 ; Fall       ; CLK             ;
+;  Q2[4]    ; CLK        ; 4.090 ; 4.090 ; Fall       ; CLK             ;
+;  Q2[5]    ; CLK        ; 4.169 ; 4.169 ; Fall       ; CLK             ;
+;  Q2[6]    ; CLK        ; 4.375 ; 4.375 ; Fall       ; CLK             ;
+;  Q2[7]    ; CLK        ; 4.037 ; 4.037 ; Fall       ; CLK             ;
+; Q3[*]     ; CLK        ; 3.564 ; 3.564 ; Fall       ; CLK             ;
+;  Q3[0]    ; CLK        ; 3.869 ; 3.869 ; Fall       ; CLK             ;
+;  Q3[1]    ; CLK        ; 3.758 ; 3.758 ; Fall       ; CLK             ;
+;  Q3[2]    ; CLK        ; 3.762 ; 3.762 ; Fall       ; CLK             ;
+;  Q3[3]    ; CLK        ; 3.582 ; 3.582 ; Fall       ; CLK             ;
+;  Q3[4]    ; CLK        ; 3.594 ; 3.594 ; Fall       ; CLK             ;
+;  Q3[5]    ; CLK        ; 3.569 ; 3.569 ; Fall       ; CLK             ;
+;  Q3[6]    ; CLK        ; 3.564 ; 3.564 ; Fall       ; CLK             ;
+;  Q3[7]    ; CLK        ; 3.600 ; 3.600 ; Fall       ; CLK             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++--------------------------------------------------------------------------------+
+; Multicorner Timing Analysis Summary                                            ;
++------------------+----------+-------+----------+---------+---------------------+
+; Clock            ; Setup    ; Hold  ; Recovery ; Removal ; Minimum Pulse Width ;
++------------------+----------+-------+----------+---------+---------------------+
+; Worst-case Slack ; -13.772  ; 0.215 ; N/A      ; N/A     ; -2.277              ;
+;  CLK             ; -13.772  ; 0.215 ; N/A      ; N/A     ; -2.277              ;
+; Design-wide TNS  ; -414.38  ; 0.0   ; 0.0      ; 0.0     ; -134.165            ;
+;  CLK             ; -414.380 ; 0.000 ; N/A      ; N/A     ; -134.165            ;
++------------------+----------+-------+----------+---------+---------------------+
+
+
++-------------------------------------------------------------------------+
+; Clock to Output Times                                                   ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; uIR[*]    ; CLK        ; 12.275 ; 12.275 ; Rise       ; CLK             ;
+;  uIR[0]   ; CLK        ; 11.996 ; 11.996 ; Rise       ; CLK             ;
+;  uIR[1]   ; CLK        ; 11.524 ; 11.524 ; Rise       ; CLK             ;
+;  uIR[2]   ; CLK        ; 11.534 ; 11.534 ; Rise       ; CLK             ;
+;  uIR[3]   ; CLK        ; 11.501 ; 11.501 ; Rise       ; CLK             ;
+;  uIR[4]   ; CLK        ; 11.525 ; 11.525 ; Rise       ; CLK             ;
+;  uIR[5]   ; CLK        ; 11.532 ; 11.532 ; Rise       ; CLK             ;
+;  uIR[6]   ; CLK        ; 12.275 ; 12.275 ; Rise       ; CLK             ;
+;  uIR[7]   ; CLK        ; 11.893 ; 11.893 ; Rise       ; CLK             ;
+;  uIR[8]   ; CLK        ; 11.908 ; 11.908 ; Rise       ; CLK             ;
+;  uIR[9]   ; CLK        ; 11.927 ; 11.927 ; Rise       ; CLK             ;
+;  uIR[10]  ; CLK        ; 12.269 ; 12.269 ; Rise       ; CLK             ;
+;  uIR[11]  ; CLK        ; 12.236 ; 12.236 ; Rise       ; CLK             ;
+;  uIR[12]  ; CLK        ; 11.936 ; 11.936 ; Rise       ; CLK             ;
+;  uIR[13]  ; CLK        ; 11.800 ; 11.800 ; Rise       ; CLK             ;
+;  uIR[14]  ; CLK        ; 11.738 ; 11.738 ; Rise       ; CLK             ;
+;  uIR[15]  ; CLK        ; 11.376 ; 11.376 ; Rise       ; CLK             ;
+;  uIR[16]  ; CLK        ; 11.348 ; 11.348 ; Rise       ; CLK             ;
+;  uIR[17]  ; CLK        ; 11.399 ; 11.399 ; Rise       ; CLK             ;
+;  uIR[18]  ; CLK        ; 11.817 ; 11.817 ; Rise       ; CLK             ;
+;  uIR[19]  ; CLK        ; 11.754 ; 11.754 ; Rise       ; CLK             ;
+;  uIR[20]  ; CLK        ; 11.751 ; 11.751 ; Rise       ; CLK             ;
+;  uIR[21]  ; CLK        ; 11.799 ; 11.799 ; Rise       ; CLK             ;
+;  uIR[22]  ; CLK        ; 12.252 ; 12.252 ; Rise       ; CLK             ;
+;  uIR[23]  ; CLK        ; 12.221 ; 12.221 ; Rise       ; CLK             ;
+; Q0[*]     ; CLK        ; 9.711  ; 9.711  ; Fall       ; CLK             ;
+;  Q0[0]    ; CLK        ; 9.636  ; 9.636  ; Fall       ; CLK             ;
+;  Q0[1]    ; CLK        ; 8.883  ; 8.883  ; Fall       ; CLK             ;
+;  Q0[2]    ; CLK        ; 8.947  ; 8.947  ; Fall       ; CLK             ;
+;  Q0[3]    ; CLK        ; 9.020  ; 9.020  ; Fall       ; CLK             ;
+;  Q0[4]    ; CLK        ; 9.278  ; 9.278  ; Fall       ; CLK             ;
+;  Q0[5]    ; CLK        ; 9.710  ; 9.710  ; Fall       ; CLK             ;
+;  Q0[6]    ; CLK        ; 9.465  ; 9.465  ; Fall       ; CLK             ;
+;  Q0[7]    ; CLK        ; 9.711  ; 9.711  ; Fall       ; CLK             ;
+; Q1[*]     ; CLK        ; 9.886  ; 9.886  ; Fall       ; CLK             ;
+;  Q1[0]    ; CLK        ; 9.840  ; 9.840  ; Fall       ; CLK             ;
+;  Q1[1]    ; CLK        ; 9.464  ; 9.464  ; Fall       ; CLK             ;
+;  Q1[2]    ; CLK        ; 9.419  ; 9.419  ; Fall       ; CLK             ;
+;  Q1[3]    ; CLK        ; 9.105  ; 9.105  ; Fall       ; CLK             ;
+;  Q1[4]    ; CLK        ; 8.965  ; 8.965  ; Fall       ; CLK             ;
+;  Q1[5]    ; CLK        ; 9.872  ; 9.872  ; Fall       ; CLK             ;
+;  Q1[6]    ; CLK        ; 9.886  ; 9.886  ; Fall       ; CLK             ;
+;  Q1[7]    ; CLK        ; 9.146  ; 9.146  ; Fall       ; CLK             ;
+; Q2[*]     ; CLK        ; 10.460 ; 10.460 ; Fall       ; CLK             ;
+;  Q2[0]    ; CLK        ; 10.348 ; 10.348 ; Fall       ; CLK             ;
+;  Q2[1]    ; CLK        ; 9.208  ; 9.208  ; Fall       ; CLK             ;
+;  Q2[2]    ; CLK        ; 10.460 ; 10.460 ; Fall       ; CLK             ;
+;  Q2[3]    ; CLK        ; 8.496  ; 8.496  ; Fall       ; CLK             ;
+;  Q2[4]    ; CLK        ; 9.107  ; 9.107  ; Fall       ; CLK             ;
+;  Q2[5]    ; CLK        ; 9.535  ; 9.535  ; Fall       ; CLK             ;
+;  Q2[6]    ; CLK        ; 10.081 ; 10.081 ; Fall       ; CLK             ;
+;  Q2[7]    ; CLK        ; 9.137  ; 9.137  ; Fall       ; CLK             ;
+; Q3[*]     ; CLK        ; 8.496  ; 8.496  ; Fall       ; CLK             ;
+;  Q3[0]    ; CLK        ; 8.496  ; 8.496  ; Fall       ; CLK             ;
+;  Q3[1]    ; CLK        ; 8.136  ; 8.136  ; Fall       ; CLK             ;
+;  Q3[2]    ; CLK        ; 7.906  ; 7.906  ; Fall       ; CLK             ;
+;  Q3[3]    ; CLK        ; 7.420  ; 7.420  ; Fall       ; CLK             ;
+;  Q3[4]    ; CLK        ; 7.432  ; 7.432  ; Fall       ; CLK             ;
+;  Q3[5]    ; CLK        ; 7.393  ; 7.393  ; Fall       ; CLK             ;
+;  Q3[6]    ; CLK        ; 7.394  ; 7.394  ; Fall       ; CLK             ;
+;  Q3[7]    ; CLK        ; 7.449  ; 7.449  ; Fall       ; CLK             ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Minimum Clock to Output Times                                         ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; uIR[*]    ; CLK        ; 5.475 ; 5.475 ; Rise       ; CLK             ;
+;  uIR[0]   ; CLK        ; 5.790 ; 5.790 ; Rise       ; CLK             ;
+;  uIR[1]   ; CLK        ; 5.623 ; 5.623 ; Rise       ; CLK             ;
+;  uIR[2]   ; CLK        ; 5.620 ; 5.620 ; Rise       ; CLK             ;
+;  uIR[3]   ; CLK        ; 5.601 ; 5.601 ; Rise       ; CLK             ;
+;  uIR[4]   ; CLK        ; 5.625 ; 5.625 ; Rise       ; CLK             ;
+;  uIR[5]   ; CLK        ; 5.629 ; 5.629 ; Rise       ; CLK             ;
+;  uIR[6]   ; CLK        ; 5.859 ; 5.859 ; Rise       ; CLK             ;
+;  uIR[7]   ; CLK        ; 5.731 ; 5.731 ; Rise       ; CLK             ;
+;  uIR[8]   ; CLK        ; 5.744 ; 5.744 ; Rise       ; CLK             ;
+;  uIR[9]   ; CLK        ; 5.763 ; 5.763 ; Rise       ; CLK             ;
+;  uIR[10]  ; CLK        ; 5.861 ; 5.861 ; Rise       ; CLK             ;
+;  uIR[11]  ; CLK        ; 5.835 ; 5.835 ; Rise       ; CLK             ;
+;  uIR[12]  ; CLK        ; 5.722 ; 5.722 ; Rise       ; CLK             ;
+;  uIR[13]  ; CLK        ; 5.652 ; 5.652 ; Rise       ; CLK             ;
+;  uIR[14]  ; CLK        ; 5.611 ; 5.611 ; Rise       ; CLK             ;
+;  uIR[15]  ; CLK        ; 5.498 ; 5.498 ; Rise       ; CLK             ;
+;  uIR[16]  ; CLK        ; 5.475 ; 5.475 ; Rise       ; CLK             ;
+;  uIR[17]  ; CLK        ; 5.508 ; 5.508 ; Rise       ; CLK             ;
+;  uIR[18]  ; CLK        ; 5.647 ; 5.647 ; Rise       ; CLK             ;
+;  uIR[19]  ; CLK        ; 5.614 ; 5.614 ; Rise       ; CLK             ;
+;  uIR[20]  ; CLK        ; 5.616 ; 5.616 ; Rise       ; CLK             ;
+;  uIR[21]  ; CLK        ; 5.640 ; 5.640 ; Rise       ; CLK             ;
+;  uIR[22]  ; CLK        ; 5.805 ; 5.805 ; Rise       ; CLK             ;
+;  uIR[23]  ; CLK        ; 5.778 ; 5.778 ; Rise       ; CLK             ;
+; Q0[*]     ; CLK        ; 4.003 ; 4.003 ; Fall       ; CLK             ;
+;  Q0[0]    ; CLK        ; 4.228 ; 4.228 ; Fall       ; CLK             ;
+;  Q0[1]    ; CLK        ; 4.003 ; 4.003 ; Fall       ; CLK             ;
+;  Q0[2]    ; CLK        ; 4.036 ; 4.036 ; Fall       ; CLK             ;
+;  Q0[3]    ; CLK        ; 4.056 ; 4.056 ; Fall       ; CLK             ;
+;  Q0[4]    ; CLK        ; 4.177 ; 4.177 ; Fall       ; CLK             ;
+;  Q0[5]    ; CLK        ; 4.282 ; 4.282 ; Fall       ; CLK             ;
+;  Q0[6]    ; CLK        ; 4.236 ; 4.236 ; Fall       ; CLK             ;
+;  Q0[7]    ; CLK        ; 4.275 ; 4.275 ; Fall       ; CLK             ;
+; Q1[*]     ; CLK        ; 4.140 ; 4.140 ; Fall       ; CLK             ;
+;  Q1[0]    ; CLK        ; 4.410 ; 4.410 ; Fall       ; CLK             ;
+;  Q1[1]    ; CLK        ; 4.254 ; 4.254 ; Fall       ; CLK             ;
+;  Q1[2]    ; CLK        ; 4.253 ; 4.253 ; Fall       ; CLK             ;
+;  Q1[3]    ; CLK        ; 4.174 ; 4.174 ; Fall       ; CLK             ;
+;  Q1[4]    ; CLK        ; 4.140 ; 4.140 ; Fall       ; CLK             ;
+;  Q1[5]    ; CLK        ; 4.412 ; 4.412 ; Fall       ; CLK             ;
+;  Q1[6]    ; CLK        ; 4.423 ; 4.423 ; Fall       ; CLK             ;
+;  Q1[7]    ; CLK        ; 4.190 ; 4.190 ; Fall       ; CLK             ;
+; Q2[*]     ; CLK        ; 3.923 ; 3.923 ; Fall       ; CLK             ;
+;  Q2[0]    ; CLK        ; 4.447 ; 4.447 ; Fall       ; CLK             ;
+;  Q2[1]    ; CLK        ; 4.160 ; 4.160 ; Fall       ; CLK             ;
+;  Q2[2]    ; CLK        ; 4.484 ; 4.484 ; Fall       ; CLK             ;
+;  Q2[3]    ; CLK        ; 3.923 ; 3.923 ; Fall       ; CLK             ;
+;  Q2[4]    ; CLK        ; 4.090 ; 4.090 ; Fall       ; CLK             ;
+;  Q2[5]    ; CLK        ; 4.169 ; 4.169 ; Fall       ; CLK             ;
+;  Q2[6]    ; CLK        ; 4.375 ; 4.375 ; Fall       ; CLK             ;
+;  Q2[7]    ; CLK        ; 4.037 ; 4.037 ; Fall       ; CLK             ;
+; Q3[*]     ; CLK        ; 3.564 ; 3.564 ; Fall       ; CLK             ;
+;  Q3[0]    ; CLK        ; 3.869 ; 3.869 ; Fall       ; CLK             ;
+;  Q3[1]    ; CLK        ; 3.758 ; 3.758 ; Fall       ; CLK             ;
+;  Q3[2]    ; CLK        ; 3.762 ; 3.762 ; Fall       ; CLK             ;
+;  Q3[3]    ; CLK        ; 3.582 ; 3.582 ; Fall       ; CLK             ;
+;  Q3[4]    ; CLK        ; 3.594 ; 3.594 ; Fall       ; CLK             ;
+;  Q3[5]    ; CLK        ; 3.569 ; 3.569 ; Fall       ; CLK             ;
+;  Q3[6]    ; CLK        ; 3.564 ; 3.564 ; Fall       ; CLK             ;
+;  Q3[7]    ; CLK        ; 3.600 ; 3.600 ; Fall       ; CLK             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------+
+; Setup Transfers                                                   ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; CLK        ; CLK      ; 0        ; 16       ; 24608    ; 2148     ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++-------------------------------------------------------------------+
+; Hold Transfers                                                    ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; CLK        ; CLK      ; 0        ; 16       ; 24608    ; 2148     ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
+---------------
+; Report TCCS ;
+---------------
+No dedicated SERDES Transmitter circuitry present in device or used in design
+
+
+---------------
+; Report RSKM ;
+---------------
+No dedicated SERDES Receiver circuitry present in device or used in design
+
+
++------------------------------------------------+
+; Unconstrained Paths                            ;
++---------------------------------+-------+------+
+; Property                        ; Setup ; Hold ;
++---------------------------------+-------+------+
+; Illegal Clocks                  ; 0     ; 0    ;
+; Unconstrained Clocks            ; 0     ; 0    ;
+; Unconstrained Input Ports       ; 1     ; 1    ;
+; Unconstrained Input Port Paths  ; 40    ; 40   ;
+; Unconstrained Output Ports      ; 56    ; 56   ;
+; Unconstrained Output Port Paths ; 224   ; 224  ;
++---------------------------------+-------+------+
+
+
++------------------------------------+
+; TimeQuest Timing Analyzer Messages ;
++------------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 64-Bit TimeQuest Timing Analyzer
+    Info: Version 13.0.0 Build 156 04/24/2013 SJ Full Version
+    Info: Processing started: Wed Apr 08 19:46:12 2026
+Info: Command: quartus_sta fullplus -c fullplus
+Info: qsta_default_script.tcl version: #1
+Info (11104): Parallel Compilation has detected 28 hyper-threaded processors. However, the extra hyper-threaded processors will not be used by default. Parallel Compilation will use 16 of the 20 physical processors detected instead.
+Info (21077): Low junction temperature is 0 degrees C
+Info (21077): High junction temperature is 85 degrees C
+Critical Warning (332012): Synopsys Design Constraints File file not found: 'fullplus.sdc'. A Synopsys Design Constraints File is required by the TimeQuest Timing Analyzer to get proper timing constraints. Without it, the Compiler will not properly optimize the design.
+Info (332142): No user constrained base clocks found in the design. Calling "derive_clocks -period 1.0"
+Info (332105): Deriving Clocks
+    Info (332105): create_clock -period 1.000 -name CLK CLK
+Info: Found TIMEQUEST_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
+Info: Analyzing Slow Model
+Critical Warning (332148): Timing requirements not met
+Info (332146): Worst-case setup slack is -13.772
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):   -13.772      -414.380 CLK 
+Info (332146): Worst-case hold slack is 0.499
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     0.499         0.000 CLK 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is -2.277
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -2.277      -134.165 CLK 
+Info (332001): The selected device family is not supported by the report_metastability command.
+Info: Analyzing Fast Model
+Critical Warning (332148): Timing requirements not met
+Info (332146): Worst-case setup slack is -4.572
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -4.572      -132.566 CLK 
+Info (332146): Worst-case hold slack is 0.215
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     0.215         0.000 CLK 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is -1.423
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -1.423       -86.916 CLK 
+Info (332001): The selected device family is not supported by the report_metastability command.
+Info (332102): Design is not fully constrained for setup requirements
+Info (332102): Design is not fully constrained for hold requirements
+Info: Quartus II 64-Bit TimeQuest Timing Analyzer was successful. 0 errors, 3 warnings
+    Info: Peak virtual memory: 4606 megabytes
+    Info: Processing ended: Wed Apr 08 19:46:13 2026
+    Info: Elapsed time: 00:00:01
+    Info: Total CPU time (on all processors): 00:00:01
+
+

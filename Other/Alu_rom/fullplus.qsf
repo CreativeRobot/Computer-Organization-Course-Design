@@ -1,0 +1,155 @@
+# -------------------------------------------------------------------------- #
+#
+# Copyright (C) 1991-2013 Altera Corporation
+# Your use of Altera Corporation's design tools, logic functions 
+# and other software and tools, and its AMPP partner logic 
+# functions, and any output files from any of the foregoing 
+# (including device programming or simulation files), and any 
+# associated documentation or information are expressly subject 
+# to the terms and conditions of the Altera Program License 
+# Subscription Agreement, Altera MegaCore Function License 
+# Agreement, or other applicable license agreement, including, 
+# without limitation, that your use is for the sole purpose of 
+# programming logic devices manufactured by Altera and sold by 
+# Altera or its authorized distributors.  Please refer to the 
+# applicable agreement for further details.
+#
+# -------------------------------------------------------------------------- #
+#
+# Quartus II 64-Bit
+# Version 13.0.0 Build 156 04/24/2013 SJ Full Version
+# Date created = 11:16:42  March 31, 2026
+#
+# -------------------------------------------------------------------------- #
+#
+# Notes:
+#
+# 1) The default values for assignments are stored in the file:
+#		fullplus_assignment_defaults.qdf
+#    If this file doesn't exist, see file:
+#		assignment_defaults.qdf
+#
+# 2) Altera recommends that you do not modify this file. This
+#    file is updated automatically by the Quartus II software
+#    and any changes you make may be lost or overwritten.
+#
+# -------------------------------------------------------------------------- #
+
+
+set_global_assignment -name FAMILY "Cyclone II"
+set_global_assignment -name DEVICE EP2C8Q208C8
+set_global_assignment -name TOP_LEVEL_ENTITY alu_subsystem_rom
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION 13.0
+set_global_assignment -name PROJECT_CREATION_TIME_DATE "11:16:42  MARCH 31, 2026"
+set_global_assignment -name LAST_QUARTUS_VERSION 13.0
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
+set_global_assignment -name ERROR_CHECK_FREQUENCY_DIVISOR 1
+set_global_assignment -name EDA_SIMULATION_TOOL "ModelSim-Altera (Verilog)"
+set_global_assignment -name EDA_OUTPUT_DATA_FORMAT "VERILOG HDL" -section_id eda_simulation
+set_global_assignment -name BDF_FILE fullplus.bdf
+set_global_assignment -name SIMULATION_MODE FUNCTIONAL
+set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST ON -section_id eda_simulation
+set_global_assignment -name EDA_TIME_SCALE "1 ps" -section_id eda_simulation
+set_global_assignment -name BDF_FILE halfadd.bdf
+set_global_assignment -name BDF_FILE addbus4.bdf
+set_global_assignment -name VECTOR_WAVEFORM_FILE busadd4.vwf
+set_global_assignment -name VECTOR_WAVEFORM_FILE adddevice_4.vwf
+set_global_assignment -name BDF_FILE adddevice.bdf
+set_global_assignment -name BDF_FILE test_fadd.bdf
+set_global_assignment -name VECTOR_WAVEFORM_FILE test_fulladd.vwf
+set_global_assignment -name VECTOR_WAVEFORM_FILE adddevice_4_01.vwf
+set_global_assignment -name BDF_FILE adddevice_8.bdf
+set_global_assignment -name BDF_FILE selectdevice.bdf
+set_global_assignment -name BDF_FILE selectdevice_param.bdf
+set_global_assignment -name BDF_FILE selectdevice_4to1_param.bdf
+set_global_assignment -name BDF_FILE "2-4Decoder.bdf"
+set_global_assignment -name VECTOR_WAVEFORM_FILE "2-4decoder.vwf"
+set_global_assignment -name VECTOR_OUTPUT_FORMAT VWF
+set_global_assignment -name BDF_FILE "3-8decoder.bdf"
+set_global_assignment -name VECTOR_WAVEFORM_FILE "3-8decoder.vwf"
+set_global_assignment -name BDF_FILE shifter.bdf
+set_global_assignment -name VECTOR_WAVEFORM_FILE shifter.vwf
+set_global_assignment -name BDF_FILE register_trigger.bdf
+set_global_assignment -name VECTOR_WAVEFORM_FILE register_trigger.vwf
+set_global_assignment -name BDF_FILE register_lib.bdf
+set_global_assignment -name BDF_FILE countdevice_8.bdf
+set_global_assignment -name BDF_FILE countdevice_8_final.bdf
+set_global_assignment -name BDF_FILE ALU_8_74181_chuan.bdf
+set_global_assignment -name BDF_FILE ALU_8_74181_bing78182.bdf
+set_global_assignment -name VECTOR_WAVEFORM_FILE output_files/Waveform.vwf
+set_global_assignment -name BDF_FILE shifter_improved.bdf
+set_global_assignment -name QIP_FILE lpm_mux0.qip
+set_global_assignment -name QIP_FILE lpm_mux1.qip
+set_global_assignment -name BDF_FILE selectdevice_4to1_9width.bdf
+set_global_assignment -name BDF_FILE shifter_test.bdf
+set_global_assignment -name BDF_FILE addandsubdevice_8.bdf
+set_global_assignment -name BDF_FILE alucomb.bdf
+set_global_assignment -name BDF_FILE regsiter_en.bdf
+set_global_assignment -name BDF_FILE alu_subsystem.bdf
+set_global_assignment -name BDF_FILE alu_subsystem_rom.bdf
+set_global_assignment -name VECTOR_WAVEFORM_FILE alu.vwf
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_global_assignment -name MIF_FILE alu.mif
+set_global_assignment -name VECTOR_WAVEFORM_FILE alu_rom.vwf
+set_global_assignment -name VECTOR_WAVEFORM_FILE Waveform.vwf
+set_global_assignment -name VECTOR_WAVEFORM_FILE Waveform1.vwf
+set_global_assignment -name INCREMENTAL_VECTOR_INPUT_SOURCE "C:/Users/29362/Desktop/quatus_projects/Waveform1.vwf"
+set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "3.3-V LVTTL"
+set_location_assignment PIN_132 -to CLK
+set_location_assignment PIN_107 -to CLRN
+set_location_assignment PIN_150 -to Q0[7]
+set_location_assignment PIN_149 -to Q0[6]
+set_location_assignment PIN_147 -to Q0[5]
+set_location_assignment PIN_146 -to Q0[4]
+set_location_assignment PIN_145 -to Q0[3]
+set_location_assignment PIN_144 -to Q0[2]
+set_location_assignment PIN_143 -to Q0[1]
+set_location_assignment PIN_142 -to Q0[0]
+set_location_assignment PIN_165 -to Q1[7]
+set_location_assignment PIN_164 -to Q1[6]
+set_location_assignment PIN_163 -to Q1[5]
+set_location_assignment PIN_162 -to Q1[4]
+set_location_assignment PIN_161 -to Q1[3]
+set_location_assignment PIN_160 -to Q1[2]
+set_location_assignment PIN_152 -to Q1[1]
+set_location_assignment PIN_151 -to Q1[0]
+set_location_assignment PIN_44 -to Q2[7]
+set_location_assignment PIN_43 -to Q2[6]
+set_location_assignment PIN_41 -to Q2[5]
+set_location_assignment PIN_40 -to Q2[4]
+set_location_assignment PIN_39 -to Q2[3]
+set_location_assignment PIN_37 -to Q2[2]
+set_location_assignment PIN_35 -to Q2[1]
+set_location_assignment PIN_34 -to Q2[0]
+set_location_assignment PIN_127 -to uIR[23]
+set_location_assignment PIN_118 -to uIR[22]
+set_location_assignment PIN_117 -to uIR[21]
+set_location_assignment PIN_116 -to uIR[20]
+set_location_assignment PIN_115 -to uIR[19]
+set_location_assignment PIN_114 -to uIR[18]
+set_location_assignment PIN_113 -to uIR[17]
+set_location_assignment PIN_112 -to uIR[16]
+set_location_assignment PIN_110 -to uIR[15]
+set_location_assignment PIN_108 -to uIR[14]
+set_location_assignment PIN_106 -to uIR[13]
+set_location_assignment PIN_105 -to uIR[12]
+set_location_assignment PIN_104 -to uIR[11]
+set_location_assignment PIN_103 -to uIR[10]
+set_location_assignment PIN_102 -to uIR[9]
+set_location_assignment PIN_101 -to uIR[8]
+set_location_assignment PIN_99 -to uIR[7]
+set_location_assignment PIN_97 -to uIR[6]
+set_location_assignment PIN_96 -to uIR[5]
+set_location_assignment PIN_95 -to uIR[4]
+set_location_assignment PIN_94 -to uIR[3]
+set_location_assignment PIN_92 -to uIR[2]
+set_location_assignment PIN_90 -to uIR[1]
+set_location_assignment PIN_89 -to uIR[0]
+set_global_assignment -name USE_CONFIGURATION_DEVICE ON
+set_global_assignment -name CYCLONEII_RESERVE_NCEO_AFTER_CONFIGURATION "USE AS REGULAR IO"
+set_global_assignment -name RESERVE_ASDO_AFTER_CONFIGURATION "USE AS REGULAR IO"
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top

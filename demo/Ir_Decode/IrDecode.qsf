@@ -1,0 +1,96 @@
+# Copyright (C) 1991-2008 Altera Corporation
+# Your use of Altera Corporation's design tools, logic functions 
+# and other software and tools, and its AMPP partner logic 
+# functions, and any output files from any of the foregoing 
+# (including device programming or simulation files), and any 
+# associated documentation or information are expressly subject 
+# to the terms and conditions of the Altera Program License 
+# Subscription Agreement, Altera MegaCore Function License 
+# Agreement, or other applicable license agreement, including, 
+# without limitation, that your use is for the sole purpose of 
+# programming logic devices manufactured by Altera and sold by 
+# Altera or its authorized distributors.  Please refer to the 
+# applicable agreement for further details.
+
+
+# The default values for assignments are stored in the file
+#		IrDecode_assignment_defaults.qdf
+# If this file doesn't exist, and for assignments not listed, see file
+#		assignment_defaults.qdf
+
+# Altera recommends that you do not modify this file. This
+# file is updated automatically by the Quartus II software
+# and any changes you make may be lost or overwritten.
+
+
+set_global_assignment -name FAMILY "Cyclone II"
+set_global_assignment -name DEVICE EP2C8Q208C8
+set_global_assignment -name TOP_LEVEL_ENTITY IrDecode
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION 8.1
+set_global_assignment -name PROJECT_CREATION_TIME_DATE "14:11:31  MAY 23, 2026"
+set_global_assignment -name LAST_QUARTUS_VERSION 8.1
+set_global_assignment -name USE_GENERATED_PHYSICAL_CONSTRAINTS OFF -section_id eda_blast_fpga
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_global_assignment -name LL_ROOT_REGION ON -section_id "Root Region"
+set_global_assignment -name LL_MEMBER_STATE LOCKED -section_id "Root Region"
+set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "3.3-V LVTTL"
+set_location_assignment PIN_67 -to Cp
+set_location_assignment PIN_88 -to IR[7]
+set_location_assignment PIN_87 -to IR[6]
+set_location_assignment PIN_86 -to IR[5]
+set_location_assignment PIN_84 -to IR[4]
+set_location_assignment PIN_82 -to IR[3]
+set_location_assignment PIN_81 -to IR[2]
+set_location_assignment PIN_80 -to IR[1]
+set_location_assignment PIN_77 -to IR[0]
+set_location_assignment PIN_107 -to K0
+set_location_assignment PIN_130 -to K1
+set_location_assignment PIN_129 -to OverFlow
+set_location_assignment PIN_127 -to Rom_In[23]
+set_location_assignment PIN_118 -to Rom_In[22]
+set_location_assignment PIN_117 -to Rom_In[21]
+set_location_assignment PIN_116 -to Rom_In[20]
+set_location_assignment PIN_115 -to Rom_In[19]
+set_location_assignment PIN_114 -to Rom_In[18]
+set_location_assignment PIN_113 -to Rom_In[17]
+set_location_assignment PIN_112 -to Rom_In[16]
+set_location_assignment PIN_110 -to Rom_In[15]
+set_location_assignment PIN_108 -to Rom_In[14]
+set_location_assignment PIN_106 -to Rom_In[13]
+set_location_assignment PIN_105 -to Rom_In[12]
+set_location_assignment PIN_104 -to Rom_In[11]
+set_location_assignment PIN_103 -to Rom_In[10]
+set_location_assignment PIN_102 -to Rom_In[9]
+set_location_assignment PIN_101 -to Rom_In[8]
+set_location_assignment PIN_99 -to Rom_In[7]
+set_location_assignment PIN_97 -to Rom_In[6]
+set_location_assignment PIN_96 -to Rom_In[5]
+set_location_assignment PIN_95 -to Rom_In[4]
+set_location_assignment PIN_94 -to Rom_In[3]
+set_location_assignment PIN_92 -to Rom_In[2]
+set_location_assignment PIN_90 -to Rom_In[1]
+set_location_assignment PIN_89 -to Rom_In[0]
+set_location_assignment PIN_33 -to Rom_Ad[7]
+set_location_assignment PIN_31 -to Rom_Ad[6]
+set_location_assignment PIN_30 -to Rom_Ad[5]
+set_location_assignment PIN_15 -to Rom_Ad[4]
+set_location_assignment PIN_14 -to Rom_Ad[3]
+set_location_assignment PIN_13 -to Rom_Ad[2]
+set_location_assignment PIN_12 -to Rom_Ad[1]
+set_location_assignment PIN_11 -to Rom_Ad[0]
+set_global_assignment -name MISC_FILE "D:/lgh2/Ir_Decode/IrDecode.dpf"
+set_global_assignment -name USE_CONFIGURATION_DEVICE ON
+set_global_assignment -name CYCLONEII_RESERVE_NCEO_AFTER_CONFIGURATION "USE AS REGULAR IO"
+set_global_assignment -name RESERVE_ASDO_AFTER_CONFIGURATION "AS INPUT TRI-STATED"
+set_location_assignment PIN_191 -to test3[7]
+set_location_assignment PIN_189 -to test3[6]
+set_location_assignment PIN_188 -to test3[5]
+set_location_assignment PIN_187 -to test3[4]
+set_location_assignment PIN_185 -to test3[3]
+set_location_assignment PIN_182 -to test3[2]
+set_location_assignment PIN_181 -to test3[1]
+set_location_assignment PIN_180 -to test3[0]

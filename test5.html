@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>微指令控制信号导出工具</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --danger: #ef4444;
+      --success: #16a34a;
+      --warn: #d97706;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 24px;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      background: var(--card);
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+    }
+    h1 { margin: 0 0 8px; font-size: 1.4rem; }
+    .desc { color: var(--muted); font-size: 0.85rem; margin-bottom: 14px; }
+    code { background: #eef2ff; padding: 2px 5px; border-radius: 4px; font-family: ui-monospace, monospace; font-size: 0.85em; color: #334155; }
+    
+    textarea {
+      width: 100%;
+      height: 120px;
+      font-family: ui-monospace, monospace;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      resize: vertical;
+      font-size: 0.9rem;
+      background: #f8fafc;
+    }
+    textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2); }
+    
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    button:hover { background: var(--primary-hover); }
+    button.success { background: var(--success); }
+    button.success:hover { background: #15803d; }
+    button.warn { background: var(--warn); }
+    button.warn:hover { background: #b45309; }
+    button.secondary { background: var(--border); color: var(--text); }
+    button.secondary:hover { background: #cbd5e1; }
+    button.add-btn { background: var(--success); margin-top: 16px; width: 100%; padding: 10px; font-size: 1rem; }
+    button.add-btn:hover { background: #15803d; }
+    
+    .status { margin-left: auto; font-size: 0.8rem; color: var(--muted); }
+    .error { color: var(--danger); font-size: 0.85rem; margin-top: 8px; min-height: 1.2em; }
+    
+    .table-wrapper {
+      overflow-x: auto;
+      margin-top: 20px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 700px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 10px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    th { background: #f1f5f9; color: var(--muted); min-width: 100px; }
+    .th-name { font-weight: 600; font-size: 0.95rem; color: var(--text); }
+    .th-range { font-weight: 400; font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+    
+    input[type="text"], select {
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: ui-monospace, monospace;
+      width: 100%;
+      max-width: 110px;
+      background: white;
+    }
+    input[type="text"]:focus, select:focus { outline: none; border-color: var(--primary); }
+    input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; accent-color: var(--primary); }
+    
+    .hex-cell { display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 140px; background: #f8fafc; }
+    .hex-display { font-family: ui-monospace, monospace; font-weight: bold; color: var(--primary); }
+    .edit-hex-btn { background: transparent; padding: 4px; border-radius: 4px; color: var(--muted); font-size: 0.9rem; }
+    .edit-hex-btn:hover { background: #e2e8f0; color: var(--primary); }
+    .hex-input { width: 100px; }
+    
+    .del-btn { background: transparent; color: var(--danger); padding: 6px; border-radius: 6px; font-size: 1rem; line-height: 1; transition: background 0.2s; }
+    .del-btn:hover { background: #fee2e2; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔧 微指令控制信号导出工具</h1>
+    <p class="desc">
+      定义格式：<code>A..B => 信号名: {0: D, 1: E}</code> 或稠密格式 <code>A..B => 信号名: {D, E, F...}</code><br>
+      单比特简写：<code>N => FLAG</code>。无定义 → 手动输入16进制；1位无定义 → Checkbox。
+    </p>
+    <textarea id="defInput" placeholder="示例：&#10;31..24 => COND: {ALWAYS, NE, EQ, RESERVED}&#10;15..12 => OPCODE: {0000: NOP, 0001: ADD}&#10;7..0 => IMM&#10;3 => FLAG"></textarea>
+    <div class="toolbar">
+      <button onclick="initTable()">📐 解析生成</button>
+      <button class="success" onclick="saveToLocal()">💾 保存</button>
+      <button class="warn" onclick="loadFromLocal()">📂 加载</button>
+      <button onclick="exportCSV()">📤 导出CSV</button>
+      <button class="secondary" onclick="resetTool()">🗑 重置</button>
+      <span id="statusMsg" class="status"></span>
+    </div>
+    <div id="errorMsg" class="error"></div>
+
+    <div id="tableWrapper" class="hidden">
+      <div class="table-wrapper">
+        <table id="microTable">
+          <thead><tr id="tHead"></tr></thead>
+          <tbody id="tBody"></tbody>
+        </table>
+      </div>
+      <button class="add-btn" onclick="addRow()">+ 添加新微指令</button>
+    </div>
+  </div>
+
+<script>
+  let fields = [];
+  const MAX_BIT = 64;
+
+  function parseBigInt(valStr) {
+    if (!valStr) return 0n;
+    valStr = valStr.trim();
+    if (valStr.toLowerCase().startsWith('0b')) return BigInt('0b' + valStr.slice(2));
+    if (valStr.toLowerCase().startsWith('0x')) return BigInt(valStr);
+    if (/^[0-9a-fA-F]+$/.test(valStr)) return BigInt('0x' + valStr);
+    return BigInt(parseInt(valStr, 10) || 0);
+  }
+
+  function formatHex(val, digits) {
+    return '0x' + val.toString(16).toUpperCase().padStart(digits, '0');
+  }
+
+  function setStatus(msg, color='var(--muted)') {
+    const el = document.getElementById('statusMsg');
+    el.textContent = msg;
+    el.style.color = color;
+    setTimeout(() => { el.textContent = ''; }, 3000);
+  }
+
+  function initTable() {
+    const text = document.getElementById('defInput').value;
+    const lines = text.split('\n').map(l => l.replace(/\/\/.*$/, '').trim()).filter(l => l);
+    fields = [];
+    document.getElementById('errorMsg').textContent = '';
+
+    const regex = /^(\d+)(?:\.\.(\d+))?\s*=>\s*(\w+)(?:\s*:\s*(.+))?$/i;
+    
+    for (const line of lines) {
+      const m = line.match(regex);
+      if (!m) continue;
+      
+      let start = parseInt(m[1]);
+      let end = m[2] !== undefined ? parseInt(m[2]) : start;
+      if (start < end) [start, end] = [end, start];
+      if (start >= MAX_BIT) {
+        document.getElementById('errorMsg').textContent = `位域 [${m[1]}..${end}] 超出 0..63 范围`;
+        return;
+      }
+
+      const name = m[3];
+      let defStr = m[4] ? m[4].trim() : null;
+      const width = start - end + 1;
+      let type = 'hex';
+      let options = [];
+
+      if (defStr && defStr.startsWith('{') && defStr.endsWith('}')) {
+        type = 'enum';
+        const inner = defStr.slice(1, -1);
+        const items = inner.split(',').map(s => s.trim()).filter(Boolean);
+        
+        // 智能检测：包含冒号则为键值对格式，否则为稠密索引格式
+        const isKeyValue = items.some(item => item.includes(':'));
+
+        if (isKeyValue) {
+          items.forEach(pair => {
+            const parts = pair.split(':');
+            if (parts.length >= 2) {
+              const k = parts[0].trim();
+              const v = parts.slice(1).join(':').trim();
+              if (k && v) options.push({ val: k, lbl: v });
+            }
+          });
+        } else {
+          // 稠密格式：自动分配 0, 1, 2...
+          items.forEach((lbl, idx) => {
+            options.push({ val: idx.toString(), lbl: lbl });
+          });
+        }
+      } else if (width === 1 && !defStr) {
+        type = 'bit';
+      } else {
+        type = 'hex';
+      }
+
+      fields.push({ name, start, end, width, type, options, defaultVal: options[0]?.val || '0' });
+    }
+
+    if (fields.length === 0) {
+      document.getElementById('errorMsg').textContent = '未识别到有效定义，请检查格式（如 15..8 => OPCODE: {NOP, ADD}）';
+      document.getElementById('tableWrapper').classList.add('hidden');
+      return;
+    }
+
+    fields.sort((a, b) => b.start - a.start);
+    buildHeader();
+    document.getElementById('tBody').innerHTML = '';
+    document.getElementById('tableWrapper').classList.remove('hidden');
+    addRow();
+    setStatus('✅ 解析完成');
+  }
+
+  function buildHeader() {
+    const thead = document.getElementById('tHead');
+    thead.innerHTML = '';
+    fields.forEach(f => {
+      const th = document.createElement('th');
+      th.innerHTML = `<div class="th-name">${f.name}</div><div class="th-range">[${f.start}..${f.end}]</div>`;
+      thead.appendChild(th);
+    });
+    ['最终值 (HEX)', '操作'].forEach(t => {
+      const th = document.createElement('th');
+      th.textContent = t;
+      th.style.minWidth = t.includes('HEX') ? '140px' : '50px';
+      thead.appendChild(th);
+    });
+  }
+
+  function addRow(data = null) {
+    const tbody = document.getElementById('tBody');
+    const tr = document.createElement('tr');
+    
+    fields.forEach((f, idx) => {
+      const td = document.createElement('td');
+      if (f.type === 'enum') {
+        const sel = document.createElement('select');
+        f.options.forEach(opt => {
+          const op = document.createElement('option');
+          op.value = parseBigInt(opt.val).toString();
+          const hexPad = Math.ceil(f.width / 4);
+          const hexVal = parseBigInt(opt.val).toString(16).toUpperCase().padStart(hexPad, '0');
+          op.textContent = `${opt.lbl} (0x${hexVal})`;
+          if (opt.val === f.defaultVal) op.selected = true;
+          sel.appendChild(op);
+        });
+        sel.dataset.idx = idx;
+        sel.addEventListener('change', () => calcRow(tr));
+        td.appendChild(sel);
+      } else if (f.type === 'bit') {
+        const chk = document.createElement('input');
+        chk.type = 'checkbox';
+        chk.dataset.idx = idx;
+        chk.addEventListener('change', () => calcRow(tr));
+        td.appendChild(chk);
+      } else {
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.placeholder = '0x0';
+        inp.dataset.idx = idx;
+        inp.addEventListener('input', () => calcRow(tr));
+        td.appendChild(inp);
+      }
+      tr.appendChild(td);
+    });
+
+    const tdHex = document.createElement('td');
+    tdHex.className = 'hex-cell';
+    tdHex.innerHTML = `
+      <span class="hex-display">${formatHex(0n, getHexDigits())}</span>
+      <button class="edit-hex-btn" title="直接编辑十六进制值">✏️</button>
+      <input class="hex-input hidden" type="text" placeholder="0x...">
+    `;
+    tr.appendChild(tdHex);
+
+    const tdAct = document.createElement('td');
+    const delBtn = document.createElement('button');
+    delBtn.className = 'del-btn';
+    delBtn.textContent = '✕';
+    delBtn.title = '删除此行';
+    delBtn.onclick = () => {
+      if (tbody.children.length > 1) tr.remove();
+      else {
+        tr.querySelectorAll('input').forEach(i => i.type === 'checkbox' ? i.checked = false : i.value = '0x0');
+        tr.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
+        calcRow(tr);
+      }
+    };
+    tdAct.appendChild(delBtn);
+    tr.appendChild(tdAct);
+
+    tbody.appendChild(tr);
+
+    const editBtn = tdHex.querySelector('.edit-hex-btn');
+    const hexInput = tdHex.querySelector('.hex-input');
+    const hexDisplay = tdHex.querySelector('.hex-display');
+    
+    editBtn.onclick = () => {
+      hexDisplay.classList.add('hidden');
+      editBtn.classList.add('hidden');
+      hexInput.classList.remove('hidden');
+      hexInput.value = hexDisplay.textContent;
+      hexInput.focus();
+      hexInput.select();
+    };
+
+    const applyHex = () => {
+      hexInput.classList.add('hidden');
+      editBtn.classList.remove('hidden');
+      hexDisplay.classList.remove('hidden');
+      try {
+        const val = parseBigInt(hexInput.value);
+        fields.forEach((f, i) => {
+          const mask = (1n << BigInt(f.width)) - 1n;
+          const fVal = (val >> BigInt(f.end)) & mask;
+          const ctrl = tr.cells[i].querySelector('input, select');
+          if (f.type === 'enum') ctrl.value = fVal.toString();
+          else if (f.type === 'bit') ctrl.checked = fVal === 1n;
+          else ctrl.value = '0x' + fVal.toString(16).toUpperCase().padStart(Math.ceil(f.width/4), '0');
+        });
+        hexDisplay.textContent = formatHex(val, getHexDigits());
+      } catch {
+        hexDisplay.textContent = formatHex(0n, getHexDigits());
+      }
+    };
+    hexInput.addEventListener('blur', applyHex);
+    hexInput.addEventListener('keydown', (e) => { if(e.key === 'Enter') hexInput.blur(); });
+
+    if (data) {
+      fields.forEach((f, i) => {
+        const ctrl = tr.cells[i].querySelector('input, select');
+        if (f.type === 'enum') ctrl.value = data[i];
+        else if (f.type === 'bit') ctrl.checked = Number(data[i]) === 1;
+        else ctrl.value = data[i];
+      });
+    }
+    calcRow(tr);
+    return tr;
+  }
+
+  function calcRow(tr) {
+    let total = 0n;
+    const cells = tr.cells;
+    fields.forEach((f, i) => {
+      let val = 0n;
+      const ctrl = cells[i].querySelector('input, select');
+      if (f.type === 'enum') val = BigInt(ctrl.value);
+      else if (f.type === 'bit') val = ctrl.checked ? 1n : 0n;
+      else { try { val = parseBigInt(ctrl.value); } catch { val = 0n; } }
+      
+      const mask = (1n << BigInt(f.width)) - 1n;
+      total |= (val & mask) << BigInt(f.end);
+    });
+    tr.querySelector('.hex-display').textContent = formatHex(total, getHexDigits());
+  }
+
+  function getHexDigits() {
+    return fields.length ? Math.ceil((fields[0].start + 1) / 4) : 4;
+  }
+
+  function saveToLocal() {
+    if (fields.length === 0) { setStatus('⚠️ 请先生成表格', 'var(--warn)'); return; }
+    const data = { def: document.getElementById('defInput').value, rows: [] };
+    document.querySelectorAll('#tBody tr').forEach(tr => {
+      const row = fields.map((f, i) => {
+        const ctrl = tr.cells[i].querySelector('input, select');
+        return f.type === 'bit' ? (ctrl.checked ? 1 : 0) : ctrl.value;
+      });
+      data.rows.push(row);
+    });
+    localStorage.setItem('microInstrDef', data.def);
+    localStorage.setItem('microInstrRows', JSON.stringify(data.rows));
+    setStatus('💾 已保存到本地存储');
+  }
+
+  function loadFromLocal() {
+    const def = localStorage.getItem('microInstrDef');
+    const rowsJson = localStorage.getItem('microInstrRows');
+    if (!def) { setStatus('⚠️ 未找到保存的数据', 'var(--warn)'); return; }
+    document.getElementById('defInput').value = def;
+    initTable();
+    if (rowsJson) {
+      try {
+        const rows = JSON.parse(rowsJson);
+        document.getElementById('tBody').innerHTML = '';
+        if (rows.length > 0) rows.forEach(r => addRow(r));
+        else addRow();
+      } catch (e) { console.error('Load error', e); }
+    }
+    setStatus('📂 数据已加载');
+  }
+
+  function exportCSV() {
+    if (fields.length === 0) { setStatus('⚠️ 无数据可导出', 'var(--warn)'); return; }
+    const headers = fields.map(f => f.name).concat('HEX_Value');
+    const csvRows = [headers];
+    document.querySelectorAll('#tBody tr').forEach(tr => {
+      const row = fields.map((f, i) => {
+        const ctrl = tr.cells[i].querySelector('input, select');
+        if (f.type === 'enum') return ctrl.options[ctrl.selectedIndex].text.replace(/\s*\(.*\)$/, '');
+        if (f.type === 'bit') return ctrl.checked ? '1' : '0';
+        return ctrl.value || '0';
+      });
+      row.push(tr.querySelector('.hex-display').textContent);
+      csvRows.push(row);
+    });
+
+    const csvContent = csvRows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+    const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `micro_instructions_${new Date().toISOString().slice(0,10)}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    setStatus('📤 CSV 已下载');
+  }
+
+  function resetTool() {
+    document.getElementById('defInput').value = '';
+    document.getElementById('tableWrapper').classList.add('hidden');
+    document.getElementById('errorMsg').textContent = '';
+    fields = [];
+    setStatus('🗑 已重置');
+  }
+</script>
+</body>
+</html>
